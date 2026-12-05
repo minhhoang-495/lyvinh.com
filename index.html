@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khăn bông Lý Vinh">
@@ -287,8 +287,6 @@
   }
   .hero-links a:hover .stitch{opacity:1;}
   .hero-links a:hover .stitch::after{transform:scaleX(1);}
-  .hero-links a svg{width:12px;height:12px;transition:transform .25s ease;}
-  .hero-links a:hover svg{transform:translateX(4px);}
   .hero-links a:focus-visible{outline:2px solid #D98C84;outline-offset:4px;}
   .hero-links .sep{width:1px;height:18px;background:rgba(243,238,226,.35);}
 
@@ -434,7 +432,9 @@
   }
   .head-sub{margin:10px 0 0;color:#D8CBB4;font-size:15px;}
   .head-more{margin-top:18px;}
-  .head-link{
+  /* viết kèm .link-arrow để thắng quy tắc .link-arrow đặt phía dưới, vốn khai
+     báo position:relative và sẽ ghi đè nếu hai selector cùng độ ưu tiên */
+  .link-arrow.head-link{
     position:absolute;
     right:calc(max(20px, env(safe-area-inset-right,0px)) + 116px + 22px);
     top:50%;
@@ -489,17 +489,15 @@
     transform-origin:50% 0;
     transform:scale(calc(1 - var(--p,0) * .04));
   }
-  /* Lớp phủ làm tối thẻ đang bị thẻ sau trườn lên.
-     Trước đây lớp này tô bằng var(--bg), tức chính màu nền của thẻ, nên thẻ kem
-     bị phủ kem: nội dung nhạt dần chứ không tối, và ảnh chụp có phông xanh hoặc
-     tím khi hoà vào kem thì đi qua một dải tông ngả hồng. Dùng một màu mực sẫm
-     cố định thì cả thẻ kem lẫn thẻ nâu đều tối đi theo cùng một hướng. */
+  /* Thẻ đang bị thẻ sau trườn lên thì mờ dần đi, hoà vào chính màu nền của nó,
+     chứ không phủ tối. Chỗ gây nhấp nháy ngả hồng trước đây không nằm ở lớp này
+     mà ở quầng sáng soft-light của ảnh bên dưới, đã xử lý riêng. */
   .piece::after{
     content:"";
     position:absolute;
     inset:0;
-    background:#1B1309;
-    opacity:calc(var(--p,0) * .46);
+    background:var(--bg);
+    opacity:calc(var(--p,0) * .72);
     pointer-events:none;
     z-index:3;
   }
@@ -618,22 +616,35 @@
   }
   /* the one link style for the whole site: text + underline + arrow */
   .link-arrow{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
+    position:relative;
+    display:inline-block;
     font-family:var(--font-body);
     font-size:14.5px;
     font-weight:600;
     letter-spacing:.01em;
     text-decoration:none;
     color:var(--accent);
-    border-bottom:1px solid currentColor;
-    padding-bottom:3px;
-    transition:opacity .2s ease, border-bottom-color .2s ease;
+    padding-bottom:4px;
   }
-  .link-arrow:hover{opacity:.85;border-bottom-color:currentColor;}
+  /* gạch nét đứt khép lại thành nét liền khi rê chuột — cùng một kiểu với hai
+     link ở hero, dùng chung cho mọi link trong trang */
+  .link-arrow::before,
+  .link-arrow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;}
+  .link-arrow::before{
+    background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px);
+    opacity:.6;
+    transition:opacity .25s ease;
+  }
+  .link-arrow::after{
+    background:currentColor;
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .4s ease;
+  }
+  .link-arrow:hover::before{opacity:1;}
+  .link-arrow:hover::after{transform:scaleX(1);}
   .link-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
-  .link-arrow.on-dark{color:#F3E9D6;border-bottom-color:#EBA79E;}
+  .link-arrow.on-dark{color:#F3E9D6;}
   .link-arrow.on-dark:focus-visible{outline-color:#EBA79E;}
   .intro-more{margin:22px 0 0;}
 
@@ -692,7 +703,13 @@
     margin-bottom:9px;
     transition:color .2s ease;
   }
+  .footer-col a{position:relative;}
+  .footer-col a::after{
+    content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;
+    background:currentColor;transition:right .3s ease;
+  }
   .footer-col a:hover{color:#F3EEE2;}
+  .footer-col a:hover::after{right:0;}
   .footer-bottom{
     display:flex;
     justify-content:space-between;
@@ -741,13 +758,11 @@
     <nav class="hero-links" aria-label="Điều hướng chính">
       <a href="san-pham.html">
         <span>Sản phẩm</span>
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
         <span class="stitch"></span>
       </a>
       <span class="sep" aria-hidden="true"></span>
       <a href="cau-chuyen.html">
         <span>Câu chuyện</span>
-        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
         <span class="stitch"></span>
       </a>
     </nav>

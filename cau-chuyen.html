@@ -109,9 +109,16 @@
 
 
   /* the one link style used across the site */
-  .link-arrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:14.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .2s ease;}
-  .link-arrow:hover{opacity:.85;border-bottom-color:currentColor;}
-  .link-arrow.on-dark{color:#F3E9D6;border-bottom-color:#EBA79E;}
+  /* gạch nét đứt khép lại thành nét liền khi rê chuột — một kiểu duy nhất cho mọi link */
+  .link-arrow,.replay{position:relative;display:inline-block;font-family:var(--font-body);font-size:14.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--accent);padding:0 0 4px;background:none;border:0;cursor:pointer;}
+  .link-arrow::before,.link-arrow::after,.replay::before,.replay::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;}
+  .link-arrow::before,.replay::before{background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px);opacity:.6;transition:opacity .25s ease;}
+  .link-arrow::after,.replay::after{background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform .4s ease;}
+  .link-arrow:hover::before,.replay:hover::before{opacity:1;}
+  .link-arrow:hover::after,.replay:hover::after{transform:scaleX(1);}
+  .link-arrow:focus-visible,.replay:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+  .link-arrow.on-dark{color:#F3E9D6;}
+  .replay{color:var(--fg-muted);}
 
   /* ---------- hành trình sợi: ba hình sketch (bông → cối sợi → khăn) nối bằng một sợi chỉ, vẽ dần theo cuộn chuột ---------- */
   .journey{overflow-x:clip;background:var(--bg);color:var(--fg);padding-top:clamp(40px,6vw,80px);}
@@ -138,14 +145,7 @@
   .journey-end{position:relative;text-align:center;padding:clamp(40px,7vw,88px) max(20px, env(safe-area-inset-left,0px)) clamp(72px,10vw,120px);}
   .journey-end p{font-family:var(--font-display);font-size:clamp(20px,2.6vw,28px);line-height:1.35;max-width:26ch;margin:0 auto 22px;color:var(--fg);font-weight:600;}
   .end-links{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;}
-  .replay{
-    font-family:var(--font-body);font-size:14.5px;font-weight:600;letter-spacing:.01em;
-    color:var(--fg-muted);background:none;border:0;border-bottom:1px solid var(--line);
-    padding:0 0 3px;cursor:pointer;
-    transition:color .2s ease, border-bottom-color .2s ease;
-  }
-  .replay:hover{color:var(--fg);border-bottom-color:var(--fg);}
-  .replay:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+  .replay:hover{color:var(--fg);}
   @media (max-width:760px){.scroll-hint{margin-left:0;}.journey-head{text-align:left;}.journey-head h2,.journey-head p{margin-left:0;}.journey-end{text-align:left;}.journey-end p{margin-left:0;}.end-links{justify-content:flex-start;}}
 
 
@@ -195,8 +195,8 @@
   .footer-col.contact .k{color:#8A7F6C;}
   .footer-col.contact a.fb{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px;}
 </style>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khăn bông Lý Vinh">
