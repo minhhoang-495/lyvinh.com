@@ -1,0 +1,17 @@
+# Trang tĩnh, không cần bước build. Netlify chỉ việc phục vụ file ở thư mục gốc.
+[build]
+  publish = "."
+
+# Ảnh và video không đổi tên nên cho trình duyệt nhớ lâu
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML thì luôn kiểm tra lại, để mỗi lần sửa nội dung là khách thấy ngay
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

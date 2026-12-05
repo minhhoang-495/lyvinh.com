@@ -1,0 +1,1064 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Lý Vinh</title>
+<meta name="description" content="Khăn bông Lý Vinh — khăn dệt tay 100% cotton từ làng nghề Phùng Xá.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Work+Sans:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout concept: full-bleed loom video with a small wordmark rising from
+     the lower half; slow Macallan-style quote reveal; short business intro;
+     product showcase; footer. Stitch + fringe motifs are the only ornament. */
+  :root{
+    --bg:#FAF6EC;
+    --bg-card:#F1E8D6;
+    --fg:#232220;
+    --fg-muted:#716A5C;
+    --accent:#A83E46;
+    --line:rgba(35,34,32,.15);
+    --brown:#3A2A20;       /* dark walnut: alternates with the beige bands */
+    --brown-deep:#2A1D15;  /* footer */
+    --font-display:'Noto Serif Display',Georgia,'Times New Roman',serif;
+    --font-quote:'Lora',Georgia,'Times New Roman',serif; /* only hero tagline + quote */
+    --font-body:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#1C1712;
+      --bg-card:#241E17;
+      --fg:#F3EEE2;
+      --fg-muted:#AFA48F;
+      --accent:#D98C84;
+      --line:rgba(243,238,226,.16);
+      --brown:#33251C;
+      --brown-deep:#251911;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1C1712;
+    --bg-card:#241E17;
+    --fg:#F3EEE2;
+    --fg-muted:#AFA48F;
+    --accent:#D98C84;
+    --line:rgba(243,238,226,.16);
+    --brown:#33251C;
+    --brown-deep:#251911;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:balance;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding-left:max(20px, env(safe-area-inset-left,0px));
+    padding-right:max(20px, env(safe-area-inset-right,0px));
+  }
+  .eyebrow{
+    font-family:var(--font-body);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;
+    top:env(safe-area-inset-top,0px);
+    left:0;right:0;
+    z-index:30;
+    background:transparent;
+    transition:background .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter:blur(8px);
+    border-color:var(--line);
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0 0 auto;
+    height:env(safe-area-inset-top,0px);
+    z-index:31;
+    background:var(--bg);
+    opacity:0;
+    transition:opacity .35s ease;
+  }
+  body.scrolled::before{opacity:1;}
+  .header-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding-block:16px;
+  }
+  .logo-mark{height:22px;width:auto;}
+  /* over the video the dark logo is turned white; back to normal once scrolled */
+  header .logo-light{filter:brightness(0) invert(1);transition:filter .35s ease;}
+  header.scrolled .logo-light{filter:none;}
+  .logo-light{display:block;}
+  .logo-dark{display:none;}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .logo-light{display:none;}
+    :root:not([data-theme="light"]) .logo-dark{display:block;}
+  }
+  :root[data-theme="dark"] .logo-light{display:none;}
+  :root[data-theme="dark"] .logo-dark{display:block;}
+  header nav{display:flex;gap:28px;}
+  header nav a{
+    font-size:14px;
+    font-weight:500;
+    text-decoration:none;
+    color:#F3EEE2;
+    white-space:nowrap;
+    position:relative;
+    padding-bottom:3px;
+    transition:color .35s ease;
+  }
+  header.scrolled nav a{color:var(--fg-muted);}
+  header nav a::after{
+    content:"";
+    position:absolute;
+    left:0;right:100%;
+    bottom:0;
+    height:1px;
+    background:currentColor;
+    transition:right .25s ease;
+  }
+  header nav a:hover{color:#fff;}
+  header.scrolled nav a:hover{color:var(--fg);}
+  header nav a:hover::after{right:0;}
+  @media (max-width:640px){
+    header nav{gap:16px;}
+    header nav a{font-size:12.5px;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:600px;
+    max-height:960px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    text-align:center;
+    color:#F3EEE2;
+    background:#0E0B08;
+  }
+  .hero video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(14,11,8,.28) 0%, rgba(14,11,8,0) 22%, rgba(14,11,8,0) 46%, rgba(14,11,8,.5) 74%, rgba(14,11,8,.78) 100%);
+  }
+  .hero-center{
+    position:relative;
+    z-index:3;
+    width:100%;
+    padding-inline:max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));
+    padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));
+  }
+  .hero-title{
+    font-size:clamp(34px,6.2vw,80px);
+    line-height:1.04;
+    font-family:'Noto Serif Display',var(--font-display);
+    letter-spacing:.005em;
+    font-weight:800;
+    color:#F6F0E3;
+    text-shadow:0 2px 30px rgba(14,11,8,.35);
+  }
+  .hero-sub{
+    margin:16px auto 0;
+    font-family:var(--font-quote);
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(14px,1.5vw,18px);
+    letter-spacing:.09em;
+    color:#E8656D;
+    text-shadow:0 1px 18px rgba(14,11,8,.55);
+  }
+  .hero-sub::before,
+  .hero-sub::after{
+    content:"";
+    display:inline-block;
+    width:36px;
+    height:1px;
+    vertical-align:middle;
+    margin-inline:16px;
+    background:repeating-linear-gradient(90deg,#D98C84 0 4px,transparent 4px 8px);
+    opacity:.8;
+  }
+  @media (max-width:520px){
+    .hero-sub::before,.hero-sub::after{width:18px;margin-inline:10px;}
+  }
+
+  /* hero links: same link style as everywhere else (see .link-arrow), on a dark ground */
+  .hero-links{
+    position:absolute;
+    z-index:3;
+    left:0;right:0;
+    bottom:calc(36px + env(safe-area-inset-bottom,0px));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:clamp(24px,6vw,64px);
+  }
+  .hero-links a{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 2px 12px;
+    text-decoration:none;
+    font-family:var(--font-body);
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:#F3EEE2;
+  }
+  /* dashed "stitch" underline that closes into a solid line on hover */
+  .hero-links a .stitch{
+    position:absolute;
+    left:0;right:0;
+    bottom:0;
+    height:1px;
+    background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px);
+    opacity:.6;
+    transition:opacity .25s ease;
+  }
+  .hero-links a .stitch::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:currentColor;
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform .4s ease;
+  }
+  .hero-links a:hover .stitch{opacity:1;}
+  .hero-links a:hover .stitch::after{transform:scaleX(1);}
+  .hero-links a svg{width:12px;height:12px;transition:transform .25s ease;}
+  .hero-links a:hover svg{transform:translateX(4px);}
+  .hero-links a:focus-visible{outline:2px solid #D98C84;outline-offset:4px;}
+  .hero-links .sep{width:1px;height:18px;background:rgba(243,238,226,.35);}
+
+  /* ---------- hero text entrance: rises from below while sharpening ---------- */
+  .hero-title,.hero-sub,.hero-links{
+    opacity:0;
+    animation:riseIn 1.5s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero-title{animation-delay:.5s;}
+  .hero-sub{animation-delay:1.0s;}
+  .hero-links{animation-delay:1.5s;}
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(34px);filter:blur(6px);}
+    to{opacity:1;transform:translateY(0);filter:blur(0);}
+  }
+
+  /* ---------- quote: words light up as you scroll ---------- */
+  .quote-section{
+    background:var(--brown);
+    color:#F3EEE2;
+    padding-block:clamp(44px,7vw,72px);
+  }
+  .quote-mark{
+    font-family:var(--font-quote);
+    font-size:34px;
+    color:var(--accent);
+    line-height:1;
+    margin-bottom:10px;
+    opacity:.9;
+  }
+  .quote-text{
+    font-family:var(--font-quote);
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(19px,2.7vw,30px);
+    line-height:1.45;
+    max-width:36ch;
+  }
+  .quote-text .word{
+    display:inline-block;
+    opacity:.2;
+    filter:blur(1px);
+    transition:opacity .3s ease, filter .3s ease;
+  }
+  .quote-text .word.lit{opacity:1;filter:blur(0);}
+  .quote-attr{
+    margin-top:18px;
+    font-size:12.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#C9BBA3;
+  }
+
+  /* ---------- fringe divider ---------- */
+  .fringe{display:block;width:100%;height:40px;}
+
+  /* ---------- business intro ---------- */
+  .intro{
+    padding-block:72px;
+    display:grid;
+    grid-template-columns:1fr 1.5fr;
+    gap:48px;
+  }
+  @media (max-width:760px){.intro{grid-template-columns:1fr;gap:20px;}}
+  .about-tag{display:block;margin-bottom:14px;font-family:var(--font-body);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--accent);}
+  .intro h2{font-size:clamp(24px,3vw,32px);line-height:1.2;max-width:16ch;}
+  .intro-body p{margin:0 0 16px;max-width:62ch;color:var(--fg-muted);font-size:16px;}
+  .intro-body strong{color:var(--fg);font-weight:600;}
+
+  /* ---------- reveal-on-scroll utility ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- showcase ---------- */
+  .showcase{
+    --stick:calc(57px + env(safe-area-inset-top,0px)); /* = header height, refined by JS */
+    --hf:320px;  /* pinned cluster: full height */
+    --hc:72px;   /* pinned cluster: compact height */
+    --hold:calc(min(640px, 100vh - var(--stick) - var(--hc)) - (var(--hf) - var(--hc)) + clamp(60px, 12vh, 140px)); /* how long the last card + bar stay pinned together */
+    --gap:clamp(120px, 24vh, 260px); /* breathing room before the next card covers one */
+    --padx:max(20px, calc((100% - 1120px) / 2));
+    padding:0 0 72px;
+  }
+  /* pinned cluster. .head-pin keeps a constant box (so nothing in the page
+     ever reflows while scrolling); only the visible .head inside it shrinks. */
+  .head-sentinel{height:0;}
+  .head-pin{
+    position:sticky;
+    top:var(--stick);
+    z-index:8;
+    height:var(--hf);
+    pointer-events:none;
+  }
+  .head{
+    --c:0;
+    --t0:clamp(28px,4.2vw,50px);
+    --t1:20px;
+    position:relative;
+    height:calc(var(--hf) - var(--c) * (var(--hf) - var(--hc)));
+    overflow:hidden;
+    pointer-events:auto;
+    background:linear-gradient(100deg,var(--brown) 8%,#4E382B 100%);
+    border-block:1px solid rgba(243,238,226,.14);
+  }
+  .head::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse 46% 95% at 76% 66%, rgba(255,226,196,.20), transparent 70%);
+    pointer-events:none;
+    opacity:calc(1 - var(--c));
+  }
+  .head-inner{
+    position:relative;
+    height:100%;
+    max-width:1120px;
+    margin:0 auto;
+    padding-left:max(20px, env(safe-area-inset-left,0px));
+    padding-right:max(20px, env(safe-area-inset-right,0px));
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .head-text{position:relative;z-index:2;min-width:0;max-width:48%;}
+  .head-text h2{
+    font-family:'Noto Serif Display',var(--font-display);
+    font-size:calc(var(--t0) - (var(--t0) - var(--t1)) * var(--c));
+    line-height:1.1;
+    letter-spacing:.005em;
+    font-weight:800;
+    color:#F6F0E3;
+    white-space:nowrap;
+  }
+  .head-extra{
+    max-height:calc((1 - var(--c)) * 130px);
+    opacity:calc(1 - var(--c) * 1.7);
+    overflow:hidden;
+  }
+  .head-sub{margin:10px 0 0;color:#D8CBB4;font-size:15px;}
+  .head-more{margin-top:18px;}
+  .head-link{
+    position:absolute;
+    right:calc(max(20px, env(safe-area-inset-right,0px)) + 116px + 22px);
+    top:50%;
+    transform:translateY(-50%);
+    z-index:3;
+    white-space:nowrap;
+    opacity:calc((var(--c) - .55) * 2.2);
+    pointer-events:none;
+  }
+  .head.compact .head-link{pointer-events:auto;}
+  .head-art{
+    flex:none;
+    position:relative;
+    z-index:1;
+    height:100%;
+    aspect-ratio:1614 / 1004;
+  }
+  .head-img{
+    position:relative;
+    display:block;
+    width:100%;
+    height:100%;
+    padding-block:calc(26px * (1 - var(--c)));
+    object-fit:contain;
+    object-position:right center;
+    filter:drop-shadow(0 14px 14px rgba(8,4,1,.55)) drop-shadow(0 3px 4px rgba(8,4,1,.45));
+  }
+  /* empty block at the end of the stack: it extends the pin's travel so the
+     compact bar is pushed up by the top edge of the last card */
+  .list-spacer{height:calc(var(--hf) - var(--hc) + var(--hold));}
+
+  .piece{
+    /* stacking cards, full-bleed so the edges merge into the page */
+    position:sticky;
+    top:calc(var(--stick) + var(--hc));
+    min-height:min(640px, calc(100vh - var(--stick) - var(--hc)));
+    clip-path:inset(-60px 0 0 0);
+    margin-bottom:var(--gap);
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    grid-template-rows:auto 1fr;
+    column-gap:24px;
+    align-items:start;
+    align-content:start;
+    padding-top:44px;
+    padding-bottom:56px;
+    padding-left:max(var(--padx), env(safe-area-inset-left,0px));
+    padding-right:max(var(--padx), env(safe-area-inset-right,0px));
+    background:var(--bg);
+    border-top:1px solid var(--line);
+    box-shadow:0 -26px 44px -30px rgba(20,14,8,.35);
+    transform-origin:50% 0;
+    transform:scale(calc(1 - var(--p,0) * .04));
+  }
+  .piece::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:var(--bg);
+    opacity:calc(var(--p,0) * .75);
+    pointer-events:none;
+  }
+  /* last card behaves like the others (sticky, covers the previous one), then
+     is held for --hold of scrolling; the bar is released at the very same moment
+     so they leave together */
+  .last-wrap{margin-top:calc(-1 * (var(--hf) - var(--hc) + var(--hold)));}
+  .last-wrap .hold{height:var(--hold);}
+  .piece.last{margin-bottom:0;}
+  /* alternate card: dark brown. Re-pointing the tokens recolours everything inside. */
+  .piece.tone-brown{
+    --bg:var(--brown);
+    --bg-card:#4C382B;
+    --fg:#F3EEE2;
+    --fg-muted:#C9BBA3;
+    --accent:#EBA79E;
+    --line:rgba(243,238,226,.18);
+    color:var(--fg);
+  }
+  .piece.tone-brown .shot{box-shadow:var(--sx) var(--sy) calc(26px + var(--h) * 34px) -12px rgba(12,6,2,calc(.45 + var(--h) * .2));}
+  .piece-cap{
+    grid-column:1 / -1;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--fg-muted);
+    margin-bottom:22px;
+    display:flex;
+    gap:14px;
+    align-items:center;
+  }
+  .piece-cap::before{
+    content:"";
+    width:28px;height:1px;
+    background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 8px);
+  }
+  .piece-main{grid-column:1 / span 6;grid-row:2;}
+  .piece-side{grid-column:7 / span 3;grid-row:2;margin-top:64px;}
+  .piece-text{grid-column:10 / span 3;grid-row:2;padding-left:8px;}
+  .piece.flip .piece-main{grid-column:7 / span 6;}
+  .piece.flip .piece-side{grid-column:4 / span 3;}
+  .piece.flip .piece-text{grid-column:1 / span 3;padding-left:0;padding-right:8px;}
+
+  /* photo hover: soft, cloth-like drift toward the pointer (values set by JS) */
+  .shot{
+    --tx:0px;--ty:0px;--rot:0deg;--skx:0deg;--sky:0deg;--sc:1;
+    --gx:50%;--gy:50%;--fx:0px;--h:0;--sx:0px;--sy:12px;
+    position:relative;
+    overflow:hidden;
+    display:block;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    box-shadow:var(--sx) var(--sy) calc(26px + var(--h) * 34px) -12px rgba(70,42,24,calc(.2 + var(--h) * .16));
+    transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) skew(var(--skx),var(--sky)) scale(var(--sc));
+    will-change:transform;
+  }
+  .shot.is-hover{z-index:2;}
+  .shot img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transform:scale(calc(1 + var(--h) * .05));
+    transform-origin:var(--gx) var(--gy);
+  }
+  /* soft light instead of lines: a diffuse glow under the pointer, a warm
+     bounce of light on the opposite side, and a faint backlit rim */
+  .shot::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:var(--h);
+    background:
+      radial-gradient(ellipse 70% 70% at var(--gx) var(--gy), rgba(255,248,236,.62), rgba(255,248,236,0) 70%),
+      radial-gradient(ellipse 90% 90% at calc(100% - var(--gx)) calc(100% - var(--gy)), rgba(255,214,170,.30), rgba(255,214,170,0) 72%);
+    mix-blend-mode:soft-light;
+  }
+  .shot::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    border-radius:inherit;
+    box-shadow:inset 0 0 calc(28px + var(--h) * 34px) calc(var(--h) * 4px) rgba(255,244,228,calc(var(--h) * .34));
+  }
+  .piece-main .shot{aspect-ratio:3/2;}
+  .piece-side .shot{aspect-ratio:4/5;}
+  .shot.is-empty{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:10px;
+    color:var(--fg-muted);
+    font-size:11.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .shot.is-empty svg{width:44px;height:44px;opacity:.6;}
+  .piece-text h3{font-size:clamp(20px,2vw,26px);line-height:1.2;margin-bottom:12px;}
+  .piece-text p{font-size:14px;color:var(--fg-muted);margin:0 0 18px;}
+  .piece-tag{
+    display:inline-block;
+    margin-bottom:12px;
+    background:var(--accent);
+    color:var(--bg);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:5px 9px;
+    border-radius:2px;
+  }
+  /* the one link style for the whole site: text + underline + arrow */
+  .link-arrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-body);
+    font-size:14.5px;
+    font-weight:600;
+    letter-spacing:.01em;
+    text-decoration:none;
+    color:var(--accent);
+    border-bottom:1px solid currentColor;
+    padding-bottom:3px;
+    transition:opacity .2s ease;
+  }
+  .link-arrow::after{content:"→";display:inline-block;transition:transform .25s ease;}
+  .link-arrow:hover::after{transform:translateX(5px);}
+  .link-arrow:hover{opacity:.85;}
+  .link-arrow:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+  .link-arrow.on-dark{color:#F3E9D6;border-bottom-color:#EBA79E;}
+  .link-arrow.on-dark:focus-visible{outline-color:#EBA79E;}
+  .intro-more{margin:22px 0 0;}
+
+  @media (max-width:820px){
+    .showcase{--hf:236px;--hc:60px;--gap:0px;--hold:0px;}
+    .head{--t0:25px;--t1:17px;}
+    .head-text{max-width:80%;}
+    .head-sub{font-size:14px;}
+    .head-art{
+      position:absolute;
+      right:-4%;
+      top:0;
+      opacity:calc(.5 - var(--c) * .5);
+      -webkit-mask-image:linear-gradient(to left,#000 50%,transparent 100%);
+      mask-image:linear-gradient(to left,#000 50%,transparent 100%);
+    }
+    .head-img{padding-block:calc(14px * (1 - var(--c)));}
+    .head-link{right:max(20px, env(safe-area-inset-right,0px));}
+    .piece{
+      position:relative;top:auto;min-height:0;transform:none;box-shadow:none;clip-path:none;
+      grid-template-rows:none;padding-top:36px;padding-bottom:36px;
+      grid-template-columns:1fr 1fr;row-gap:20px;column-gap:14px;
+    }
+    .piece::after{display:none;}
+    .piece-cap{grid-column:1 / -1;margin-bottom:0;}
+    .piece-main,.piece.flip .piece-main{grid-column:1 / -1;grid-row:2;}
+    .piece-side,.piece.flip .piece-side{grid-column:1 / 2;grid-row:3;margin-top:0;}
+    .piece-text,.piece.flip .piece-text{grid-column:2 / 3;grid-row:3;align-self:center;padding:0;}
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--brown-deep);
+    color:#CFC5B2;
+    padding-block:48px;
+  }
+  .footer-row{
+    display:flex;
+    justify-content:space-between;
+    gap:32px;
+    flex-wrap:wrap;
+  }
+  .footer-col h4{
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:#8A7F6C;
+    margin:0 0 14px;
+    font-weight:600;
+  }
+  .footer-col a, .footer-col p{
+    display:block;
+    font-size:14px;
+    color:#CFC5B2;
+    text-decoration:none;
+    margin-bottom:9px;
+    transition:color .2s ease;
+  }
+  .footer-col a:hover{color:#F3EEE2;}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:44px;
+    padding-top:22px;
+    border-top:1px solid rgba(243,238,226,.12);
+    font-size:12.5px;
+    color:#8A7F6C;
+  }
+  .footer-bottom{justify-content:center !important;text-align:center;}
+  .footer-col.co .co-name{font-size:13px;letter-spacing:.06em;color:#F3EEE2;margin:0;}
+  .footer-col.contact{max-width:40ch;}
+  .footer-col.contact .k{color:#8A7F6C;}
+  .footer-col.contact a.fb{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px;}
+</style>
+
+<header id="site-header">
+  <div class="wrap header-row">
+    <a class="brand-link" href="index.html" aria-label="Lý Vinh">
+      <img class="logo-mark logo-light" src="assets/logo-black.png" alt="Lý Vinh">
+      <img class="logo-mark logo-dark" src="assets/logo-white.png" alt="Lý Vinh">
+    </a>
+    <nav>
+      <a href="cau-chuyen.html">Câu chuyện</a>
+      <a href="san-pham.html">Sản phẩm</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/hero.jpg">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-center">
+      <h1 class="hero-title">Khăn Bông Lý Vinh</h1>
+      <p class="hero-sub">Thân thiện với mọi làn da</p>
+    </div>
+
+    <nav class="hero-links" aria-label="Điều hướng chính">
+      <a href="san-pham.html">
+        <span>Sản phẩm</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="stitch"></span>
+      </a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="cau-chuyen.html">
+        <span>Câu chuyện</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="stitch"></span>
+      </a>
+    </nav>
+  </section>
+
+  <section class="quote-section" id="quote">
+    <div class="wrap">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <p class="quote-text" id="quote-text"></p>
+      <div class="quote-attr">Khăn bông Lý Vinh</div>
+    </div>
+  </section>
+
+  <svg class="wrap fringe" viewBox="0 0 1080 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+  <section class="intro wrap reveal">
+    <div class="intro-head">
+      <span class="about-tag">Về chúng tôi</span>
+      <h2>Gìn giữ tinh hoa thủ công Việt trong từng chiếc khăn</h2>
+    </div>
+    <div class="intro-body">
+      <p><strong>Khăn bông Lý Vinh</strong> là thương hiệu chuyên sản xuất khăn bông cao cấp đến từ làng nghề truyền thống Phùng Xá (Huyện Mỹ Đức, nay là Xã Hồng Sơn, Thành phố Hà Nội).</p>
+      <p>Chúng tôi dệt nên từng chiếc khăn không chỉ từ những sợi bông tự nhiên, mà từ cả tình yêu và sự tâm huyết của những bàn tay tài hoa. Để mỗi lần nâng niu trên tay, bạn không chỉ cảm nhận sự mềm mại, mà còn tìm thấy một khoảng lặng an yên cho riêng mình.</p>
+          <p class="intro-more"><a class="link-arrow" href="cau-chuyen.html">Xem thêm</a></p>
+    </div>
+  </section>
+
+  <section class="showcase" id="san-pham">
+    <div id="showcase-list">
+      <div class="head-sentinel" id="head-sentinel"></div>
+      <div class="head-pin" id="head-pin">
+        <div class="head" id="head">
+          <div class="head-inner">
+            <div class="head-text">
+              <h2>Được ưa chuộng nhất</h2>
+              <div class="head-extra">
+                <p class="head-sub">Những sản phẩm mới và bán chạy</p>
+                <div class="head-more"><a class="link-arrow on-dark" href="san-pham.html">Xem tất cả</a></div>
+              </div>
+            </div>
+            <a class="head-link link-arrow on-dark" href="san-pham.html">Xem tất cả</a>
+            <span class="head-art"><img class="head-img" src="assets/kiluung-cutout.png" alt="Bốn chiếc khăn kì lưng Lý Vinh nhiều màu"></span>
+          </div>
+        </div>
+      </div>
+      <div class="list-spacer" id="list-spacer"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="lien-he">
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-col co">
+        <img class="logo-mark" src="assets/logo-white.png" alt="Lý Vinh" style="height:20px;margin-bottom:14px;">
+        <p class="co-name">CÔNG TY TNHH DỆT MAY LÝ VINH</p>
+      </div>
+      <div class="footer-col">
+        <h4>Điều hướng</h4>
+        <a href="index.html">Trang chủ</a>
+        <a href="cau-chuyen.html">Câu chuyện</a>
+        <a href="san-pham.html">Sản phẩm</a>
+      </div>
+      <div class="footer-col contact">
+        <h4>Liên hệ</h4>
+        <p><span class="k">Địa chỉ:</span> Thôn Phùng Xá, Xã Hồng Sơn, Thành phố Hà Nội, Việt Nam</p>
+        <p><span class="k">Điện thoại:</span> 0984 732 676 - 0978 438 833</p>
+        <p><span class="k">Email:</span> DMlyvinh@gmail.com</p>
+        <p><span class="k">Facebook:</span> <a class="fb" href="https://www.facebook.com/profile.php?id=100057351013828" target="_blank" rel="noopener">Khăn bông Lý Vinh</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Copyright 2026, All Rights Reserved</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header background on scroll
+  (function(){
+    var header = document.getElementById('site-header');
+    function onScroll(){
+      var scrolled = window.scrollY > 40;
+      header.classList.toggle('scrolled', scrolled);
+      document.body.classList.toggle('scrolled', scrolled);
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  })();
+
+  // ---- Showcase: edit this list to add/replace pieces. Leave an image as
+  // "" to show the "ảnh sắp cập nhật" placeholder. ----
+  var SHOWCASE = [
+    {
+      id:'ki-lung', tag:'Mới',
+      cap:'Khăn kì lưng · 4 phiên bản màu',
+      name:'Khăn Kì Lưng',
+      desc:'Dệt từ sợi OE 100% cotton, giữ độ nhám bền lâu, không cần hồ vải.',
+      img1:'assets/kiluung-1.jpg', alt1:'Khăn kì lưng Lý Vinh đóng gói, hai màu xanh và đỏ',
+      img2:'assets/hero.jpg', alt2:'Bốn chiếc khăn kì lưng xếp hình ngôi sao',
+      href:'san-pham.html#ki-lung'
+    },
+    {
+      id:'khan-tam', tag:'',
+      cap:'Khăn tắm · 70 × 140 cm',
+      name:'Khăn Tắm',
+      desc:'Kích thước đầy đủ cho sử dụng hằng ngày tại nhà.',
+      img1:'', alt1:'', img2:'', alt2:'',
+      href:'san-pham.html#khan-tam'
+    },
+    {
+      id:'combo', tag:'Quà tặng',
+      cap:'Combo · khăn mặt, khăn lau đầu, khăn tắm',
+      name:'Combo Quà Tặng',
+      desc:'Trọn bộ chăm sóc, đóng hộp sẵn, hợp làm quà 20/10 và 20/11.',
+      img1:'', alt1:'', img2:'', alt2:'',
+      href:'san-pham.html#combo'
+    },
+    {
+      id:'khan-soi-soi', tag:'',
+      cap:'Khăn sợi sồi · Modal & Cotton',
+      name:'Khăn Sợi Sồi',
+      desc:'Dệt từ sợi Modal và Cotton cao cấp, mềm mại và thấm hút vượt trội.',
+      img1:'', alt1:'', img2:'', alt2:'',
+      href:'san-pham.html#khan-soi-soi'
+    }
+  ];
+
+  (function(){
+    var list = document.getElementById('showcase-list');
+    var emptyIcon = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M7 31l10-9 8 7 6-5 10 9" stroke="currentColor" stroke-width="1.3"/></svg>';
+    function shot(src, alt){
+      if (src) return '<div class="shot"><img src="' + src + '" alt="' + alt + '" loading="lazy"></div>';
+      return '<div class="shot is-empty">' + emptyIcon + '<span>Ảnh sắp cập nhật</span></div>';
+    }
+    function pieceHTML(p, i, isLast){
+      return '<article class="piece' + (i % 2 ? ' flip' : '') + (isLast ? ' last' : '') + '" id="' + p.id + '">' +
+        '<div class="piece-cap">' + p.cap + '</div>' +
+        '<div class="piece-main">' + shot(p.img1, p.alt1) + '</div>' +
+        '<div class="piece-side">' + shot(p.img2, p.alt2) + '</div>' +
+        '<div class="piece-text">' +
+          (p.tag ? '<span class="piece-tag">' + p.tag + '</span>' : '') +
+          '<h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
+          '<a class="link-arrow" href="' + p.href + '">Xem chi tiết</a>' +
+        '</div></article>';
+    }
+    var last = SHOWCASE.length - 1;
+    document.getElementById('list-spacer').insertAdjacentHTML('beforebegin',
+      SHOWCASE.slice(0, last).map(function(p, i){ return pieceHTML(p, i, false); }).join(''));
+    list.insertAdjacentHTML('afterend', '<div class="last-wrap">' + pieceHTML(SHOWCASE[last], last, true) + '<div class="hold"></div></div>');
+
+    // as the next card slides over, the one beneath dims and recedes slightly
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wide = window.matchMedia('(min-width: 821px)');
+    if (reduce) return;
+    var pieces = Array.prototype.slice.call(document.querySelectorAll('#san-pham .piece'));
+    var ticking = false;
+    function update(){
+      ticking = false;
+      pieces.forEach(function(el, i){
+        var nxt = pieces[i + 1], p = 0;
+        if (wide.matches && nxt){
+          var stick = parseFloat(getComputedStyle(el).top) || 0;
+          var r = nxt.getBoundingClientRect();
+          p = Math.min(1, Math.max(0, 1 - (r.top - stick) / el.offsetHeight));
+        }
+        el.style.setProperty('--p', p.toFixed(3));
+      });
+    }
+    function req(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', req, {passive:true});
+    window.addEventListener('resize', req);
+    update();
+  })();
+
+  // pinned cluster: once it is stuck, only its visible part shrinks (by exactly
+  // the distance scrolled). Its outer box never changes, so nothing reflows.
+  (function(){
+    var pin = document.getElementById('head-pin');
+    var head = document.getElementById('head');
+    var sentinel = document.getElementById('head-sentinel');
+    var section = document.getElementById('san-pham');
+    var full = 0, compact = 0, stick = 0, ticking = false;
+    function measure(){
+      var cs = getComputedStyle(section);
+      full = parseFloat(cs.getPropertyValue('--hf')) || 0;
+      compact = parseFloat(cs.getPropertyValue('--hc')) || 0;
+      var hd = document.querySelector('header');
+      var hh = hd && hd.classList.contains('scrolled') ? Math.floor(hd.getBoundingClientRect().height) : 0;
+      if (hh) section.style.setProperty('--stick', 'calc(' + hh + 'px + env(safe-area-inset-top,0px))');
+      stick = parseFloat(getComputedStyle(pin).top) || 0;
+    }
+    var fitted = false;
+    function update(){
+      ticking = false;
+      if (!fitted && document.querySelector('header').classList.contains('scrolled')){ fitted = true; measure(); }
+      var range = full - compact;
+      var d = Math.min(range, Math.max(0, stick - sentinel.getBoundingClientRect().top));
+      var c = range ? d / range : 0;
+      head.style.setProperty('--c', c.toFixed(3));
+      head.classList.toggle('compact', c > 0.85);
+    }
+    function req(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', req, {passive:true});
+    window.addEventListener('resize', function(){ measure(); req(); });
+    measure(); update();
+  })();
+
+  // soft "cloth" hover: the photo drifts toward the pointer like fabric being
+  // touched, with a spring-like ease, a diffuse shadow and a moving satin sheen.
+  (function(){
+    var list = document.getElementById('san-pham');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var items = new Map(), running = false;
+    var KEYS = ['tx','ty','rot','skx','sky','sc','h','fx','sx','sy','gx','gy'];
+    var UNIT = {tx:'px',ty:'px',rot:'deg',skx:'deg',sky:'deg',sc:'',h:'',fx:'px',sx:'px',sy:'px',gx:'%',gy:'%'};
+    function shotOf(e){ return e.target.closest ? e.target.closest('.shot') : null; }
+    function state(el){
+      var st = items.get(el);
+      if (!st){
+        st = {cur:{tx:0,ty:0,rot:0,skx:0,sky:0,sc:1,h:0,fx:0,sx:0,sy:12,gx:50,gy:50},
+              tgt:{tx:0,ty:0,rot:0,skx:0,sky:0,sc:1,h:0,fx:0,sx:0,sy:12,gx:50,gy:50}};
+        items.set(el, st);
+      }
+      return st;
+    }
+    function loop(){
+      var busy = false;
+      items.forEach(function(st, el){
+        var settled = true;
+        KEYS.forEach(function(k){
+          var d = st.tgt[k] - st.cur[k];
+          if (Math.abs(d) > 0.004) settled = false;
+          st.cur[k] += d * 0.085;           // low factor = slow, soft follow
+          el.style.setProperty('--' + k, st.cur[k].toFixed(3) + UNIT[k]);
+        });
+        if (settled && st.tgt.h === 0){
+          KEYS.forEach(function(k){ el.style.removeProperty('--' + k); });
+          el.classList.remove('is-hover');
+          items.delete(el);
+        } else busy = true;
+      });
+      if (busy) requestAnimationFrame(loop); else running = false;
+    }
+    function kick(){ if (!running){ running = true; requestAnimationFrame(loop); } }
+    list.addEventListener('pointermove', function(e){
+      if (e.pointerType === 'touch') return;
+      var el = shotOf(e); if (!el) return;
+      var r = el.getBoundingClientRect();
+      var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      var y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      var nx = (x - .5) * 2, ny = (y - .5) * 2;
+      var st = state(el);
+      el.classList.add('is-hover');
+      var t = st.tgt;
+      t.tx = nx * 8;  t.ty = ny * 6 - 5;
+      t.rot = nx * 1.3;
+      t.skx = ny * 1.1; t.sky = -nx * 0.9;
+      t.sc = 1.035; t.h = 1;
+      t.gx = x * 100; t.gy = y * 100;
+      t.fx = nx * 46;
+      t.sx = -nx * 20; t.sy = 20 - ny * 10;
+      kick();
+    });
+    list.addEventListener('pointerout', function(e){
+      var el = shotOf(e); if (!el) return;
+      if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+      var st = items.get(el); if (!st) return;
+      var t = st.tgt;
+      t.tx = 0; t.ty = 0; t.rot = 0; t.skx = 0; t.sky = 0; t.sc = 1; t.h = 0; t.fx = 0; t.sx = 0; t.sy = 12;
+      kick();
+    });
+  })();
+
+  // fringe divider — evenly spaced threads, matches packaging motif
+  (function(){
+    var svg = document.querySelector('.fringe');
+    var ns = 'http://www.w3.org/2000/svg';
+    var count = 56, w = 1080, h = 40;
+    for (var i = 0; i < count; i++){
+      var x = (i + 0.5) * (w / count);
+      var isAccent = (i % 10 === 5);
+      var sway = (i % 2 === 0) ? 2.2 : -2.2;
+      var path = document.createElementNS(ns, 'path');
+      var d = 'M ' + x + ' 0 C ' + (x - sway) + ' ' + (h*0.4) + ' ' + (x + sway) + ' ' + (h*0.65) + ' ' + (x - sway*1.3) + ' ' + (h - 3);
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', isAccent ? 'var(--accent)' : 'var(--fg-muted)');
+      path.setAttribute('stroke-width', isAccent ? '1.3' : '1');
+      path.setAttribute('opacity', isAccent ? '.8' : '.35');
+      svg.appendChild(path);
+    }
+  })();
+
+  // quote: each word lights up as the section scrolls into view
+  (function(){
+    var quoteEl = document.getElementById('quote-text');
+    var text = 'Có những giá trị không chỉ đo bằng thời gian, bởi chúng được dệt nên từ cả ký ức, sự tâm huyết và tình yêu dành cho quê hương!';
+    quoteEl.innerHTML = text.split(' ').map(function(w){
+      return '<span class="word">' + w + '</span>';
+    }).join(' ');
+    var words = quoteEl.querySelectorAll('.word');
+    var section = document.getElementById('quote');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var vh = window.innerHeight, r = section.getBoundingClientRect();
+      var start = vh * 0.62, end = vh * 0.2;
+      var p = reduce ? 1 : Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+      var n = words.length, lit = p * n;
+      for (var i = 0; i < n; i++) words[i].classList.toggle('lit', i < lit - 0.001 || p >= 0.999);
+      section.classList.toggle('done', p >= 0.999);
+    }
+    function req(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', req, {passive:true});
+    window.addEventListener('resize', req);
+    update();
+  })();
+
+  // generic reveal-on-scroll
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.2});
+    els.forEach(function(el){ obs.observe(el); });
+  })();
+</script>
+
+</body></html>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Câu chuyện nghề dệt — Lý Vinh</title>
+<meta name="description" content="Câu chuyện làng nghề dệt Phùng Xá và Khăn bông Lý Vinh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EC; --bg-card:#F1E8D6; --fg:#232220; --fg-muted:#716A5C; --accent:#A83E46;
+    --line:rgba(35,34,32,.15);
+    --brown:#3A2A20; --brown-deep:#2A1D15;
+    --font-display:'Noto Serif Display',Georgia,'Times New Roman',serif;
+    --font-body:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    color-scheme:light;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){--bg:#1C1712;--bg-card:#241E17;--fg:#F3EEE2;--fg-muted:#AFA48F;--accent:#D98C84;--line:rgba(243,238,226,.16);--brown:#33251C;--brown-deep:#251911;color-scheme:dark;}
+  }
+  :root[data-theme="dark"]{--bg:#1C1712;--bg-card:#241E17;--fg:#F3EEE2;--fg-muted:#AFA48F;--accent:#D98C84;--line:rgba(243,238,226,.16);--brown:#33251C;--brown-deep:#251911;color-scheme:dark;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:balance;}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;}}
+  .wrap{max-width:860px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));}
+  .wrap-wide{max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));}
+  .eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+
+  header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:transparent;border-bottom:1px solid transparent;transition:background .25s ease,border-color .25s ease;}
+  header.solid{background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);border-bottom-color:var(--line);}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg);}
+  .header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;max-width:1120px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:max(20px, env(safe-area-inset-right,0px));}
+  .logo-mark{height:22px;width:auto;}
+  .logo-light{display:block;} .logo-dark{display:none;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-light{display:none;} :root:not([data-theme="light"]) .logo-dark{display:block;}}
+  :root[data-theme="dark"] .logo-light{display:none;} :root[data-theme="dark"] .logo-dark{display:block;}
+  nav{display:flex;gap:28px;}
+  nav a{font-size:14px;font-weight:500;text-decoration:none;color:var(--fg-muted);white-space:nowrap;transition:color .2s ease;}
+  nav a:hover{color:var(--fg);}
+  nav a.current{color:var(--fg);}
+  @media (max-width:640px){nav{gap:16px;} nav a{font-size:12.5px;}}
+  @media (max-width:430px){.hero-story h1 span{white-space:normal;}}
+
+  /* đầu trang nằm trên ảnh khung cửi: một dải tối riêng, chữ màu kem */
+  .hero-band{--hi:#F7F1E5;--hm:#D9CEB9;--ha:#EDAEA4;--hd:32,23,16;
+    position:relative;isolation:isolate;margin-top:calc(-1 * var(--hdr,57px));
+    padding-top:calc(var(--hdr,57px) + clamp(72px,10vw,120px));padding-bottom:clamp(76px,10vw,128px);
+    background:rgb(var(--hd)) url("assets/loom.jpg") 70% center/cover no-repeat;}
+  .hero-band::before{content:"";position:absolute;inset:0;z-index:-1;background:
+      linear-gradient(to bottom, rgba(var(--hd),.66) 0, rgba(var(--hd),.26) 170px, rgba(var(--hd),.10) 360px, rgba(var(--hd),.34) 100%),
+      linear-gradient(96deg, rgba(var(--hd),.93) 0%, rgba(var(--hd),.87) 33%, rgba(var(--hd),.60) 55%, rgba(var(--hd),.20) 78%, rgba(var(--hd),.04) 100%);}
+  .hero-band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;z-index:-1;
+    background:linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 14%, transparent) 42%, color-mix(in srgb, var(--bg) 62%, transparent) 74%, var(--bg));}
+  .hero-story{padding-block:0;}
+  @keyframes heroIn{from{opacity:0;transform:translateY(20px);filter:blur(6px);}to{opacity:1;transform:none;filter:none;}}
+  .hero-story .eyebrow,.hero-story h1 span,.hero-story .sub,.hero-story .since{animation:heroIn 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both;}
+  .hero-story .eyebrow{--d:.05s;}
+  .hero-story h1 span:nth-child(1){--d:.16s;} .hero-story h1 span:nth-child(2){--d:.27s;} .hero-story h1 span:nth-child(3){--d:.38s;}
+  .hero-story .sub:nth-of-type(1){--d:.54s;} .hero-story .sub:nth-of-type(2){--d:.66s;}
+  .hero-story .since{--d:.82s;}
+  .hero-story .eyebrow{color:var(--ha);}
+  .hero-story h1{font-size:clamp(34px,5.4vw,54px);line-height:1.1;margin-top:16px;color:var(--hi);}
+  .hero-story h1 span{display:block;white-space:nowrap;}
+  .hero-story .sub{margin:22px 0 0;max-width:52ch;color:var(--hm);font-size:17px;}
+  .hero-story .sub + .sub{margin-top:14px;}
+
+  .since{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:46px;}
+  .since .num{flex:0 0 auto;font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3.2vw,38px);line-height:1;color:var(--ha);}
+  .since .dash{flex:0 0 auto;width:30px;height:1px;background:rgba(247,241,229,.45);}
+  .since .cap{text-align:left;max-width:23ch;font-size:13px;line-height:1.55;color:var(--hm);letter-spacing:.04em;}
+
+  /* header trong suốt khi còn nằm trên ảnh */
+  header.on-dark.solid{background:rgba(32,23,16,.84);border-bottom-color:rgba(247,241,229,.14);}
+  header.on-dark .logo-light{display:none;}
+  header.on-dark .logo-dark{display:block;}
+  header.on-dark nav a{color:rgba(247,241,229,.74);}
+  header.on-dark nav a:hover,header.on-dark nav a.current{color:#F7F1E5;}
+
+  @media (max-width:760px){
+    .hero-band{background-position:70% 36%;padding-bottom:clamp(64px,16vw,96px);}
+    .hero-band::before{background:
+      linear-gradient(to bottom, rgba(var(--hd),.72) 0, rgba(var(--hd),.80) 30%, rgba(var(--hd),.74) 62%, rgba(var(--hd),.46) 100%);}
+    .hero-band::after{height:110px;}
+    .since{gap:10px;}
+    .since .dash{display:none;}
+    .since .cap{max-width:none;flex:1 0 100%;}
+  }
+
+  .placeholder-block{
+    margin-top:56px;
+    margin-bottom:72px;
+    padding:36px;
+    border:1px dashed var(--line);
+    border-radius:4px;
+    background:var(--bg-card);
+  }
+  .placeholder-block .eyebrow{display:block;margin-bottom:12px;}
+  .placeholder-block p{color:var(--fg-muted);font-size:15px;margin:0 0 10px;max-width:58ch;}
+  .placeholder-block p:last-child{margin-bottom:0;}
+  .placeholder-block .note{font-style:italic;font-size:13.5px;color:var(--fg-muted);opacity:.85;}
+
+
+  /* the one link style used across the site */
+  .link-arrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:14.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .2s ease;}
+  .link-arrow::after{content:"→";display:inline-block;transition:transform .25s ease;}
+  .link-arrow:hover::after{transform:translateX(5px);}
+  .link-arrow:hover{opacity:.85;}
+  .link-arrow.on-dark{color:#F3E9D6;border-bottom-color:#EBA79E;}
+
+  /* ---------- hành trình sợi: ba hình sketch (bông → cối sợi → khăn) nối bằng một sợi chỉ, vẽ dần theo cuộn chuột ---------- */
+  .journey{overflow-x:clip;background:var(--bg);color:var(--fg);padding-top:clamp(40px,6vw,80px);}
+  .journey-head{max-width:1120px;margin:0 auto;padding-inline:max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));text-align:center;}
+  .journey-head h2{font-size:clamp(28px,4.4vw,48px);line-height:1.12;margin:14px auto 0;max-width:20ch;font-weight:700;}
+  .scroll-hint{display:block;width:20px;height:34px;margin:22px auto 0;border-radius:999px;box-shadow:inset 0 0 0 1.25px color-mix(in srgb, var(--fg) 38%, transparent);position:relative;}
+  .scroll-hint i{position:absolute;left:50%;top:6px;width:4px;height:9px;margin-left:-2px;border-radius:999px;background:var(--accent);animation:hint 2.4s cubic-bezier(.65,0,.35,1) infinite;}
+  @keyframes hint{0%{transform:translateY(0);opacity:.35;}18%{opacity:1;}45%{transform:translateY(13px);opacity:1;}62%{transform:translateY(13px);opacity:.35;}100%{transform:translateY(0);opacity:.35;}}
+  @media (prefers-reduced-motion:reduce){.scroll-hint i{animation:none;top:12px;opacity:1;}}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  /* the track is a normal block: the three drawings sit in the flow (text can be added beside them later);
+     the thread canvas sticks to the screen on top and draws only the thread */
+  .journey-track{position:relative;max-width:1120px;margin:clamp(16px,3vw,32px) auto 0;padding-inline:max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));}
+  .stage{margin:0;position:relative;}
+  .stage canvas{display:block;width:100%;height:auto;}
+  .scene{position:relative;}
+  .scene-coi{margin-top:clamp(150px,20vw,270px);}
+  .scene-khan{margin-top:clamp(90px,11vw,150px);}
+  .stage-bong{width:min(50%,380px);margin:0 auto 0 0;}
+  .stage-coi{width:min(60%,480px);margin:0 0 0 auto;}
+  .stage-khan{width:min(95%,var(--cap,575px));margin:0 auto 0 0;}
+  .journey-canvas{position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;z-index:2;}
+  #thread-canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%;}
+  .journey-end{position:relative;text-align:center;padding:clamp(40px,7vw,88px) max(20px, env(safe-area-inset-left,0px)) clamp(72px,10vw,120px);}
+  .journey-end p{font-family:var(--font-display);font-size:clamp(20px,2.6vw,28px);line-height:1.35;max-width:26ch;margin:0 auto 22px;color:var(--fg);font-weight:600;}
+  @media (max-width:760px){.scroll-hint{margin-left:0;}.journey-head{text-align:left;}.journey-head h2,.journey-head p{margin-left:0;}.journey-end{text-align:left;}.journey-end p{margin-left:0;}}
+
+
+  /* ---------- chương chữ: nổi nhẹ lên khi nét vẽ chạm tới hình tương ứng ---------- */
+  .chapter{position:absolute;top:50%;transform:translateY(-50%);z-index:3;}
+  .chapter-r{right:0;width:calc(100% - min(50%,380px) - 40px);max-width:440px;}
+  .scene-coi .chapter-l{left:0;width:calc(100% - min(60%,480px) - 40px);max-width:440px;}
+  .scene-khan .chapter-r{width:calc(100% - min(95%,575px) - 40px);max-width:440px;}
+  .chapter p{margin:0 0 16px;font-size:16px;line-height:1.75;color:var(--fg-muted);text-align:justify;text-justify:inter-word;}
+  .chapter p:last-child{margin-bottom:0;}
+  .ch-num{display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(64px,8vw,104px);line-height:.9;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.2px var(--accent);margin-bottom:6px;}
+  .ch-title{font-size:clamp(26px,3.2vw,38px);line-height:1.15;font-weight:700;margin-bottom:20px;color:var(--fg);}
+  .ch-title em{font-style:italic;font-weight:600;color:var(--accent);}
+  /* float-in: mỗi dòng nổi lên lần lượt, mờ → rõ */
+  .rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1.3s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter 1.1s ease var(--d,0s);will-change:transform,opacity;}
+  .chapter.in .rv{opacity:1;transform:none;filter:none;}
+  .chapter.in .ch-num{animation:bob 7s ease-in-out 1.4s infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+  /* nhiều kiểu nhấn khác nhau, không chỉ in đậm */
+  .chapter .caps{font-size:.8em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--fg);}
+  .chapter .quote{font-family:var(--font-display);font-style:italic;font-size:1.12em;color:var(--fg);}
+  .chapter .year{font-family:var(--font-display);font-weight:700;font-size:1.7em;line-height:1;color:var(--accent);letter-spacing:-.01em;white-space:nowrap;}
+  .chapter .year-sm{font-family:var(--font-display);font-weight:700;font-size:1.5em;line-height:1;color:var(--accent);}
+  .chapter .name{font-weight:600;color:var(--fg);border-bottom:1.5px solid var(--accent);padding-bottom:1px;}
+  .chapter .brand{font-family:var(--font-display);font-weight:600;font-size:1.06em;color:var(--fg);}
+  .chapter .soft{color:var(--fg);}
+  .chapter .tam{font-style:italic;color:var(--fg);}
+  .chapter .swipe{color:var(--fg);font-weight:500;background:linear-gradient(color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent) 22%,transparent)) 0 88%/0% 46% no-repeat;transition:background-size 1.2s cubic-bezier(.4,0,.2,1) calc(var(--d,0s) + .9s);}
+  .chapter.in .swipe{background-size:100% 46%;}
+  .chapter .trio{display:inline-flex;flex-wrap:wrap;gap:6px 8px;vertical-align:middle;margin:2px 0;}
+  .chapter .trio b{font-family:var(--font-display);font-weight:600;font-size:1.08em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:999px;padding:1px 12px 3px;}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none;}.chapter .swipe{background-size:100% 46%;transition:none;}.chapter.in .ch-num{animation:none;}}
+  @media (max-width:979px){
+    .scene{display:flex;flex-direction:column;}
+    .chapter,.chapter-r,.scene-coi .chapter-l,.scene-khan .chapter-r{position:relative;top:auto;transform:none;width:100%;max-width:520px;order:-1;margin-bottom:28px;padding:18px 18px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);border-radius:6px;}
+  }
+
+  footer{background:var(--brown-deep);color:#CFC5B2;padding-block:48px;}
+  .footer-row{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+  .footer-col h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8A7F6C;margin:0 0 14px;font-weight:600;}
+  .footer-col a, .footer-col p{display:block;font-size:14px;color:#CFC5B2;text-decoration:none;margin-bottom:9px;}
+  .footer-col a:hover{color:#F3EEE2;}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid rgba(243,238,226,.12);font-size:12.5px;color:#8A7F6C;}
+  .footer-bottom{justify-content:center !important;text-align:center;}
+  .footer-col.co .co-name{font-size:13px;letter-spacing:.06em;color:#F3EEE2;margin:0;}
+  .footer-col.contact{max-width:40ch;}
+  .footer-col.contact .k{color:#8A7F6C;}
+  .footer-col.contact a.fb{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <a href="index.html" aria-label="Lý Vinh">
+      <img class="logo-mark logo-light" src="assets/logo-black.png" alt="Lý Vinh">
+      <img class="logo-mark logo-dark" src="assets/logo-white.png" alt="Lý Vinh">
+    </a>
+    <nav>
+      <a href="cau-chuyen.html" class="current">Câu chuyện</a>
+      <a href="san-pham.html">Sản phẩm</a>
+      <a href="index.html#lien-he">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero-band">
+  <section class="wrap-wide hero-story">
+    <div class="eyebrow">Câu chuyện nghề dệt</div>
+    <h1><span>Gần một thế kỷ</span><span>giữ nhịp thoi đưa</span><span>trên đất Phùng Xá</span></h1>
+    <p class="sub">Nằm cách trung tâm Hà Nội khoảng 40km về phía Nam, có một ngôi làng nhỏ đã dành gần trọn một thế kỷ để sống cùng sợi bông và nghề dệt.</p>
+    <p class="sub">Từ cái nôi giàu bản sắc ấy, hành trình của Khăn Bông Lý Vinh bắt đầu, bằng sự trân trọng những giá trị truyền thống và tâm huyết tạo nên những sản phẩm chuẩn mực nhất.</p>
+
+    <div class="since">
+      <span class="num">~100 năm</span>
+      <span class="dash" aria-hidden="true"></span>
+      <span class="cap">Bề dày truyền thống của làng nghề dệt Phùng Xá</span>
+    </div>
+  </section>
+  </div>
+
+  <section class="journey" id="hanh-trinh-soi" aria-labelledby="journey-title">
+    <div class="journey-head">
+      <div class="eyebrow">Hành trình thương hiệu</div>
+      <h2 id="journey-title">Từng bước dệt nên giá trị từ những điều mộc mạc nhất</h2>
+      <span class="scroll-hint" role="img" aria-label="Cuộn chuột xuống để xem hành trình của sợi chỉ"><i></i></span>
+    </div>
+    <div class="journey-track" id="journey-track">
+      <div class="scene scene-bong"><figure class="stage stage-bong"><canvas data-src="assets/sk-bong.webp" width="1500" height="1129" role="img" aria-label="Hình phác họa tay những búp bông cotton đã nở"></canvas></figure>
+      <div class="chapter chapter-r" data-ch="0">
+        <span class="ch-num rv" style="--d:0s" aria-hidden="true">01</span>
+        <h3 class="ch-title rv" style="--d:.08s">Cái <em>nôi</em> nghề dệt</h3>
+        <p class="rv" style="--d:.2s">Nép mình bên dòng sông Đáy, làng Phùng Xá là một trong những cái nôi dệt thủ công lâu đời bậc nhất của “xứ trăm nghề” - tỉnh Hà Tây cũ.</p>
+        <p class="rv" style="--d:.34s">Bén rễ từ năm 1929, trải qua bao nhiêu thăng trầm, nghề dệt đã hòa vào nhịp thở của ngôi làng, từng sợi bông kết tinh sự khéo léo và niềm tự hào của bao thế hệ con người nơi đây.</p>
+      </div>
+    </div>
+      <div class="scene scene-coi"><figure class="stage stage-coi"><canvas data-src="assets/sk-coi.webp" width="1500" height="912" role="img" aria-label="Hình phác họa tay một cối sợi hình nón cụt quấn đầy sợi"></canvas></figure>
+      <div class="chapter chapter-l" data-ch="1">
+        <span class="ch-num rv" style="--d:0s" aria-hidden="true">02</span>
+        <h3 class="ch-title rv" style="--d:.08s">Sợi chỉ <em>“nối”</em> nghề</h3>
+        <p class="rv" style="--d:.2s">Năm 2004, với khát vọng lập nghiệp trên chính quê hương và tiếp nối nghề truyền thống cho thế hệ mai sau, ông Hoàng Đức Vinh khởi nghiệp từ hai bàn tay trắng, sáng lập thương hiệu <span class="swipe">Khăn Bông Lý Vinh</span>.</p>
+        <p class="rv" style="--d:.34s">Vượt qua muôn vàn thiếu thốn, thương hiệu từng bước khẳng định chỗ đứng bằng chữ <em class="tam">“Tâm”</em> của người làm nghề, lấy sự nhẫn nại và tâm huyết làm điểm tựa vững vàng cho từng sản phẩm trao đi.</p>
+      </div>
+    </div>
+      <div class="scene scene-khan"><figure class="stage stage-khan"><canvas data-src="assets/sk-khan.webp" width="1800" height="1852" role="img" aria-label="Hình phác họa tay chiếc khăn bông hoàn chỉnh"></canvas></figure>
+      <div class="chapter chapter-r" data-ch="2">
+        <span class="ch-num rv" style="--d:0s" aria-hidden="true">03</span>
+        <h3 class="ch-title rv" style="--d:.08s">Nếp khăn <em>di sản</em></h3>
+        <p class="rv" style="--d:.2s">Ngày nay, Khăn Bông Lý Vinh vẫn không ngừng cải tiến quy trình và chất liệu, để những chiếc khăn ngày càng mềm mại, bền bỉ và dịu nhẹ trên làn da nhạy cảm.</p>
+        <p class="rv" style="--d:.34s">Sự khắt khe từ việc tuyển chọn nguồn nguyên liệu sạch, đạt chuẩn chất lượng đến quy trình đóng gói, thành phẩm cũng chính là cách thương hiệu tiếp tục <span class="swipe">gìn giữ và nâng tầm nghề dệt truyền thống</span>.</p>
+      </div>
+    </div>
+      <div class="journey-canvas"><canvas id="thread-canvas" aria-hidden="true"></canvas></div>
+    </div>
+    <div class="journey-end">
+      <p>Mỗi chiếc khăn là một hành trình nhỏ, đi qua bàn tay người thợ Phùng Xá.</p>
+      <a class="link-arrow" href="san-pham.html">Xem các mẫu khăn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer id="lien-he">
+  <div class="wrap-wide">
+    <div class="footer-row">
+      <div class="footer-col co">
+        <img class="logo-mark" src="assets/logo-white.png" alt="Lý Vinh" style="height:20px;margin-bottom:14px;">
+        <p class="co-name">CÔNG TY TNHH DỆT MAY LÝ VINH</p>
+      </div>
+      <div class="footer-col">
+        <h4>Điều hướng</h4>
+        <a href="index.html">Trang chủ</a>
+        <a href="cau-chuyen.html">Câu chuyện</a>
+        <a href="san-pham.html">Sản phẩm</a>
+      </div>
+      <div class="footer-col contact">
+        <h4>Liên hệ</h4>
+        <p><span class="k">Địa chỉ:</span> Thôn Phùng Xá, Xã Hồng Sơn, Thành phố Hà Nội, Việt Nam</p>
+        <p><span class="k">Điện thoại:</span> 0984 732 676 - 0978 438 833</p>
+        <p><span class="k">Email:</span> DMlyvinh@gmail.com</p>
+        <p><span class="k">Facebook:</span> <a class="fb" href="https://www.facebook.com/profile.php?id=100057351013828" target="_blank" rel="noopener">Khăn bông Lý Vinh</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Copyright 2026, All Rights Reserved</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){                       // đầu trang nằm trên ảnh: header trong suốt tới khi cuộn qua
+  var h=document.querySelector('header'), band=document.querySelector('.hero-band');
+  if(!h||!band) return;
+  function set(){
+    document.documentElement.style.setProperty('--hdr', h.offsetHeight+'px');
+    h.classList.toggle('solid', (window.scrollY||document.documentElement.scrollTop) > 4);
+    h.classList.toggle('on-dark', band.getBoundingClientRect().bottom > h.offsetHeight+1);
+  }
+  addEventListener('scroll', set, {passive:true}); addEventListener('resize', set);
+  addEventListener('load', set); set();
+})();
+(function(){
+  var META = {"bong": {"w": 1500, "h": 1129, "rel": 1.0, "exit": [0.5061720430107527, 0.9867139061116031], "exit_dir": [-0.6283090784492311, 0.7779638178850468]}, "coi": {"w": 1500, "h": 912, "rel": 1.0, "entry": [0.9506666666666667, 0.20833333333333334], "exit": [0.992, 0.9418859649122807], "tailattach": [0.4533333333333333, 0.7171052631578947], "entry_dir": [0.9443670728650712, -0.3288933439403377], "exit_dir": [0.969025973681563, 0.24695882719696177]}, "khan": {"w": 1800, "h": 1852, "rel": 1.0, "entry": [0.9784871616932685, 0.02327150084317032], "entry_dir": [0.6786630629630526, -0.7344497579614332]}};
+  var track = document.getElementById('journey-track');
+  var tcv = document.getElementById('thread-canvas'), ctx = tcv.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stages = [].slice.call(track.querySelectorAll('.stage canvas'));
+  var keys = ['bong', 'coi', 'khan'];
+  var W = 0, CH = 0, dpr = 1, vh = 0, ticking = false, viewTop = 0, viewBot = 0, inkRGB = [58, 42, 32];
+  var T1 = null, T2 = null, intro = reduce ? 1 : 0, introStart = 0;
+
+  function clamp(v, a, b){ return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, v)); }
+  function ease(u){ return u * u * (3 - 2 * u); }
+  function mk(arr){ var y0 = 1e9, y1 = -1e9; for (var i = 1; i < arr.length; i += 2){ if (arr[i] < y0) y0 = arr[i]; if (arr[i] > y1) y1 = arr[i]; } arr.y0 = y0 - 4; arr.y1 = y1 + 4; return arr; }
+  function bez(p0, p1, p2, p3, n){ var o = []; for (var i = 0; i <= n; i++){ var t = i / n, u = 1 - t; o.push(u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]); } return o; }
+
+  // ---------- ink colour follows the theme (brown on cream, cream on dark) ----------
+  function readInk(){
+    try { var m = getComputedStyle(document.getElementById('hanh-trinh-soi')).color.match(/[\d.]+/g); if (m && m.length >= 3){ var l = (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255; inkRGB = l < 0.4 ? [58, 42, 32] : [+m[0], +m[1], +m[2]]; } } catch (e) {}
+  }
+
+  // ---------- one hand-drawn thread (two passes + gentle tremor, smoothed) ----------
+  function sk(pts, r, lw, a, seed){
+    if (r <= 0 || pts.length < 4) return;
+    if (pts.y1 < viewTop || pts.y0 > viewBot) return;
+    var n = pts.length / 2, m = clamp(r) * (n - 1), last = Math.floor(m), f = m - last;
+    for (var pass = 0; pass < 2; pass++){
+      var sd = seed + pass * 3.1, j = 1.1 * (pass ? 1.3 : 1), ox = pass ? 0.9 : 0, oy = pass ? 0.7 : 0, P = [];
+      for (var i = 0; i <= last && i < n; i++){
+        P.push(pts[2*i] + ox + j * (Math.sin(i * 0.19 + sd) * 0.65 + Math.sin(i * 0.071 + sd * 2.3) * 0.35),
+               pts[2*i+1] + oy + j * (Math.cos(i * 0.17 + sd) * 0.65 + Math.cos(i * 0.083 + sd * 1.7) * 0.35));
+      }
+      if (f > 0 && last < n - 1){ var q = last + 1, px = P[P.length - 2], py = P[P.length - 1]; P.push(px + (pts[2*q] + ox - px) * f, py + (pts[2*q+1] + oy - py) * f); }
+      var cnt = P.length / 2; if (cnt < 2) continue;
+      ctx.beginPath(); ctx.moveTo(P[0], P[1]);
+      for (var k = 1; k < cnt - 1; k++) ctx.quadraticCurveTo(P[2*k], P[2*k+1], (P[2*k] + P[2*k+2]) / 2, (P[2*k+1] + P[2*k+3]) / 2);
+      ctx.lineTo(P[2*cnt-2], P[2*cnt-1]);
+      ctx.strokeStyle = 'rgba(' + inkRGB.join(',') + ',' + (pass ? a * 0.45 : a) + ')';
+      ctx.lineWidth = pass ? lw * 0.65 : lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    }
+  }
+  // ---------- WebGL reveal of a sketch: R = ink strength, G = the moment each pixel gets drawn ----------
+  var VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*0.5+0.5;gl_Position=vec4(a,0.,1.);}';
+  var FS = 'precision mediump float;varying vec2 v;uniform sampler2D tx;uniform float p;uniform vec3 col;void main(){vec4 s=texture2D(tx,vec2(v.x,1.-v.y));float vis=clamp((p*1.05-s.g)*28.,0.,1.);float al=s.r*vis;gl_FragColor=vec4(col*al,al);}';
+  function initStage(cv, i){
+    var st = {cv: cv, p: -1, ready: false, gl: null};
+    var img = new Image();
+    img.onload = function(){
+      var gl = null; try { gl = cv.getContext('webgl', {premultipliedAlpha: true, alpha: true}); } catch (e) {}
+      if (!gl){ st.fallback = img; st.ready = true; req(); return; }
+      function sh(t, src){ var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+      var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      var tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      st.gl = gl; st.uP = gl.getUniformLocation(pr, 'p'); st.uC = gl.getUniformLocation(pr, 'col'); st.ready = true; req();
+    };
+    img.src = cv.getAttribute('data-src');
+    return st;
+  }
+  var S = stages.map(initStage);
+  function drawStage(st, p){
+    if (!st.ready) return;
+    p = clamp(p); var key = Math.round(p * 600) + ':' + inkRGB.join(',');
+    if (st.key === key) return; st.key = key;
+    if (st.gl){
+      var gl = st.gl; gl.viewport(0, 0, st.cv.width, st.cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(st.uP, p); gl.uniform3f(st.uC, inkRGB[0] / 255, inkRGB[1] / 255, inkRGB[2] / 255); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    } else if (st.fallback){        // no WebGL: show the finished sketch
+      var c2 = st.cv.getContext('2d'), w = st.cv.width, h = st.cv.height; c2.clearRect(0, 0, w, h); c2.drawImage(st.fallback, 0, 0);
+      var d = c2.getImageData(0, 0, w, h), px = d.data;
+      for (var i = 0; i < px.length; i += 4){ var a = px[i]; px[i] = inkRGB[0]; px[i+1] = inkRGB[1]; px[i+2] = inkRGB[2]; px[i+3] = a; }
+      c2.putImageData(d, 0, 0);
+    }
+  }
+
+  var scenes = [].slice.call(track.querySelectorAll('.scene'));
+  var chapters = [].slice.call(track.querySelectorAll('.chapter'));
+
+  // one round, smooth thread: it leaves A along A's own direction and arrives at B coming in against B's outward direction
+  function thread(A, dA, B, dB){
+    var dist = Math.hypot(B[0] - A[0], B[1] - A[1]), h1 = Math.min(0.5 * dist, 240), h2 = Math.min(0.42 * dist, 200);
+    return mk(bez(A, [A[0] + dA[0] * h1, A[1] + dA[1] * h1], [B[0] + dB[0] * h2, B[1] + dB[1] * h2], B, 180));
+  }
+  function actual(i, name){   // where an anchor really is right now, in track coordinates
+    var r = stages[i].getBoundingClientRect(), tr = track.getBoundingClientRect(), m = META[keys[i]][name];
+    return [r.left - tr.left + m[0] * r.width, r.top - tr.top + m[1] * r.height];
+  }
+
+  // the thread canvas covers the whole track and scrolls with the page (no sticky canvas = no lag against the drawings);
+  // its geometry is measured once per resize, only the amount drawn changes with scrolling
+  var G = null, offX = 0;
+  function measure(){
+    var A = actual(0, 'exit'), B = actual(1, 'entry'), C = actual(1, 'exit'), D = actual(2, 'entry');
+    G = {A: A, B: B, C: C, D: D,
+         T1: thread(A, META.bong.exit_dir, B, META.coi.entry_dir),
+         T2: thread(C, META.coi.exit_dir, D, META.khan.entry_dir)};
+  }
+  function frame(){
+    ticking = false;
+    if (!G) return;
+    var vtop = track.getBoundingClientRect().top;
+    viewTop = -10; viewBot = CH + 10;
+    var penVp = reduce ? 1e9 : vh * 0.8, pen0 = penVp - vtop;
+    readInk();
+    // every sketch draws itself as you scroll; the boll starts when it comes up the screen
+    var pB = 1;
+    if (!reduce){
+      var rb = stages[0].getBoundingClientRect(), topAbs = rb.top + window.scrollY, start = Math.max(0, topAbs - vh * 0.75);
+      pB = clamp((window.scrollY - start) / (rb.height * 0.95));
+    }
+    var rC = stages[1].getBoundingClientRect(), rK = stages[2].getBoundingClientRect();
+    var pC = reduce ? 1 : clamp((penVp - rC.top) / (rC.height * 0.92)), pK = reduce ? 1 : clamp((penVp - rK.top) / (rK.height * 0.92));
+    drawStage(S[0], pB); drawStage(S[1], pC); drawStage(S[2], pK);
+    var pp = [pB, pC, pK];
+    for (var ci = 0; ci < chapters.length; ci++){ if (reduce || pp[ci] > 0.12) chapters[ci].classList.add('in'); }
+
+    ctx.setTransform(dpr, 0, 0, dpr, offX * dpr, 0); ctx.clearRect(-offX, 0, W, CH);
+    var r1 = reduce ? 1 : clamp((pen0 - G.A[1]) / (G.B[1] - G.A[1]));
+    if (!reduce) r1 = Math.min(r1, clamp((pB - 0.9) / 0.1));
+    var r2 = reduce ? 1 : clamp((pen0 - rC.height * 0.14 - G.C[1]) / (G.D[1] - G.C[1]));
+    sk(G.T1, r1, 1.7, 0.95, 5); sk(G.T2, r2, 1.7, 0.95, 17);
+  }
+  function req(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  function size(){
+    var cw = tcv.parentNode.clientWidth;
+    W = Math.round(cw); CH = Math.round(track.offsetHeight); vh = window.innerHeight;
+    offX = track.getBoundingClientRect().left - tcv.parentNode.getBoundingClientRect().left;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    while (W * CH * dpr * dpr > 16e6 && dpr > 1) dpr -= 0.25;
+    tcv.width = Math.round(W * dpr); tcv.height = Math.round(CH * dpr);
+    measure();
+  }
+  window.addEventListener('scroll', req, {passive: true});
+  window.addEventListener('resize', function(){ size(); req(); });
+  window.addEventListener('load', function(){ size(); req(); });
+  try { new MutationObserver(function(){ S.forEach(function(s){ s.key = null; }); req(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); } catch (e) {}
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ S.forEach(function(s){ s.key = null; }); req(); }); } catch (e) {}
+  size(); frame();
+})();
+</script>
+</body>
+</html>
