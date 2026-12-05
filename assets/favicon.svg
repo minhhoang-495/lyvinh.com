@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lý Vinh">
+  <rect width="32" height="32" rx="6" fill="#3A2A20"/>
+  <!-- sợi dọc -->
+  <rect x="7.5" y="3" width="6" height="26" fill="#F4EDDE"/>
+  <rect x="18.5" y="3" width="6" height="26" fill="#F4EDDE"/>
+  <!-- sợi ngang, đan lên trên sợi dọc -->
+  <rect x="3" y="7.5" width="26" height="6" fill="#EDE3D0"/>
+  <rect x="3" y="18.5" width="26" height="6" fill="#EDE3D0"/>
+  <!-- chỗ đan: sợi dọc nổi lên ở hai ô chéo nhau -->
+  <rect x="7.5" y="7.5" width="6" height="6" fill="#F4EDDE"/>
+  <rect x="18.5" y="18.5" width="6" height="6" fill="#F4EDDE"/>
+  <!-- một sợi chỉ đỏ -->
+  <rect x="14.6" y="3" width="1.6" height="26" fill="#A83E46"/>
+</svg>

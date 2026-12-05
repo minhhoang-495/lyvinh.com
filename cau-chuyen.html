@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
-<title>Câu chuyện nghề dệt — Lý Vinh</title>
-<meta name="description" content="Câu chuyện làng nghề dệt Phùng Xá và Khăn bông Lý Vinh.">
+<title>Câu chuyện nghề dệt — Khăn bông Lý Vinh</title>
+<meta name="description" content="Gần một thế kỷ giữ nhịp thoi đưa trên đất Phùng Xá, và hành trình của thương hiệu Khăn bông Lý Vinh từ năm 2004.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#FAF6EC; --bg-card:#F1E8D6; --fg:#232220; --fg-muted:#716A5C; --accent:#A83E46;
     --line:rgba(35,34,32,.15);
     --brown:#3A2A20; --brown-deep:#2A1D15;
     --font-display:'Noto Serif Display',Georgia,'Times New Roman',serif;
-    --font-body:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    --font-body:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
     color-scheme:light;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
@@ -110,9 +110,7 @@
 
   /* the one link style used across the site */
   .link-arrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-size:14.5px;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .2s ease;}
-  .link-arrow::after{content:"→";display:inline-block;transition:transform .25s ease;}
-  .link-arrow:hover::after{transform:translateX(5px);}
-  .link-arrow:hover{opacity:.85;}
+  .link-arrow:hover{opacity:.85;border-bottom-color:currentColor;}
   .link-arrow.on-dark{color:#F3E9D6;border-bottom-color:#EBA79E;}
 
   /* ---------- hành trình sợi: ba hình sketch (bông → cối sợi → khăn) nối bằng một sợi chỉ, vẽ dần theo cuộn chuột ---------- */
@@ -139,7 +137,16 @@
   #thread-canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%;}
   .journey-end{position:relative;text-align:center;padding:clamp(40px,7vw,88px) max(20px, env(safe-area-inset-left,0px)) clamp(72px,10vw,120px);}
   .journey-end p{font-family:var(--font-display);font-size:clamp(20px,2.6vw,28px);line-height:1.35;max-width:26ch;margin:0 auto 22px;color:var(--fg);font-weight:600;}
-  @media (max-width:760px){.scroll-hint{margin-left:0;}.journey-head{text-align:left;}.journey-head h2,.journey-head p{margin-left:0;}.journey-end{text-align:left;}.journey-end p{margin-left:0;}}
+  .end-links{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;}
+  .replay{
+    font-family:var(--font-body);font-size:14.5px;font-weight:600;letter-spacing:.01em;
+    color:var(--fg-muted);background:none;border:0;border-bottom:1px solid var(--line);
+    padding:0 0 3px;cursor:pointer;
+    transition:color .2s ease, border-bottom-color .2s ease;
+  }
+  .replay:hover{color:var(--fg);border-bottom-color:var(--fg);}
+  .replay:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+  @media (max-width:760px){.scroll-hint{margin-left:0;}.journey-head{text-align:left;}.journey-head h2,.journey-head p{margin-left:0;}.journey-end{text-align:left;}.journey-end p{margin-left:0;}.end-links{justify-content:flex-start;}}
 
 
   /* ---------- chương chữ: nổi nhẹ lên khi nét vẽ chạm tới hình tương ứng ---------- */
@@ -188,6 +195,19 @@
   .footer-col.contact .k{color:#8A7F6C;}
   .footer-col.contact a.fb{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px;}
 </style>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Khăn bông Lý Vinh">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Câu chuyện nghề dệt — Khăn bông Lý Vinh">
+<meta property="og:description" content="Gần một thế kỷ giữ nhịp thoi đưa trên đất Phùng Xá, và hành trình của thương hiệu Khăn bông Lý Vinh từ năm 2004.">
+<meta property="og:image" content="/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Khăn dệt Lý Vinh xếp thành hình ngôi sao trên nền kem">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
@@ -256,7 +276,10 @@
     </div>
     <div class="journey-end">
       <p>Mỗi chiếc khăn là một hành trình nhỏ, đi qua bàn tay người thợ Phùng Xá.</p>
-      <a class="link-arrow" href="san-pham.html">Xem các mẫu khăn</a>
+      <div class="end-links">
+        <button type="button" class="replay" id="replay">Xem lại hành trình</button>
+        <a class="link-arrow" href="san-pham.html">Xem các mẫu khăn</a>
+      </div>
     </div>
   </section>
 
@@ -444,6 +467,55 @@
   try { new MutationObserver(function(){ S.forEach(function(s){ s.key = null; }); req(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); } catch (e) {}
   try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ S.forEach(function(s){ s.key = null; }); req(); }); } catch (e) {}
   size(); frame();
+})();
+
+// Cuộn mượt, chỉ ở trang này. Một nấc lăn chuột nhảy cả trăm pixel, nên nét vẽ
+// của hành trình sợi hiện ra thành từng cụm giật. Nội suy khoảng nhảy đó thì
+// sợi chỉ kéo ra liền mạch. Chuột cảm ứng, bàn phím và chế độ giảm chuyển động
+// giữ nguyên cách cuộn gốc của trình duyệt.
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches || !matchMedia('(pointer: fine)').matches) return;
+
+  var target = window.scrollY, current = target, raf = null;
+  var EASE = 0.14, LINE = 36;
+
+  function limit(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+  function sync(){ target = current = window.scrollY; }
+
+  function step(){
+    current += (target - current) * EASE;
+    if (Math.abs(target - current) < 0.5){ current = target; raf = null; }
+    else { raf = requestAnimationFrame(step); }
+    window.scrollTo(0, current);
+  }
+
+  window.addEventListener('wheel', function(e){
+    if (e.ctrlKey || e.defaultPrevented) return;          // đang phóng to thì để yên
+    var d = e.deltaY;
+    if (e.deltaMode === 1) d *= LINE;                      // Firefox trả về số dòng
+    else if (e.deltaMode === 2) d *= window.innerHeight;
+    e.preventDefault();
+    target = Math.min(limit(), Math.max(0, target + d));
+    if (!raf) raf = requestAnimationFrame(step);
+  }, {passive:false});
+
+  // mọi cách cuộn khác (kéo thanh cuộn, bàn phím, nhảy tới neo) ghi đè vị trí ảo
+  window.addEventListener('scroll', function(){ if (!raf) sync(); }, {passive:true});
+  window.addEventListener('resize', sync);
+  reduce.addEventListener('change', function(e){ if (e.matches) { sync(); } });
+
+  // nút xem lại: đưa người đọc về đầu hành trình rồi để hiệu ứng chạy lại
+  var btn = document.getElementById('replay'), sec = document.getElementById('hanh-trinh-soi');
+  if (btn && sec){
+    btn.addEventListener('click', function(){
+      var hdr = document.querySelector('header');
+      var y = sec.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 12;
+      sync();
+      target = Math.max(0, y);
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+  }
 })();
 </script>
 </body>
