@@ -466,53 +466,20 @@
   size(); frame();
 })();
 
-// Cuộn mượt, chỉ ở trang này. Một nấc lăn chuột nhảy cả trăm pixel, nên nét vẽ
-// của hành trình sợi hiện ra thành từng cụm giật. Nội suy khoảng nhảy đó thì
-// sợi chỉ kéo ra liền mạch. Chuột cảm ứng, bàn phím và chế độ giảm chuyển động
-// giữ nguyên cách cuộn gốc của trình duyệt.
+
+</script>
+<script src="/assets/smooth-scroll.js"></script>
+<script>
+// nút xem lại: đưa người đọc về đầu hành trình rồi để nét vẽ chạy lại từ đầu
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduce.matches || !matchMedia('(pointer: fine)').matches) return;
-
-  var target = window.scrollY, current = target, raf = null;
-  var EASE = 0.14, LINE = 36;
-
-  function limit(){ return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
-  function sync(){ target = current = window.scrollY; }
-
-  function step(){
-    current += (target - current) * EASE;
-    if (Math.abs(target - current) < 0.5){ current = target; raf = null; }
-    else { raf = requestAnimationFrame(step); }
-    window.scrollTo(0, current);
-  }
-
-  window.addEventListener('wheel', function(e){
-    if (e.ctrlKey || e.defaultPrevented) return;          // đang phóng to thì để yên
-    var d = e.deltaY;
-    if (e.deltaMode === 1) d *= LINE;                      // Firefox trả về số dòng
-    else if (e.deltaMode === 2) d *= window.innerHeight;
-    e.preventDefault();
-    target = Math.min(limit(), Math.max(0, target + d));
-    if (!raf) raf = requestAnimationFrame(step);
-  }, {passive:false});
-
-  // mọi cách cuộn khác (kéo thanh cuộn, bàn phím, nhảy tới neo) ghi đè vị trí ảo
-  window.addEventListener('scroll', function(){ if (!raf) sync(); }, {passive:true});
-  window.addEventListener('resize', sync);
-  reduce.addEventListener('change', function(e){ if (e.matches) { sync(); } });
-
-  // nút xem lại: đưa người đọc về đầu hành trình rồi để hiệu ứng chạy lại
   var btn = document.getElementById('replay'), sec = document.getElementById('hanh-trinh-soi');
-  if (btn && sec){
-    btn.addEventListener('click', function(){
-      var hdr = document.querySelector('header');
-      var y = sec.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 12;
-      sync();
-      target = Math.max(0, y);
-      if (!raf) raf = requestAnimationFrame(step);
-    });
-  }
+  if (!btn || !sec) return;
+  btn.addEventListener('click', function(){
+    var hdr = document.querySelector('header');
+    var y = Math.max(0, sec.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 12);
+    if (window.lvScroll){ window.lvScroll.sync(); window.lvScroll.to(y); }
+    else window.scrollTo(0, y);
+  });
 })();
 </script>
 </body>
