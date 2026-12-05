@@ -15,3 +15,20 @@
     Cache-Control = "public, max-age=0, must-revalidate"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Biểu tượng và ảnh chia sẻ hay bị thay tại chỗ mà không đổi tên tệp, nên không
+# được đặt immutable, nếu không bản cũ sẽ nằm lại trong máy người xem cả năm.
+[[headers]]
+  for = "/assets/favicon-*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+[[headers]]
+  for = "/assets/og-image.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
