@@ -3,3 +3,7 @@ Thumbs.db
 *.swp
 node_modules/
 .netlify/
+
+# Impeccable: per-developer settings
+.impeccable/config.local.json
+.claude/settings.local.json
