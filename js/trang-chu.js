@@ -261,3 +261,32 @@
     }, {threshold:0.2});
     els.forEach(function(el){ obs.observe(el); });
   })();
+
+  // Thanh liên hệ trên điện thoại: hiện khi phần hero đã cuộn qua, ẩn khi
+  // khách đã nhìn thấy khối Liên hệ ở chân trang (khỏi lặp hai lần một màn).
+  (function(){
+    var bar = document.getElementById('actionbar');
+    var hero = document.getElementById('hero');
+    var foot = document.getElementById('lien-he');
+    if (!bar || !hero || !foot || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('show'); return; }
+    var heroOn = true, footOn = false;
+    function sync(){ bar.classList.toggle('show', !heroOn && !footOn); }
+    new IntersectionObserver(function(e){ heroOn = e[0].isIntersecting; sync(); }, {rootMargin:'0px 0px -40% 0px'}).observe(hero);
+    new IntersectionObserver(function(e){ footOn = e[0].isIntersecting; sync(); }, {threshold:0.15}).observe(foot);
+  })();
+
+  // Video hero: một số trình duyệt điện thoại (iPhone ở chế độ Nguồn điện thấp,
+  // trình duyệt trong Facebook/Zalo, tiết kiệm dữ liệu) chặn tự phát. Thử phát
+  // lại khi trang hiện ra và ở lần chạm/cuộn đầu tiên, để mọi máy đều thấy video.
+  (function(){
+    var v = document.querySelector('.hero video');
+    if (!v) return;
+    v.muted = true; v.setAttribute('muted', '');
+    function kick(){ if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+    kick();
+    v.addEventListener('loadeddata', kick, {once:true});
+    ['touchstart','pointerdown','scroll','keydown'].forEach(function(t){
+      window.addEventListener(t, kick, {once:true, passive:true});
+    });
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) kick(); });
+  })();

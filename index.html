@@ -674,7 +674,8 @@
       mask-image:linear-gradient(to left,#000 50%,transparent 100%);
     }
     .head-img{padding-block:calc(14px * (1 - var(--c)));}
-    .head-link{right:max(20px, env(safe-area-inset-right,0px));}
+    .link-arrow.head-link{right:max(20px, env(safe-area-inset-right,0px));}
+    .head.compact .head-text h2{max-width:calc(100vw - 170px);overflow:hidden;text-overflow:ellipsis;}
     .piece{
       position:relative;top:auto;min-height:0;transform:none;box-shadow:none;clip-path:none;
       grid-template-rows:none;padding-top:36px;padding-bottom:36px;
@@ -739,7 +740,59 @@
   .footer-col.contact{max-width:40ch;}
   .footer-col.contact .k{color:#8A7F6C;}
   .footer-col.contact a.fb{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px;}
+  /* ---------- contact: header (desktop) + action bar (touch) ---------- */
+  .footer-col.contact a.inl{display:inline;margin:0;padding-block:6px;}
+  .header-row nav{margin-left:auto;}
+  .hd-contact{display:flex;align-items:center;gap:6px;margin-left:28px;padding-left:24px;
+    border-left:1px solid rgba(243,238,226,.28);transition:border-color .35s ease;}
+  header.scrolled .hd-contact{border-color:var(--line);}
+  .hd-contact a{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;
+    border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap;
+    font-variant-numeric:tabular-nums;letter-spacing:.01em;
+    transition:color .3s ease, background-color .3s ease, border-color .3s ease, transform .15s ease;}
+  .hd-contact svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
+  .hd-call{color:#F3EEE2;border:1px solid rgba(243,238,226,.45);}
+  .hd-call:hover{background:rgba(243,238,226,.12);border-color:rgba(243,238,226,.8);}
+  .hd-zalo{color:#F3EEE2;opacity:.85;}
+  .hd-zalo:hover{opacity:1;text-decoration:underline;text-decoration-style:dashed;text-underline-offset:5px;}
+  header.scrolled .hd-call{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);}
+  header.scrolled .hd-call:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:var(--accent);}
+  header.scrolled .hd-zalo{color:var(--fg-muted);opacity:1;}
+  header.scrolled .hd-zalo:hover{color:var(--fg);}
+  .hd-contact a:active{transform:scale(.97);}
+  .hd-contact a:focus-visible{outline:2px solid #D98C84;outline-offset:3px;}
+
+  .actionbar{display:none;}
+  @media (max-width:820px){
+    .hd-contact{display:none;}
+    .actionbar{
+      display:grid;grid-template-columns:1fr 1fr;
+      position:fixed;z-index:29;left:0;right:0;bottom:0;
+      padding:8px max(12px, env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px, env(safe-area-inset-left,0px));
+      gap:8px;
+      background:color-mix(in srgb, var(--brown-deep) 94%, transparent);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      border-top:1px solid rgba(243,238,226,.14);
+      transform:translateY(105%);
+      transition:transform .42s cubic-bezier(.16,1,.3,1);
+    }
+    .actionbar.show{transform:none;}
+    .actionbar a{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      height:46px;border-radius:999px;
+      font-size:14.5px;font-weight:500;text-decoration:none;color:#F3EEE2;
+      border:1px solid rgba(243,238,226,.32);
+      transition:background-color .2s ease, transform .15s ease;
+    }
+    .actionbar a:first-child{background:#F3EEE2;color:var(--brown-deep);border-color:#F3EEE2;}
+    .actionbar a:active{transform:scale(.97);}
+    .actionbar a:focus-visible{outline:2px solid #EBA79E;outline-offset:2px;}
+    .actionbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
+    footer{padding-bottom:calc(48px + 62px + env(safe-area-inset-bottom,0px));}
+  }
+  @media (prefers-reduced-motion:reduce){.actionbar{transition:none;}}
 </style>
+
 
 <header id="site-header">
   <div class="wrap header-row">
@@ -752,13 +805,20 @@
       <a href="san-pham.html">Sản phẩm</a>
       <a href="#lien-he">Liên hệ</a>
     </nav>
+    <div class="hd-contact" aria-label="Đặt hàng">
+      <a class="hd-call" href="tel:+84984732676">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.2l1.6 4-2 1.3a10.5 10.5 0 0 0 5 5l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        <span>0984 732 676</span>
+      </a>
+      <a class="hd-zalo" href="https://zalo.me/0984732676" target="_blank" rel="noopener">Zalo</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
   <section class="hero" id="hero">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/hero.webp">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp">
       <source src="assets/hero-v2.mp4" type="video/mp4">
     </video>
 
@@ -826,6 +886,17 @@
 
 </main>
 
+<nav class="actionbar" id="actionbar" aria-label="Đặt hàng nhanh">
+  <a href="tel:+84984732676">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.2l1.6 4-2 1.3a10.5 10.5 0 0 0 5 5l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+    <span>Gọi đặt hàng</span>
+  </a>
+  <a href="https://zalo.me/0984732676" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4Z"/></svg>
+    <span>Nhắn Zalo</span>
+  </a>
+</nav>
+
 <footer id="lien-he">
   <div class="wrap">
     <div class="footer-row">
@@ -842,8 +913,9 @@
       <div class="footer-col contact">
         <h4>Liên hệ</h4>
         <p><span class="k">Địa chỉ:</span> Thôn Phùng Xá, Xã Hồng Sơn, Thành phố Hà Nội, Việt Nam</p>
-        <p><span class="k">Điện thoại:</span> 0984 732 676 - 0978 438 833</p>
-        <p><span class="k">Email:</span> DMlyvinh@gmail.com</p>
+        <p><span class="k">Điện thoại:</span> <a class="inl" href="tel:+84984732676">0984 732 676</a> - <a class="inl" href="tel:+84978438833">0978 438 833</a></p>
+        <p><span class="k">Zalo:</span> <a class="inl" href="https://zalo.me/0984732676" target="_blank" rel="noopener">0984 732 676</a></p>
+        <p><span class="k">Email:</span> <a class="inl" href="mailto:DMlyvinh@gmail.com">DMlyvinh@gmail.com</a></p>
         <p><span class="k">Facebook:</span> <a class="fb" href="https://www.facebook.com/profile.php?id=100057351013828" target="_blank" rel="noopener">Khăn bông Lý Vinh</a></p>
       </div>
     </div>
