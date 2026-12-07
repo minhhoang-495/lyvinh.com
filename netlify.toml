@@ -60,3 +60,32 @@
   for = "/"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# ---------------------------------------------------------------------------
+# 3. Ẩn tệp nội bộ của công cụ thiết kế (Impeccable, Claude Code)
+# ---------------------------------------------------------------------------
+# Những tệp này nằm trong repo để làm việc, không dành cho khách xem trang.
+# force = true để trả 404 kể cả khi tệp có thật trong thư mục được đăng.
+[[redirects]]
+  from = "/.claude/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.impeccable/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/PRODUCT.md"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/DESIGN.md"
+  to = "/404"
+  status = 404
+  force = true
