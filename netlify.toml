@@ -2,33 +2,61 @@
 [build]
   publish = "."
 
-# Ảnh và video không đổi tên nên cho trình duyệt nhớ lâu
+# Lưu ý khi sửa tệp này: nếu một đường dẫn khớp nhiều khối cùng đặt một tiêu đề,
+# Netlify sẽ GHÉP các giá trị bằng dấu phẩy chứ không lấy khối sau. Vì vậy mỗi
+# tiêu đề Cache-Control chỉ được đặt ở MỘT khối cho mỗi thư mục, không chồng nhau.
+
+# ---------------------------------------------------------------------------
+# 1. Tiêu đề bảo mật cho mọi đường dẫn
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Chỉ cho phép tải mã, ảnh, phông, video từ chính trang này.
+    # Không có mã nội tuyến, không gọi ra máy chủ ngoài, không cho nhúng trang vào khung.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    # Chống trang khác nhúng trang mình vào khung để lừa bấm (cho trình duyệt cũ)
+    X-Frame-Options = "DENY"
+    # Không để trình duyệt đoán kiểu tệp
+    X-Content-Type-Options = "nosniff"
+    # Khi khách bấm sang trang khác, chỉ gửi tên miền chứ không gửi đường dẫn đầy đủ
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Luôn dùng HTTPS trong 1 năm
+    Strict-Transport-Security = "max-age=31536000"
+    # Trang không cần máy ảnh, micro, vị trí, thanh toán, USB
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# ---------------------------------------------------------------------------
+# 2. Bộ nhớ đệm (mỗi thư mục đúng một khối)
+# ---------------------------------------------------------------------------
+
+# Ảnh, video, phông: khi đổi nội dung thì ĐỔI TÊN TỆP (vd hero-v2.mp4),
+# nên cho trình duyệt nhớ cả năm.
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# HTML thì luôn kiểm tra lại, để mỗi lần sửa nội dung là khách thấy ngay
+# Mã chạy trang: luôn hỏi lại máy chủ, sửa là khách thấy ngay
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Biểu tượng và ảnh chia sẻ hay bị thay tại chỗ, nên chỉ nhớ 1 giờ
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# HTML luôn kiểm tra lại
 [[headers]]
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-
-# Biểu tượng và ảnh chia sẻ hay bị thay tại chỗ mà không đổi tên tệp, nên không
-# được đặt immutable, nếu không bản cũ sẽ nằm lại trong máy người xem cả năm.
-[[headers]]
-  for = "/assets/favicon-*"
-  [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
 
 [[headers]]
-  for = "/assets/apple-touch-icon.png"
+  for = "/"
   [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
-
-[[headers]]
-  for = "/assets/og-image.jpg"
-  [headers.values]
-    Cache-Control = "public, max-age=3600, must-revalidate"
+    Cache-Control = "public, max-age=0, must-revalidate"
