@@ -7,3 +7,6 @@ node_modules/
 # Impeccable: per-developer settings
 .impeccable/config.local.json
 .claude/settings.local.json
+
+# Thư mục dựng cho Cloudflare Pages (tạo bởi build.sh)
+dist/

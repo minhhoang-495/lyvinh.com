@@ -1,0 +1,23 @@
+# Tiêu đề HTTP cho Cloudflare Pages (build.sh chép tệp này vào dist/_headers).
+# Lưu ý: nếu hai khối cùng khớp một đường dẫn và cùng đặt một tiêu đề,
+# Cloudflare GHÉP hai giá trị bằng dấu phẩy. Vì vậy Cache-Control chỉ đặt
+# ở các thư mục riêng biệt, không chồng nhau. HTML và js/ dùng mặc định của
+# Cloudflare (luôn hỏi lại máy chủ), nên không cần khai báo.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  ! Access-Control-Allow-Origin
+
+# Ảnh, video, phông: khi đổi nội dung thì ĐỔI TÊN TỆP, nên cho nhớ cả năm
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Biểu tượng và ảnh chia sẻ hay bị thay tại chỗ: chỉ nhớ 1 giờ
+/icons/*
+  Cache-Control: public, max-age=3600, must-revalidate
