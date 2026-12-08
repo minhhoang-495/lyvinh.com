@@ -1,6 +1,9 @@
 # Trang tĩnh, không cần bước build. Netlify chỉ việc phục vụ file ở thư mục gốc.
 [build]
   publish = "."
+  # Đã chuyển sang Cloudflare: bỏ qua mọi lần dựng trên Netlify để không tốn credit.
+  # Trang trên Netlify giữ nguyên bản cuối cùng cho tới khi xóa dự án.
+  ignore = "exit 0"
 
 # Lưu ý khi sửa tệp này: nếu một đường dẫn khớp nhiều khối cùng đặt một tiêu đề,
 # Netlify sẽ GHÉP các giá trị bằng dấu phẩy chứ không lấy khối sau. Vì vậy mỗi

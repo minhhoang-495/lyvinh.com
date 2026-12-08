@@ -1,0 +1,14 @@
+// Cấu hình cho Cloudflare (Workers, chế độ chỉ phục vụ tệp tĩnh).
+// Cloudflare chạy "sh build.sh" để tạo dist/, rồi "npx wrangler deploy" đọc tệp này.
+// "name" phải TRÙNG với tên dự án đặt trên trang Cloudflare.
+{
+  "name": "lyvinh",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // đường dẫn sai thì trả 404.html thay vì trang chủ
+    "not_found_handling": "404-page",
+    // /san-pham.html tự chuyển về /san-pham như Netlify
+    "html_handling": "auto-trailing-slash"
+  }
+}
