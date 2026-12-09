@@ -48,6 +48,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Khăn dệt Lý Vinh xếp thành hình ngôi sao trên nền kem">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/css/dat-hang.css">
 </head>
 <body>
 <style>
@@ -740,57 +741,8 @@
   .footer-col.contact{max-width:40ch;}
   .footer-col.contact .k{color:#8A7F6C;}
   .footer-col.contact a.fb{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px;}
-  /* ---------- contact: header (desktop) + action bar (touch) ---------- */
   .footer-col.contact a.inl{display:inline;margin:0;padding-block:6px;}
   .header-row nav{margin-left:auto;}
-  .hd-contact{display:flex;align-items:center;gap:6px;margin-left:28px;padding-left:24px;
-    border-left:1px solid rgba(243,238,226,.28);transition:border-color .35s ease;}
-  header.scrolled .hd-contact{border-color:var(--line);}
-  .hd-contact a{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;
-    border-radius:999px;font-size:13.5px;font-weight:500;text-decoration:none;white-space:nowrap;
-    font-variant-numeric:tabular-nums;letter-spacing:.01em;
-    transition:color .3s ease, background-color .3s ease, border-color .3s ease, transform .15s ease;}
-  .hd-contact svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
-  .hd-call{color:#F3EEE2;border:1px solid rgba(243,238,226,.45);}
-  .hd-call:hover{background:rgba(243,238,226,.12);border-color:rgba(243,238,226,.8);}
-  .hd-zalo{color:#F3EEE2;opacity:.85;}
-  .hd-zalo:hover{opacity:1;text-decoration:underline;text-decoration-style:dashed;text-underline-offset:5px;}
-  header.scrolled .hd-call{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);}
-  header.scrolled .hd-call:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:var(--accent);}
-  header.scrolled .hd-zalo{color:var(--fg-muted);opacity:1;}
-  header.scrolled .hd-zalo:hover{color:var(--fg);}
-  .hd-contact a:active{transform:scale(.97);}
-  .hd-contact a:focus-visible{outline:2px solid #D98C84;outline-offset:3px;}
-
-  .actionbar{display:none;}
-  @media (max-width:820px){
-    .hd-contact{display:none;}
-    .actionbar{
-      display:grid;grid-template-columns:1fr 1fr;
-      position:fixed;z-index:29;left:0;right:0;bottom:0;
-      padding:8px max(12px, env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px, env(safe-area-inset-left,0px));
-      gap:8px;
-      background:color-mix(in srgb, var(--brown-deep) 94%, transparent);
-      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-      border-top:1px solid rgba(243,238,226,.14);
-      transform:translateY(105%);
-      transition:transform .42s cubic-bezier(.16,1,.3,1);
-    }
-    .actionbar.show{transform:none;}
-    .actionbar a{
-      display:flex;align-items:center;justify-content:center;gap:8px;
-      height:46px;border-radius:999px;
-      font-size:14.5px;font-weight:500;text-decoration:none;color:#F3EEE2;
-      border:1px solid rgba(243,238,226,.32);
-      transition:background-color .2s ease, transform .15s ease;
-    }
-    .actionbar a:first-child{background:#F3EEE2;color:var(--brown-deep);border-color:#F3EEE2;}
-    .actionbar a:active{transform:scale(.97);}
-    .actionbar a:focus-visible{outline:2px solid #EBA79E;outline-offset:2px;}
-    .actionbar svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
-    footer{padding-bottom:calc(48px + 62px + env(safe-area-inset-bottom,0px));}
-  }
-  @media (prefers-reduced-motion:reduce){.actionbar{transition:none;}}
 </style>
 
 
@@ -803,15 +755,8 @@
     <nav>
       <a href="cau-chuyen.html">Câu chuyện</a>
       <a href="san-pham.html">Sản phẩm</a>
-      <a href="#lien-he">Liên hệ</a>
+      <a href="#dat-hang">Đặt hàng</a>
     </nav>
-    <div class="hd-contact" aria-label="Đặt hàng">
-      <a class="hd-call" href="tel:+84984732676">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.2l1.6 4-2 1.3a10.5 10.5 0 0 0 5 5l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-        <span>0984 732 676</span>
-      </a>
-      <a class="hd-zalo" href="https://zalo.me/0984732676" target="_blank" rel="noopener">Zalo</a>
-    </div>
   </div>
 </header>
 
@@ -884,18 +829,43 @@
     </div>
   </section>
 
+
+  <section class="order" id="dat-hang" aria-labelledby="dat-hang-title">
+    <div class="wrap order-grid">
+      <div class="order-copy">
+        <div class="eyebrow">Đặt hàng</div>
+        <h2 id="dat-hang-title">Đặt khăn trực tiếp với xưởng Lý Vinh</h2>
+        <p class="order-lead">Trang web này dùng để giới thiệu sản phẩm, <span class="mark">chưa nhận đặt hàng hay thanh toán trực tuyến</span>. Bạn nhắn Zalo, gọi điện hoặc gửi email, xưởng sẽ tư vấn và chốt đơn trực tiếp với bạn.</p>
+        <ol class="order-steps">
+          <li><span class="n">1</span><div><b>Chọn mẫu</b> ở trang Sản phẩm, ghi lại tên khăn và màu bạn thích.</div></li>
+          <li><span class="n">2</span><div><b>Nhắn hoặc gọi</b> cho xưởng, cho biết số lượng bạn cần.</div></li>
+          <li><span class="n">3</span><div><b>Nhận báo giá</b> và thống nhất cách giao hàng.</div></li>
+        </ol>
+      </div>
+      <div class="order-ways">
+        <a class="way way-zalo" href="https://zalo.me/0984732676" target="_blank" rel="noopener">
+          <span class="way-k">Zalo</span><span class="way-v">0984 732 676</span><span class="way-act">Nhắn tin</span>
+        </a>
+        <a class="way" href="tel:+84984732676">
+          <span class="way-k">Điện thoại</span><span class="way-v">0984 732 676</span><span class="way-act">Gọi</span>
+        </a>
+        <a class="way" href="tel:+84978438833">
+          <span class="way-k">Điện thoại</span><span class="way-v">0978 438 833</span><span class="way-act">Gọi</span>
+        </a>
+        <a class="way" href="mailto:DMlyvinh@gmail.com">
+          <span class="way-k">Email</span><span class="way-v mail">DMlyvinh@gmail.com</span><span class="way-act">Gửi thư</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
-<nav class="actionbar" id="actionbar" aria-label="Đặt hàng nhanh">
-  <a href="tel:+84984732676">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.2l1.6 4-2 1.3a10.5 10.5 0 0 0 5 5l1.3-2 4 1.6V17a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-    <span>Gọi đặt hàng</span>
-  </a>
-  <a href="https://zalo.me/0984732676" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4Z"/></svg>
-    <span>Nhắn Zalo</span>
-  </a>
-</nav>
+<a class="order-pill" id="order-pill" href="#dat-hang">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4Z"/></svg>
+  <span>Đặt hàng</span>
+</a>
+
+
 
 <footer id="lien-he">
   <div class="wrap">
@@ -927,5 +897,6 @@
 
 <script src="/js/trang-chu.js"></script>
 
+<script src="/js/dat-hang.js"></script>
 <script src="/js/smooth-scroll.js"></script>
 </body></html>

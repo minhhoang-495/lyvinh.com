@@ -7,7 +7,7 @@ set -e
 rm -rf dist
 mkdir -p dist
 cp index.html san-pham.html cau-chuyen.html 404.html dist/
-cp -R assets js icons dist/
+cp -R assets css js icons dist/
 cp cloudflare/_headers dist/_headers
 find dist -name '.DS_Store' -delete
 echo "Đã dựng dist/:"; du -sh dist

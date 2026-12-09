@@ -150,6 +150,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Khăn dệt Lý Vinh xếp thành hình ngôi sao trên nền kem">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/css/dat-hang.css">
 </head>
 <body>
 
@@ -162,7 +163,7 @@
     <nav>
       <a href="cau-chuyen.html">Câu chuyện</a>
       <a href="san-pham.html" class="current">Sản phẩm</a>
-      <a href="index.html#lien-he">Liên hệ</a>
+      <a href="#dat-hang">Đặt hàng</a>
     </nav>
   </div>
 </header>
@@ -172,6 +173,7 @@
     <div class="eyebrow">Sản phẩm</div>
     <h1 style="margin-top:14px">Khăn dệt tay Lý Vinh</h1>
     <p>Toàn bộ dòng khăn hiện có — dùng hằng ngày hoặc làm quà tặng, đều dệt tay từ sợi cotton tại Phùng Xá.</p>
+    <p class="order-note">Trang chỉ giới thiệu sản phẩm. Muốn đặt khăn, <a href="#dat-hang">nhắn Zalo hoặc gọi cho xưởng</a>.</p>
   </section>
 
   <section class="lede wrap">
@@ -311,7 +313,42 @@
       <p>Combo quà tặng Lý Vinh — một món quà thiết thực, dùng được mỗi ngày.</p>
     </div>
   </section>
+
+  <section class="order" id="dat-hang" aria-labelledby="dat-hang-title">
+    <div class="wrap order-grid">
+      <div class="order-copy">
+        <div class="eyebrow">Đặt hàng</div>
+        <h2 id="dat-hang-title">Đặt khăn trực tiếp với xưởng Lý Vinh</h2>
+        <p class="order-lead">Trang web này dùng để giới thiệu sản phẩm, <span class="mark">chưa nhận đặt hàng hay thanh toán trực tuyến</span>. Bạn nhắn Zalo, gọi điện hoặc gửi email, xưởng sẽ tư vấn và chốt đơn trực tiếp với bạn.</p>
+        <ol class="order-steps">
+          <li><span class="n">1</span><div><b>Chọn mẫu</b> ở trang Sản phẩm, ghi lại tên khăn và màu bạn thích.</div></li>
+          <li><span class="n">2</span><div><b>Nhắn hoặc gọi</b> cho xưởng, cho biết số lượng bạn cần.</div></li>
+          <li><span class="n">3</span><div><b>Nhận báo giá</b> và thống nhất cách giao hàng.</div></li>
+        </ol>
+      </div>
+      <div class="order-ways">
+        <a class="way way-zalo" href="https://zalo.me/0984732676" target="_blank" rel="noopener">
+          <span class="way-k">Zalo</span><span class="way-v">0984 732 676</span><span class="way-act">Nhắn tin</span>
+        </a>
+        <a class="way" href="tel:+84984732676">
+          <span class="way-k">Điện thoại</span><span class="way-v">0984 732 676</span><span class="way-act">Gọi</span>
+        </a>
+        <a class="way" href="tel:+84978438833">
+          <span class="way-k">Điện thoại</span><span class="way-v">0978 438 833</span><span class="way-act">Gọi</span>
+        </a>
+        <a class="way" href="mailto:DMlyvinh@gmail.com">
+          <span class="way-k">Email</span><span class="way-v mail">DMlyvinh@gmail.com</span><span class="way-act">Gửi thư</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
+
+<a class="order-pill" id="order-pill" href="#dat-hang">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4Z"/></svg>
+  <span>Đặt hàng</span>
+</a>
+
 
 <footer id="lien-he">
   <div class="wrap">
@@ -341,6 +378,7 @@
 </footer>
 
 <script src="/js/san-pham.js"></script>
+<script src="/js/dat-hang.js"></script>
 <script src="/js/smooth-scroll.js"></script>
 </body>
 </html>
