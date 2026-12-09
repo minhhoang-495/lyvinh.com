@@ -208,9 +208,11 @@
   .footer-col a:hover{color:#F3EEE2;}
   .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid rgba(243,238,226,.12);font-size:12.5px;color:#8A7F6C;}
   .footer-bottom{justify-content:center !important;text-align:center;}
+  .footer-col.co .co-tax{font-size:13px;color:#8A7F6C;margin:8px 0 0;}
   .footer-col.co .co-name{font-size:13px;letter-spacing:.06em;color:#F3EEE2;margin:0;}
   .footer-col.contact{max-width:40ch;}
   .footer-col.contact .k{color:#8A7F6C;}
+  .footer-col.contact a.inl{display:inline;margin:0;padding-block:6px;}
   .footer-col.contact a.fb{display:inline;margin:0;text-decoration:underline;text-underline-offset:3px;}
 </style>
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
@@ -226,7 +228,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Khăn dệt Lý Vinh xếp thành hình ngôi sao trên nền kem">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/css/dat-hang.css">
+<link rel="stylesheet" href="/css/chung.css">
 </head>
 <body>
 
@@ -239,7 +241,7 @@
     <nav>
       <a href="cau-chuyen.html" class="current">Câu chuyện</a>
       <a href="san-pham.html">Sản phẩm</a>
-      <a href="#dat-hang">Đặt hàng</a>
+      <a href="dat-hang.html">Đặt hàng</a>
     </nav>
   </div>
 </header>
@@ -303,37 +305,9 @@
   </section>
 
 
-  <section class="order" id="dat-hang" aria-labelledby="dat-hang-title">
-    <div class="wrap order-grid">
-      <div class="order-copy">
-        <div class="eyebrow">Đặt hàng</div>
-        <h2 id="dat-hang-title">Đặt khăn trực tiếp với xưởng Lý Vinh</h2>
-        <p class="order-lead">Trang web này dùng để giới thiệu sản phẩm, <span class="mark">chưa nhận đặt hàng hay thanh toán trực tuyến</span>. Bạn nhắn Zalo, gọi điện hoặc gửi email, xưởng sẽ tư vấn và chốt đơn trực tiếp với bạn.</p>
-        <ol class="order-steps">
-          <li><span class="n">1</span><div><b>Chọn mẫu</b> ở trang Sản phẩm, ghi lại tên khăn và màu bạn thích.</div></li>
-          <li><span class="n">2</span><div><b>Nhắn hoặc gọi</b> cho xưởng, cho biết số lượng bạn cần.</div></li>
-          <li><span class="n">3</span><div><b>Nhận báo giá</b> và thống nhất cách giao hàng.</div></li>
-        </ol>
-      </div>
-      <div class="order-ways">
-        <a class="way way-zalo" href="https://zalo.me/0984732676" target="_blank" rel="noopener">
-          <span class="way-k">Zalo</span><span class="way-v">0984 732 676</span><span class="way-act">Nhắn tin</span>
-        </a>
-        <a class="way" href="tel:+84984732676">
-          <span class="way-k">Điện thoại</span><span class="way-v">0984 732 676</span><span class="way-act">Gọi</span>
-        </a>
-        <a class="way" href="tel:+84978438833">
-          <span class="way-k">Điện thoại</span><span class="way-v">0978 438 833</span><span class="way-act">Gọi</span>
-        </a>
-        <a class="way" href="mailto:DMlyvinh@gmail.com">
-          <span class="way-k">Email</span><span class="way-v mail">DMlyvinh@gmail.com</span><span class="way-act">Gửi thư</span>
-        </a>
-      </div>
-    </div>
-  </section>
 </main>
 
-<a class="order-pill" id="order-pill" href="#dat-hang">
+<a class="order-pill" id="order-pill" href="dat-hang.html">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4Z"/></svg>
   <span>Đặt hàng</span>
 </a>
@@ -345,18 +319,21 @@
       <div class="footer-col co">
         <img class="logo-mark" src="assets/logo-white.webp" alt="Lý Vinh" style="height:20px;margin-bottom:14px;">
         <p class="co-name">CÔNG TY TNHH DỆT MAY LÝ VINH</p>
+        <p class="co-tax">Mã số thuế: 0108750142</p>
       </div>
       <div class="footer-col">
         <h4>Điều hướng</h4>
         <a href="index.html">Trang chủ</a>
         <a href="cau-chuyen.html">Câu chuyện</a>
         <a href="san-pham.html">Sản phẩm</a>
+        <a href="dat-hang.html">Đặt hàng</a>
       </div>
       <div class="footer-col contact">
         <h4>Liên hệ</h4>
         <p><span class="k">Địa chỉ:</span> Thôn Phùng Xá, Xã Hồng Sơn, Thành phố Hà Nội, Việt Nam</p>
-        <p><span class="k">Điện thoại:</span> 0984 732 676 - 0978 438 833</p>
-        <p><span class="k">Email:</span> DMlyvinh@gmail.com</p>
+        <p><span class="k">Điện thoại:</span> <a class="inl" href="tel:+84984732676">0984 732 676</a> - <a class="inl" href="tel:+84978438833">0978 438 833</a></p>
+        <p><span class="k">Zalo:</span> <a class="inl" href="https://zalo.me/0984732676" target="_blank" rel="noopener">0984 732 676</a> - <a class="inl" href="https://zalo.me/0978438833" target="_blank" rel="noopener">0978 438 833</a></p>
+        <p><span class="k">Email:</span> <a class="inl" href="mailto:DMlyvinh@gmail.com">DMlyvinh@gmail.com</a></p>
         <p><span class="k">Facebook:</span> <a class="fb" href="https://www.facebook.com/profile.php?id=100057351013828" target="_blank" rel="noopener">Khăn bông Lý Vinh</a></p>
       </div>
     </div>
@@ -368,7 +345,7 @@
 
 
 <script src="/js/cau-chuyen.js"></script>
-<script src="/js/dat-hang.js"></script>
+<script src="/js/nut-dat-hang.js"></script>
 <script src="/js/smooth-scroll.js"></script>
 </body>
 </html>

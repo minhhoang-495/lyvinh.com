@@ -15,9 +15,10 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Chỉ cho phép tải mã, ảnh, phông, video từ chính trang này.
+    # Chỉ cho phép tải mã, ảnh, phông, video từ chính trang này. Ngoại lệ: khung bản đồ
+    # Google (trang Đặt hàng) và dịch vụ gửi biểu mẫu Web3Forms.
     # Không có mã nội tuyến, không gọi ra máy chủ ngoài, không cho nhúng trang vào khung.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; upgrade-insecure-requests"
     # Chống trang khác nhúng trang mình vào khung để lừa bấm (cho trình duyệt cũ)
     X-Frame-Options = "DENY"
     # Không để trình duyệt đoán kiểu tệp
