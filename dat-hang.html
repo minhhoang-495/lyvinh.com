@@ -180,9 +180,12 @@
         <h2 id="msg-title">Để lại lời nhắn</h2>
         <p class="msg-sub">Xưởng sẽ liên hệ lại với bạn qua số điện thoại hoặc Zalo bạn để lại.</p>
 
-        <!-- Gửi về /api/loi-nhan (worker/index.js) → Google Apps Script của chủ website
-             → Google Sheet và email. Không qua dịch vụ trung gian. -->
-        <form id="contact-form" class="form" action="/api/loi-nhan" method="POST" novalidate>
+        <!-- Lời nhắn gửi thẳng tới máy chủ đặt tại Việt Nam (may-chu-vn/), không qua Cloudflare.
+             data-endpoint: địa chỉ loi-nhan.php trên hosting, ví dụ https://api.lyvinh.vn/loi-nhan.php
+             (nhớ thêm tên miền đó vào connect-src trong cloudflare/_headers).
+             Khi data-endpoint còn trống: nút Gửi mở ứng dụng email của khách với nội dung điền sẵn.
+             data-consent-version phải khớp với consent_versions trong config.php. -->
+        <form id="contact-form" class="form" method="POST" novalidate data-endpoint="" data-consent-version="2026-12-09">
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="row2">
@@ -236,7 +239,7 @@
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
           </div>
 
-          <p class="privacy">Thông tin chỉ dùng để xưởng liên hệ lại và tư vấn, không chia sẻ cho bên khác và không dùng để gửi quảng cáo. Lời nhắn được lưu trong email và bảng tính của xưởng (dịch vụ của Google) và tự xoá sau 12 tháng. Bạn có thể xin xem, sửa hoặc xoá thông tin bất cứ lúc nào. Chi tiết ở <a class="ln" href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</p>
+          <p class="privacy">Thông tin chỉ dùng để xưởng liên hệ lại và tư vấn, không chia sẻ cho bên khác và không dùng để gửi quảng cáo. <span data-mode="server" hidden>Lời nhắn được lưu trên máy chủ đặt tại Việt Nam và tự xoá sau 12 tháng.</span><span data-mode="mail">Hiện nút Gửi mở ứng dụng email của bạn để gửi tới hộp thư của xưởng.</span> Bạn có thể xin xem, sửa hoặc xoá thông tin bất cứ lúc nào. Chi tiết ở <a class="ln" href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</p>
         </form>
       </div>
 

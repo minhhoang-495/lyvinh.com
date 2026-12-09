@@ -2,10 +2,10 @@
 
    Biểu mẫu:
    - Kiểm tra từng ô, báo lỗi ngay dưới ô đó.
-   - Gửi về /api/loi-nhan trên chính trang web (worker/index.js), máy chủ chuyển
-     tiếp tới Google Apps Script của chủ website. Chỉ báo "đã gửi" khi máy chủ
-     trả lời thành công.
-   - Gửi không được: báo rõ và mời nhắn Zalo, hoặc mở email điền sẵn nếu khách muốn.
+   - Có data-endpoint: gửi thẳng tới máy chủ đặt tại Việt Nam (may-chu-vn/api/loi-nhan.php),
+     không qua Cloudflare. Chỉ báo "đã gửi" khi máy chủ trả lời thành công.
+   - data-endpoint còn trống (chưa có hosting): mở ứng dụng email của khách với nội dung
+     điền sẵn, và nói rõ khách cần bấm Gửi trong ứng dụng đó.
 
    Bản đồ: chỉ nhúng Google Maps khi khách bấm "Hiện bản đồ", để không gửi
    thông tin trình duyệt của khách cho Google khi họ chưa muốn. */
@@ -15,6 +15,13 @@
   var statusEl = document.getElementById('form-status');
   var btn = form.querySelector('.send');
   var MAIL = 'DMlyvinh@gmail.com';
+  var ENDPOINT = (form.getAttribute('data-endpoint') || '').trim();
+  var CONSENT_VERSION = form.getAttribute('data-consent-version') || '';
+
+  // câu ghi chú dưới biểu mẫu nói đúng cách lời nhắn đang được gửi đi
+  Array.prototype.forEach.call(form.querySelectorAll('.privacy [data-mode]'), function(el){
+    el.hidden = el.getAttribute('data-mode') !== (ENDPOINT ? 'server' : 'mail');
+  });
 
   function field(name){ return form.elements[name]; }
   function setErr(input, errId, bad){
@@ -85,6 +92,12 @@
     if (bad){ bad.focus(); say('Còn ô chưa điền đúng, bạn xem dòng chữ đỏ bên dưới ô đó.', 'bad'); return; }
     if (field('botcheck') && field('botcheck').checked) return;
 
+    if (!ENDPOINT){
+      window.location.href = mailtoHref();
+      say('Ứng dụng email của bạn vừa mở với nội dung đã điền sẵn. Bạn bấm Gửi trong ứng dụng đó để hoàn tất, hoặc nhắn Zalo 0984 732 676 cho nhanh.', '');
+      return;
+    }
+
     var payload = {
       name: field('name').value,
       phone: field('phone').value,
@@ -92,16 +105,19 @@
       topic: field('topic').value,
       message: field('message').value,
       consent: field('consent').checked,
+      consent_version: CONSENT_VERSION,
+      page: location.pathname,
       botcheck: field('botcheck') ? field('botcheck').checked : false,
       elapsed_ms: Date.now() - startedAt
     };
     btn.disabled = true; btn.textContent = 'Đang gửi...';
     say('', '');
-    fetch('/api/loi-nhan', { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body: JSON.stringify(payload) })
+    fetch(ENDPOINT, { method:'POST', mode:'cors', credentials:'omit', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body: JSON.stringify(payload) })
       .then(function(r){ return r.json().catch(function(){ return { ok:false }; }).then(function(j){ j.status = r.status; return j; }); })
       .then(function(res){
         if (res && res.ok){
           form.reset();
+          startedAt = Date.now();
           say('Đã gửi lời nhắn. Xưởng sẽ liên hệ lại với bạn qua số điện thoại bạn để lại.', 'ok');
         } else if (res && res.status === 429){
           failWithOptions('Bạn vừa gửi nhiều lời nhắn liên tiếp, thử lại sau ít phút hoặc nhắn Zalo 0984 732 676.');

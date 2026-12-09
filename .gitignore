@@ -16,3 +16,6 @@ dist/
 
 # Bí mật khi chạy thử wrangler trên máy, không bao giờ đưa lên repo
 .dev.vars
+
+# Cấu hình máy chủ nhận lời nhắn (chứa mật khẩu CSDL), không bao giờ đưa lên repo
+may-chu-vn/lyvinh-app/config.php
