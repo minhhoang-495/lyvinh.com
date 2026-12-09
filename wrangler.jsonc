@@ -1,14 +1,22 @@
-// Cấu hình cho Cloudflare (Workers, chế độ chỉ phục vụ tệp tĩnh).
+// Cấu hình cho Cloudflare Workers.
 // Cloudflare chạy "sh build.sh" để tạo dist/, rồi "npx wrangler deploy" đọc tệp này.
 // "name" phải TRÙNG với tên dự án đặt trên trang Cloudflare.
 {
   "name": "lyvinh",
   "compatibility_date": "2026-12-01",
+  // Mã chạy trên máy chủ: chỉ nhận lời nhắn ở /api/loi-nhan, mọi đường dẫn khác là tệp tĩnh.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // đường dẫn sai thì trả 404.html thay vì trang chủ
     "not_found_handling": "404-page",
     // /san-pham.html tự chuyển về /san-pham như Netlify
     "html_handling": "auto-trailing-slash"
   }
+  // Hai giá trị bí mật KHÔNG để trong repo (repo công khai). Đặt trên trang Cloudflare:
+  // Workers & Pages → lyvinh → Settings → Variables and Secrets → Add (loại Secret)
+  //   GAS_URL    địa chỉ Web app của Google Apps Script (kết thúc bằng /exec)
+  //   GAS_TOKEN  mã bí mật do hàm caiDat() trong Apps Script tạo ra
 }

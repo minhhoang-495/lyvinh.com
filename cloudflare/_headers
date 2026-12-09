@@ -3,10 +3,10 @@
 # Cloudflare GHÉP hai giá trị bằng dấu phẩy. Vì vậy Cache-Control chỉ đặt
 # ở các thư mục riêng biệt, không chồng nhau. HTML và js/ dùng mặc định của
 # Cloudflare (luôn hỏi lại máy chủ), nên không cần khai báo.
-# CSP chỉ mở hai ngoại lệ: khung bản đồ Google và dịch vụ gửi biểu mẫu Web3Forms.
+# CSP chỉ mở một ngoại lệ: khung bản đồ Google (chỉ tải khi khách bấm).
 
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

@@ -180,12 +180,9 @@
         <h2 id="msg-title">Để lại lời nhắn</h2>
         <p class="msg-sub">Xưởng sẽ liên hệ lại với bạn qua số điện thoại hoặc Zalo bạn để lại.</p>
 
-        <!-- Gửi qua Web3Forms tới email của xưởng. Dán access key vào data-key
-             (tạo miễn phí ở web3forms.com bằng email DMlyvinh@gmail.com).
-             Khi chưa có key, biểu mẫu mở ứng dụng email với nội dung điền sẵn. -->
-        <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST" novalidate data-key="">
-          <input type="hidden" name="subject" value="Lời nhắn mới từ website Khăn bông Lý Vinh">
-          <input type="hidden" name="from_name" value="Website Khăn bông Lý Vinh">
+        <!-- Gửi về /api/loi-nhan (worker/index.js) → Google Apps Script của chủ website
+             → Google Sheet và email. Không qua dịch vụ trung gian. -->
+        <form id="contact-form" class="form" action="/api/loi-nhan" method="POST" novalidate>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <div class="row2">
@@ -229,7 +226,7 @@
           <div class="field consent">
             <label class="check" for="f-consent">
               <input id="f-consent" name="consent" type="checkbox" value="Đồng ý" required aria-describedby="e-consent">
-              <span>Tôi đồng ý để Khăn bông Lý Vinh dùng thông tin trên để liên hệ lại và tư vấn cho tôi.</span>
+              <span>Tôi đồng ý để Công ty TNHH Dệt May Lý Vinh dùng họ tên, số điện thoại, email và nội dung trên để liên hệ lại và tư vấn cho tôi.</span>
             </label>
             <p class="err" id="e-consent" hidden>Cần bạn đồng ý thì xưởng mới liên hệ lại được.</p>
           </div>
@@ -239,7 +236,7 @@
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
           </div>
 
-          <p class="privacy">Thông tin bạn gửi chỉ dùng để xưởng liên hệ lại và tư vấn đơn hàng, không chia sẻ cho bên khác. Lời nhắn được chuyển tới email của xưởng qua dịch vụ Web3Forms. Muốn xoá thông tin đã gửi, bạn nhắn tới <a class="ln" href="mailto:DMlyvinh@gmail.com">DMlyvinh@gmail.com</a>.</p>
+          <p class="privacy">Thông tin chỉ dùng để xưởng liên hệ lại và tư vấn, không chia sẻ cho bên khác và không dùng để gửi quảng cáo. Lời nhắn được lưu trong email và bảng tính của xưởng (dịch vụ của Google) và tự xoá sau 12 tháng. Bạn có thể xin xem, sửa hoặc xoá thông tin bất cứ lúc nào. Chi tiết ở <a class="ln" href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</p>
         </form>
       </div>
 
@@ -275,9 +272,12 @@
           <div><dt>Thành lập</dt><dd>Năm 2004, tại làng nghề dệt Phùng Xá</dd></div>
         </dl>
       </div>
-      <div class="map">
-        <p class="map-fallback">Bản đồ đang tải. Nếu không hiện, bạn bấm “Mở trong Google Maps”.</p>
-        <iframe title="Bản đồ vị trí xưởng Khăn bông Lý Vinh ở Phùng Xá" src="https://www.google.com/maps?q=20.7242601,105.7673949&amp;hl=vi&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="map" id="map">
+        <div class="map-facade">
+          <p>Bản đồ do Google cung cấp. Khi bạn bấm hiện bản đồ, trình duyệt sẽ kết nối tới Google.</p>
+          <button type="button" class="map-load" id="map-load" data-src="https://www.google.com/maps?q=20.7242601,105.7673949&amp;hl=vi&amp;z=15&amp;output=embed">Hiện bản đồ</button>
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -298,6 +298,7 @@
         <a href="cau-chuyen.html">Câu chuyện</a>
         <a href="san-pham.html">Sản phẩm</a>
         <a href="dat-hang.html">Đặt hàng</a>
+        <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>
       </div>
       <div class="footer-col contact">
         <h4>Liên hệ</h4>

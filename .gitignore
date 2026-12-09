@@ -13,3 +13,6 @@ dist/
 
 # Bộ nhớ tạm của wrangler khi chạy thử trên máy
 .wrangler/
+
+# Bí mật khi chạy thử wrangler trên máy, không bao giờ đưa lên repo
+.dev.vars

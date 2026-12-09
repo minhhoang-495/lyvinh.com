@@ -1,10 +1,14 @@
-/* Biểu mẫu "Để lại lời nhắn" trên trang dat-hang.html.
+/* Trang dat-hang.html: biểu mẫu "Để lại lời nhắn" và bản đồ bấm mới tải.
 
+   Biểu mẫu:
    - Kiểm tra từng ô, báo lỗi ngay dưới ô đó.
-   - Có access key Web3Forms (data-key trên thẻ form): gửi thẳng tới email xưởng,
-     chỉ báo "đã gửi" khi máy chủ trả lời thành công.
-   - Chưa có key: mở ứng dụng email của khách với nội dung đã điền sẵn,
-     và nói rõ là khách cần bấm Gửi trong ứng dụng đó. */
+   - Gửi về /api/loi-nhan trên chính trang web (worker/index.js), máy chủ chuyển
+     tiếp tới Google Apps Script của chủ website. Chỉ báo "đã gửi" khi máy chủ
+     trả lời thành công.
+   - Gửi không được: báo rõ và mời nhắn Zalo, hoặc mở email điền sẵn nếu khách muốn.
+
+   Bản đồ: chỉ nhúng Google Maps khi khách bấm "Hiện bản đồ", để không gửi
+   thông tin trình duyệt của khách cho Google khi họ chưa muốn. */
 (function(){
   var form = document.getElementById('contact-form');
   if (!form) return;
@@ -51,7 +55,9 @@
     statusEl.className = 'status' + (kind ? ' ' + kind : '');
   }
 
-  function mailtoFallback(){
+  var startedAt = Date.now();
+
+  function mailtoHref(){
     var lines = [
       'Họ và tên: ' + field('name').value.trim(),
       'Điện thoại / Zalo: ' + field('phone').value.trim(),
@@ -60,11 +66,17 @@
       '',
       field('message').value.trim()
     ];
-    var href = 'mailto:' + MAIL +
+    return 'mailto:' + MAIL +
       '?subject=' + encodeURIComponent('Lời nhắn từ website - ' + field('name').value.trim()) +
       '&body=' + encodeURIComponent(lines.join('\n'));
-    window.location.href = href;
-    say('Ứng dụng email của bạn vừa mở với nội dung đã điền sẵn. Bạn bấm Gửi trong ứng dụng đó để hoàn tất, hoặc nhắn Zalo cho nhanh.', '');
+  }
+
+  function failWithOptions(text){
+    statusEl.className = 'status bad';
+    statusEl.textContent = text + ' ';
+    var a = document.createElement('a');
+    a.className = 'ln'; a.href = mailtoHref(); a.textContent = 'Gửi bằng email thay thế';
+    statusEl.appendChild(a);
   }
 
   form.addEventListener('submit', function(ev){
@@ -73,26 +85,48 @@
     if (bad){ bad.focus(); say('Còn ô chưa điền đúng, bạn xem dòng chữ đỏ bên dưới ô đó.', 'bad'); return; }
     if (field('botcheck') && field('botcheck').checked) return;
 
-    var key = (form.getAttribute('data-key') || '').trim();
-    if (!key){ mailtoFallback(); return; }
-
-    var data = new FormData(form);
-    data.append('access_key', key);
+    var payload = {
+      name: field('name').value,
+      phone: field('phone').value,
+      email: field('email').value,
+      topic: field('topic').value,
+      message: field('message').value,
+      consent: field('consent').checked,
+      botcheck: field('botcheck') ? field('botcheck').checked : false,
+      elapsed_ms: Date.now() - startedAt
+    };
     btn.disabled = true; btn.textContent = 'Đang gửi...';
     say('', '');
-    fetch('https://api.web3forms.com/submit', { method:'POST', body:data, headers:{ Accept:'application/json' } })
-      .then(function(r){ return r.json().catch(function(){ return { success:false }; }); })
+    fetch('/api/loi-nhan', { method:'POST', headers:{ 'Content-Type':'application/json', Accept:'application/json' }, body: JSON.stringify(payload) })
+      .then(function(r){ return r.json().catch(function(){ return { ok:false }; }).then(function(j){ j.status = r.status; return j; }); })
       .then(function(res){
-        if (res && res.success){
+        if (res && res.ok){
           form.reset();
           say('Đã gửi lời nhắn. Xưởng sẽ liên hệ lại với bạn qua số điện thoại bạn để lại.', 'ok');
+        } else if (res && res.status === 429){
+          failWithOptions('Bạn vừa gửi nhiều lời nhắn liên tiếp, thử lại sau ít phút hoặc nhắn Zalo 0984 732 676.');
         } else {
-          say('Chưa gửi được lời nhắn. Bạn thử lại sau ít phút, hoặc nhắn Zalo 0984 732 676.', 'bad');
+          failWithOptions('Chưa gửi được lời nhắn. Bạn nhắn Zalo 0984 732 676, hoặc');
         }
       })
       .catch(function(){
-        say('Không kết nối được để gửi. Bạn kiểm tra mạng rồi thử lại, hoặc nhắn Zalo 0984 732 676.', 'bad');
+        failWithOptions('Không kết nối được để gửi. Bạn kiểm tra mạng, nhắn Zalo 0984 732 676, hoặc');
       })
       .then(function(){ btn.disabled = false; btn.textContent = 'Gửi lời nhắn'; });
+  });
+})();
+
+(function(){
+  var btn = document.getElementById('map-load');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var box = document.getElementById('map');
+    var f = document.createElement('iframe');
+    f.title = 'Bản đồ vị trí xưởng Khăn bông Lý Vinh ở Phùng Xá';
+    f.src = btn.getAttribute('data-src');
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.setAttribute('allowfullscreen', '');
+    box.innerHTML = '';
+    box.appendChild(f);
   });
 })();
