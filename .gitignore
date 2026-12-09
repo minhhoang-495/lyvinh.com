@@ -10,3 +10,6 @@ node_modules/
 
 # Thư mục dựng cho Cloudflare Pages (tạo bởi build.sh)
 dist/
+
+# Bộ nhớ tạm của wrangler khi chạy thử trên máy
+.wrangler/
