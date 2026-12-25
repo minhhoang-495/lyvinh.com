@@ -29,6 +29,9 @@
 @font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/noto-serif-display-vietnamese-800-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
 @font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/noto-serif-display-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
 @font-face{font-family:'Noto Serif Display';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/noto-serif-display-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/lora-vietnamese-400-italic.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/lora-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/lora-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 </style>
 <style>
   :root{
@@ -149,7 +152,7 @@
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   /* the track is a normal block: the three drawings sit in the flow (text can be added beside them later);
      the thread canvas sticks to the screen on top and draws only the thread */
-  .journey-track{position:relative;max-width:1120px;margin:clamp(16px,3vw,32px) auto 0;padding-inline:max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));}
+  .journey-track{padding-bottom:34vh;position:relative;max-width:1120px;margin:clamp(16px,3vw,32px) auto 0;padding-inline:max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));}
   .stage{margin:0;position:relative;}
   .stage canvas{display:block;width:100%;height:auto;}
   .scene{position:relative;}
@@ -160,11 +163,8 @@
   .stage-khan{width:min(95%,var(--cap,575px));margin:0 auto 0 0;}
   .journey-canvas{position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;z-index:2;}
   #thread-canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%;}
-  .journey-end{position:relative;text-align:center;padding:clamp(40px,7vw,88px) max(20px, env(safe-area-inset-left,0px)) clamp(72px,10vw,120px);}
-  .journey-end p{font-family:var(--font-display);font-size:clamp(20px,2.6vw,28px);line-height:1.35;max-width:26ch;margin:0 auto 22px;color:var(--fg);font-weight:600;}
-  .end-links{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;}
   .replay:hover{color:var(--fg);}
-  @media (max-width:760px){.scroll-hint{margin-left:0;}.journey-head{text-align:left;}.journey-head h2,.journey-head p{margin-left:0;}.journey-end{text-align:left;}.journey-end p{margin-left:0;}.end-links{justify-content:flex-start;}}
+  @media (max-width:760px){.scroll-hint{margin-left:0;}.journey-head{text-align:left;}.journey-head h2,.journey-head p{margin-left:0;}}
 
 
   /* ---------- chương chữ: nổi nhẹ lên khi nét vẽ chạm tới hình tương ứng ---------- */
@@ -229,6 +229,7 @@
 <meta property="og:image:alt" content="Khăn dệt Lý Vinh xếp thành hình ngôi sao trên nền kem">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/chung.css">
+<link rel="stylesheet" href="/css/khung-cui.css">
 </head>
 <body>
 
@@ -295,14 +296,34 @@
     </div>
       <div class="journey-canvas"><canvas id="thread-canvas" aria-hidden="true"></canvas></div>
     </div>
-    <div class="journey-end">
-      <p>Mỗi chiếc khăn là một hành trình nhỏ, đi qua bàn tay người thợ Phùng Xá.</p>
-      <div class="end-links">
+  </section>
+
+  <!-- đoạn khung cửi: css/khung-cui.css, js/khung-cui.js -->
+  <section class="khung-cui" id="khung-cui" aria-label="Phục dựng khung cửi thủ công">
+    <div class="kc-khung">
+      <div class="kc-nen"></div>
+      <div class="kc-anh a1"></div><div class="kc-anh a2"></div><div class="kc-anh a3"></div>
+      <i class="kc-chi" aria-hidden="true"></i>
+      <div class="kc-loi kc-mo">
+        <h2><span>Để khung cửi</span> <span>dệt tiếp chuyện mai sau</span></h2>
+        <p>Khi phần lớn ngành dệt hướng tới công nghệ cao và tự động hóa, Khăn Bông Lý Vinh cũng đón nhận bước tiến ấy nhằm nâng cao chất lượng và sự đồng đều của sản phẩm.</p>
+        <p>Thế nhưng, giữa nhịp sản xuất ngày càng vội vã, chúng tôi chọn thêm một hướng đi tưởng như ngược thời: <span class="kc-nhan">phục dựng những khung cửi thủ công xưa</span> của làng Phùng&nbsp;Xá.</p>
+      </div>
+      <div class="kc-loi">
+        <p>Dựng một khung cửi thủ công để trưng bày không quá khó. Nhưng để lên sợi, đưa thoi và dệt ra được một chiếc khăn lại đòi hỏi sự am hiểu tường tận và bàn tay của những người thợ lành nghề.</p>
+      </div>
+      <figure class="kc-loi kc-noi">
+        <blockquote>Với chúng tôi, chừng nào những khung cửi ấy còn chạy, chừng đó nghề dệt cổ truyền vẫn còn sống giữa đời thường, chứ không chỉ nằm lại trong ký ức. Nhờ vậy, thế hệ hôm nay vẫn có thể <span class="kc-nhan">tận mắt chiêm ngưỡng và tận tay nâng niu</span> một giá trị truyền thống đang dần mai một.</blockquote>
+        <figcaption>Khăn Bông Lý Vinh</figcaption>
+      </figure>
+      <div class="kc-ket">
+        <h2><span>Người thợ giữ nghề bằng đôi tay.</span> <span>Bạn giữ nghề bằng lựa chọn của mình!</span></h2>
+        <a class="kc-khan" href="san-pham.html#ki-lung" aria-label="Các mẫu khăn dệt thủ công"><canvas id="kc-khan" aria-hidden="true"></canvas></a>
         <button type="button" class="replay" id="replay">Xem lại hành trình</button>
-        <a class="link-arrow" href="san-pham.html">Xem các mẫu khăn</a>
       </div>
     </div>
   </section>
+
 
 
 </main>
@@ -346,6 +367,7 @@
 
 
 <script src="/js/cau-chuyen.js"></script>
+<script src="/js/khung-cui.js"></script>
 <script src="/js/nut-dat-hang.js"></script>
 <script src="/js/smooth-scroll.js"></script>
 </body>

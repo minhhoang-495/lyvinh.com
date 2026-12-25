@@ -1,0 +1,84 @@
+/* Đoạn khung cửi ở cuối trang Câu chuyện (js/khung-cui.js điều khiển theo vị trí cuộn).
+   Một khung hình được ghim trên màn hình, đè lên cuối chương 3 rồi lần lượt hiện:
+   nền tối dần cùng ảnh 1 → ba đoạn chữ trên ba ảnh → câu trích dẫn đứng một mình → câu kết nền sáng.
+   Màu ở đây cố định cho cả giao diện sáng lẫn tối, vì chữ luôn nằm trên ảnh hoặc trên nền của riêng đoạn này. */
+.khung-cui{--kem:#F3EEE2;--do:#A83E46;height:690vh;height:690lvh;margin-top:-100vh;margin-top:-100lvh;position:relative;z-index:4;pointer-events:none;
+  --duoi:0px;--le:max(20px,calc(50% - 540px),env(safe-area-inset-left,0px));}
+@supports (height:100lvh){.khung-cui{--duoi:calc(100lvh - 100svh);}}
+.khung-cui p,.khung-cui h2,.khung-cui blockquote,.khung-cui figure{margin:0;}
+.kc-khung{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;color:var(--kem);}
+.kc-nen,.kc-anh{position:absolute;inset:0;opacity:0;}
+.kc-anh{background-size:cover;will-change:opacity,transform;}
+.kc-anh::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(27,19,14,.92) 0,rgba(27,19,14,.76) 32%,rgba(27,19,14,.16) 62%,rgba(27,19,14,0)),
+  linear-gradient(rgba(27,19,14,.9) 0,transparent 24%,transparent 70%,rgba(27,19,14,1));}
+.kc-anh.a2::after{background:
+  linear-gradient(90deg,rgba(27,19,14,.95) 0,rgba(27,19,14,.88) 36%,rgba(27,19,14,.2) 64%,rgba(27,19,14,0)),
+  linear-gradient(rgba(27,19,14,.9) 0,transparent 24%,transparent 70%,rgba(27,19,14,1));}
+/* ảnh chỉ tải khi người xem tới gần (lớp .tai do js thêm). Khi có ảnh chụp mới: đặt TÊN TỆP MỚI rồi đổi ở đây */
+.khung-cui.tai .a1{background-image:url(/assets/khung-cui-1-tam.webp);background-position:60% 50%;}
+.khung-cui.tai .a2{background-image:url(/assets/khung-cui-2-tam.webp);background-position:70% 50%;}
+.khung-cui.tai .a3{background-image:url(/assets/khung-cui-3-tam.webp);background-position:50% 50%;}
+
+/* sợi chỉ đỏ: nối tiếp sợi chỉ của ba chương, sát mép trái màn hình */
+.kc-chi{position:absolute;left:0;top:0;width:2.5px;height:100%;background:linear-gradient(var(--do) 70%,rgba(168,62,70,.35));transform-origin:top;visibility:hidden;}
+
+.kc-loi{position:absolute;left:var(--le);top:50%;width:min(500px,calc(100% - 40px));opacity:0;visibility:hidden;transform:translateY(calc(-50% + var(--y,0px))) scale(var(--z,1));}
+.kc-loi p{font-size:19px;line-height:1.8;color:#E4DAC7;text-align:justify;text-wrap:pretty;}
+.khung-cui .kc-loi p+p{margin-top:18px;}
+.kc-mo{width:min(780px,calc(100% - 40px));}
+.kc-mo h2{font-size:clamp(34px,4.7vw,66px);line-height:1.14;letter-spacing:-.01em;}
+.kc-mo h2 span{display:block;}
+.khung-cui .kc-mo h2{margin-bottom:clamp(20px,3.4vh,38px);}
+.kc-mo p{max-width:540px;}
+.kc-nhan{color:var(--kem);font-weight:500;background:linear-gradient(rgba(190,74,82,.72),rgba(190,74,82,.72)) 0 86%/0 42% no-repeat;transition:background-size 1.1s .35s cubic-bezier(.3,.6,.2,1);}
+.hien .kc-nhan{background-size:100% 42%;}
+
+/* câu trích dẫn của thương hiệu, cùng phông với câu trích dẫn ở trang chủ */
+.kc-noi{width:min(570px,calc(100% - 40px));will-change:transform,opacity;}
+.kc-noi blockquote{font:italic 400 clamp(20px,2vw,27px)/1.62 'Lora',Georgia,serif;color:var(--kem);text-wrap:pretty;}
+.kc-noi blockquote::after{content:"\201D";}
+.kc-noi::before{content:"\201C";display:block;font:600 150px/1 var(--font-display);color:var(--do);height:84px;margin-left:-8px;}
+.kc-noi .kc-nhan{font-weight:400;}
+.kc-noi figcaption{display:flex;align-items:center;gap:16px;margin-top:30px;font:600 18px/1.3 var(--font-display);}
+.kc-noi figcaption::before,.kc-noi figcaption::after{content:"";width:44px;height:2px;background:var(--do);transform:scaleX(0);transform-origin:left;transition:transform .9s .5s cubic-bezier(.3,.6,.2,1);}
+.kc-noi figcaption::after{transform-origin:right;}
+.hien figcaption::before,.hien figcaption::after{transform:none;}
+
+/* câu kết trên nền sáng */
+.kc-ket{position:absolute;inset:0 0 var(--duoi);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 20px 40px;text-align:center;color:#232220;visibility:hidden;transition:visibility 0s .5s;}
+.kc-ket.vao{visibility:visible;transition:none;pointer-events:auto;}
+.kc-ket h2{font-size:clamp(31px,4.7vw,64px);line-height:1.2;}
+.kc-ket h2 span{display:block;}
+.kc-ket h2 span,.kc-khan,.kc-ket .replay{opacity:0;translate:0 26px;transition:opacity .4s,translate .4s;}
+.kc-ket.vao h2 span,.kc-ket.vao .kc-khan,.kc-ket.vao .replay{opacity:1;translate:0 0;transition:opacity .9s,translate 1.1s cubic-bezier(.16,1,.3,1);}
+.kc-ket.vao h2 span+span{transition-delay:.3s;}
+.kc-ket.vao .kc-khan{transition-delay:.55s;}
+.kc-ket.vao .replay{transition-delay:.9s;}
+.kc-khan{position:relative;display:block;width:min(408px,80vw);height:124px;margin-top:clamp(20px,3.6vh,38px);-webkit-tap-highlight-color:transparent;}
+.kc-khan canvas{position:absolute;inset:0;width:100%;height:100%;}
+.kc-khan:focus-visible{outline:2px solid var(--do);outline-offset:4px;}
+.kc-ket .replay,.kc-ket .replay:hover{color:var(--do);}
+.kc-ket .replay{margin-top:18px;}
+
+@media (max-width:760px){
+  .kc-anh::after,.kc-anh.a2::after{background:linear-gradient(rgba(27,19,14,.45) 0,rgba(27,19,14,.3) 30%,rgba(27,19,14,.94) 58%);}
+  .kc-loi{top:auto;bottom:calc(56px + var(--duoi) + env(safe-area-inset-bottom,0px));transform:translateY(var(--y,0px)) scale(var(--z,1));}
+  .kc-loi p{font-size:16px;line-height:1.7;text-align:left;}
+  .khung-cui .kc-mo h2{margin-bottom:14px;font-size:clamp(28px,8.2vw,36px);}
+  .kc-noi::before{font-size:96px;height:56px;}
+  .kc-noi blockquote{font-size:19px;line-height:1.6;}
+  .kc-noi figcaption{margin-top:18px;font-size:16px;}
+  .kc-ket h2 span+span{margin-top:.35em;}
+}
+
+/* thanh đầu trang khi đoạn này đang ghim: trong suốt hẳn, chữ theo nền tối hay sáng */
+html[data-khung] header.solid{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;}
+html[data-khung="roi"] header.solid{background:rgba(241,232,214,.94);border-bottom-color:rgba(35,34,32,.12);}
+html:is([data-khung="sang"],[data-khung="roi"]) header .logo-light{display:block !important;}
+html:is([data-khung="sang"],[data-khung="roi"]) header .logo-dark{display:none !important;}
+html:is([data-khung="sang"],[data-khung="roi"]) header nav a{color:#716A5C;}
+html:is([data-khung="sang"],[data-khung="roi"]) header nav a:hover,html:is([data-khung="sang"],[data-khung="roi"]) header nav a.current{color:#232220;}
+/* nút Đặt hàng nổi trên điện thoại nhường chỗ cho câu chuyện */
+html[data-khung] .order-pill{opacity:0;pointer-events:none;}
+@media (prefers-reduced-motion:reduce){.kc-ket *{transition-delay:0s !important;}}
