@@ -57,6 +57,13 @@
     });
   });
 
+  // tới từ link "Hỏi mua mẫu này" ở trang Sản phẩm: viết sẵn tên khăn và màu vào ô nội dung
+  (function(){
+    var q = new URLSearchParams(location.search), mau = (q.get('mau') || '').trim().slice(0, 60), sac = (q.get('mau-sac') || '').trim().slice(0, 30);
+    var o = field('message');
+    if (mau && !o.value) o.value = 'Tôi muốn hỏi mua ' + mau + (sac ? ', màu ' + sac : '') + '.';
+  })();
+
   function say(text, kind){
     statusEl.textContent = text;
     statusEl.className = 'status' + (kind ? ' ' + kind : '');

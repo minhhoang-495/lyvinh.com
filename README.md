@@ -20,6 +20,21 @@ bằng trình duyệt là xem được, hoặc chạy một máy chủ tạm:
 python3 -m http.server 8000
 ```
 
+## Trang Sản phẩm
+
+`san-pham.html`, `js/san-pham-du-lieu.js` và menu 5 dòng khăn ở đầu các trang được viết ra từ
+danh sách trong `cong-cu/san-pham.json`. Muốn thêm hoặc sửa mẫu khăn: sửa tệp đó rồi chạy
+
+```bash
+python3 cong-cu/tao-san-pham.py
+```
+
+Khung trang nằm ở `cong-cu/san-pham.mau.html`, kiểu dáng ở `css/san-pham.css`, phần chuyển động
+ở `js/san-pham.js`. Mỗi ảnh khăn có ba cỡ trong `assets/san-pham/` (`ten.webp`, `ten-vua.webp`,
+`ten-nho.webp`); đổi ảnh thì đổi cả tên tệp vì trình duyệt nhớ ảnh cả năm.
+
+Mỗi mẫu có đường dẫn riêng để gửi cho khách, ví dụ `san-pham.html#mau-khan-hoa`.
+
 ## Về ba hình sketch
 
 `assets/sk-bong.webp`, `sk-coi.webp`, `sk-khan.webp` không phải ảnh thường.

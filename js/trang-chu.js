@@ -19,7 +19,7 @@
       id:'ki-lung', tag:'Mới',
       cap:'Khăn kì lưng, 4 phiên bản màu',
       name:'Khăn Kì Lưng',
-      desc:'Dệt từ sợi OE 100% cotton, giữ độ nhám bền lâu, không cần hồ vải.',
+      desc:'Dệt thủ công từ sợi gai trên khung cửi do Lý Vinh phục dựng, cỡ 19 × 110 cm.',
       img1:'assets/kiluung-1.webp', alt1:'Khăn kì lưng Lý Vinh đóng gói, hai màu xanh và đỏ',
       img2:'assets/hero.webp', alt2:'Bốn chiếc khăn kì lưng xếp hình ngôi sao',
       href:'san-pham.html#ki-lung'
@@ -38,7 +38,7 @@
       name:'Combo Quà Tặng',
       desc:'Trọn bộ chăm sóc, đóng hộp sẵn, hợp làm quà 20/10 và 20/11.',
       img1:'', alt1:'', img2:'', alt2:'',
-      href:'san-pham.html#combo'
+      href:'dat-hang.html?mau=combo%20qu%C3%A0%20t%E1%BA%B7ng#loi-nhan', link:'Hỏi mua combo'   // trang Sản phẩm chưa có mục combo
     },
     {
       id:'khan-soi-soi', tag:'',
@@ -46,7 +46,7 @@
       name:'Khăn Sợi Sồi',
       desc:'Dệt từ sợi Modal và Cotton cao cấp, mềm mại và thấm hút vượt trội.',
       img1:'', alt1:'', img2:'', alt2:'',
-      href:'san-pham.html#khan-soi-soi'
+      href:'san-pham.html#mau-khan-soi-soi-modal'
     }
   ];
 
@@ -65,7 +65,7 @@
         '<div class="piece-text">' +
           (p.tag ? '<span class="piece-tag">' + p.tag + '</span>' : '') +
           '<h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
-          '<a class="link-arrow" href="' + p.href + '">Xem chi tiết</a>' +
+          '<a class="link-arrow" href="' + p.href + '">' + (p.link || 'Xem chi tiết') + '</a>' +
         '</div></article>';
     }
     var last = SHOWCASE.length - 1;

@@ -50,6 +50,7 @@
 
   // link neo trong trang đi theo cùng chuyển động, trừ đi chiều cao thanh trên cùng
   document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;                       // trang Sản phẩm tự lo các link dòng khăn
     var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a || a.getAttribute('href') === '#') return;
     var el = document.getElementById(a.getAttribute('href').slice(1));

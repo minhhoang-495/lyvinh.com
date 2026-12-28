@@ -18,7 +18,7 @@ The site introduces Khăn bông Lý Vinh (Công ty TNHH Dệt May Lý Vinh), a t
 ## Positioning
 The primary promise is that Lý Vinh towels are **gentle on every skin** ("Thân thiện với mọi làn da"): soft, clean, carefully chosen materials that are kind to sensitive skin. Supporting it, and true only of Lý Vinh:
 - Woven in Phùng Xá, a village weaving since 1929; the brand was founded in 2004 by Mr. Hoàng Đức Vinh.
-- The back-scrub towel uses OE 100% cotton yarn whose firmness comes from the fibre itself, not from temporary starch, so it keeps its texture through washing.
+- The back-scrub towel (khăn kì lưng) is 100% handwoven from ramie yarn (sợi gai) on looms restored by Lý Vinh. It is the first model of the handwoven line; more will follow.
 
 ## Operating Context
 Visitors arrive mostly on phones. There is no cart or checkout: orders and enquiries go through phone (0984 732 676, 0978 438 833), email and the Facebook page "Khăn bông Lý Vinh". Gift demand peaks around 20/10 and 20/11.
@@ -37,7 +37,7 @@ Visitors arrive mostly on phones. There is no cart or checkout: orders and enqui
 
 ## Evidence on Hand
 - Real photography and video: `assets/hero.webp`, `assets/hero-v2.mp4`, `assets/loom.webp`, `assets/kiluung-1.webp`, `assets/kiluung-2.webp`, `assets/kiluung-cutout.webp`.
-- Product facts: back-scrub towel (4 colours, OE cotton), face towel 30 × 50 cm, hair towel 60 × 120 cm, bath towel 70 × 140 cm, Modal & cotton towel, gift combo. Most products still lack photos ("Ảnh sắp cập nhật").
+- Product facts: `cong-cu/san-pham.json` is the source for lines, models, sizes, weights, composition, colours and photos (from the Description file in the owner's product Drive folder). Only the handwoven line is handwoven; the other towels are not.
 - No testimonials, customer logos, certifications, prices or sales figures exist on the site. Do not invent them.
 
 ## Product Principles

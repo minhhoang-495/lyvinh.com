@@ -29,3 +29,24 @@
   .order-pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
 }
 @media (prefers-reduced-motion:reduce){.order-pill{transition:none;}}
+
+/* menu 5 dòng khăn thả xuống dưới chữ "Sản phẩm" ở đầu mọi trang.
+   Chỉ mở khi rê chuột hoặc đi tới bằng phím Tab; trên màn cảm ứng, bấm "Sản phẩm" vào thẳng trang. */
+.co-td{position:relative;}
+.co-td > a{display:block;}
+.thuc-don{position:absolute;z-index:5;top:100%;left:50%;padding-top:14px;transform:translate(-50%,-4px);opacity:0;visibility:hidden;
+  transition:opacity .22s ease,transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .22s;}
+.co-td:hover .thuc-don{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.05s,.05s,0s;}
+.co-td:has(:focus-visible) .thuc-don{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s;}
+.co-td.an .thuc-don{opacity:0;visibility:hidden;}
+@media (hover:none){.thuc-don{display:none;}}
+.td-ds{position:relative;width:max-content;margin:0;padding:18px 28px;list-style:none;background:#F1E8D6;box-shadow:0 14px 34px -16px rgba(30,20,14,.45);}
+/* đường chỉ may quanh nhãn, giống nhãn dòng khăn ở đầu trang Sản phẩm */
+.td-ds::after{content:"";position:absolute;inset:6px;pointer-events:none;color:#2A1D15;opacity:.45;
+  --c:linear-gradient(90deg,currentColor 62%,transparent 0);--d:linear-gradient(currentColor 62%,transparent 0);
+  background:var(--c) 0 0/11px 1.5px repeat-x,var(--c) 0 100%/11px 1.5px repeat-x,var(--d) 0 0/1.5px 11px repeat-y,var(--d) 100% 0/1.5px 11px repeat-y;}
+.co-td .thuc-don .td-ds a{display:block;padding:8px 0;font-size:15px;font-weight:500;line-height:1.4;color:#2A1D15;white-space:nowrap;text-decoration:none;}
+.td-ds a span{padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1);}
+.td-ds a:hover span,.td-ds a:focus-visible span{background-size:100% 1px;}
+.td-ds a:focus-visible{outline:2px solid #A83E46;outline-offset:2px;}
+@media (prefers-reduced-motion:reduce){.thuc-don,.td-ds a span{transition:none;}}
