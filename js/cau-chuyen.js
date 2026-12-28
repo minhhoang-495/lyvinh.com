@@ -170,8 +170,6 @@
   window.addEventListener('scroll', req, {passive: true});
   window.addEventListener('resize', function(){ size(); req(); });
   window.addEventListener('load', function(){ size(); req(); });
-  try { new MutationObserver(function(){ S.forEach(function(s){ s.key = null; }); req(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); } catch (e) {}
-  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ S.forEach(function(s){ s.key = null; }); req(); }); } catch (e) {}
   size(); frame();
 })();
 // nút xem lại: đưa người đọc về đầu hành trình rồi để nét vẽ chạy lại từ đầu

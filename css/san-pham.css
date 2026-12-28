@@ -1,9 +1,9 @@
 /* Trang san-pham.html. Phần bản vẽ đã duyệt: đề xuất 6 (29/12/2026).
-   Trang này chỉ có một bộ màu (be và nâu đậm), không đổi theo chế độ tối của máy. */
+   Cả website chỉ có một bộ màu sáng, không đổi theo chế độ tối của máy (color-scheme:only light). */
 :root{--bg:#EBE0CB;--fg:#232220;--fg-muted:#5B5344;--accent:#9C4038;--brown:#3A2A20;
   --font-display:'Noto Serif Display',Georgia,'Times New Roman',serif;
   --font-body:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-  color-scheme:light;padding-top:env(safe-area-inset-top,0px)}
+  color-scheme:only light;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:#2A1D15}
 body{margin:0;background:#EBE0CB;color:#232220;font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}

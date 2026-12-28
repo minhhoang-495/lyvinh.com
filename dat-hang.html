@@ -41,19 +41,9 @@
     --brown:#3A2A20;
     --font-display:'Noto Serif Display',Georgia,'Times New Roman',serif;
     --font-body:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-    color-scheme:light;
+    color-scheme:only light;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
-  }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-      --bg:#1C1712; --bg-card:#241E17; --fg:#F3EEE2; --fg-muted:#AFA48F;
-      --accent:#D98C84; --line:rgba(243,238,226,.16); --brown:#33251C; color-scheme:dark;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#1C1712; --bg-card:#241E17; --fg:#F3EEE2; --fg-muted:#AFA48F;
-    --accent:#D98C84; --line:rgba(243,238,226,.16); --brown:#33251C; color-scheme:dark;
   }
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;}
@@ -70,9 +60,6 @@
   body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg);}
   .header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;}
   .logo-mark{height:22px;width:auto;}
-  .logo-light{display:block;} .logo-dark{display:none;}
-  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-light{display:none;} :root:not([data-theme="light"]) .logo-dark{display:block;}}
-  :root[data-theme="dark"] .logo-light{display:none;} :root[data-theme="dark"] .logo-dark{display:block;}
   nav{display:flex;gap:28px;}
   nav a{font-size:14px;font-weight:500;text-decoration:none;color:var(--fg-muted);white-space:nowrap;transition:color .2s ease;}
   nav a:hover{color:var(--fg);}
@@ -119,7 +106,6 @@
   <div class="wrap header-row">
     <a href="index.html" aria-label="Lý Vinh">
       <img class="logo-mark logo-light" src="assets/logo-black.webp" alt="Lý Vinh">
-      <img class="logo-mark logo-dark" src="assets/logo-white.webp" alt="Lý Vinh">
     </a>
     <nav>
       <a href="cau-chuyen.html">Câu chuyện</a>

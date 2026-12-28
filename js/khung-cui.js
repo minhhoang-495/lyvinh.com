@@ -12,10 +12,10 @@ const khung=$('.kc-khung'),nen=$('.kc-nen'),A=$$('.kc-anh'),L=$$('.kc-loi'),chi=
 const TOI=[27,19,14],SANG=[241,232,214];
 const vaoAnh=[0,1.9,3.0],vaoChu=[.58,1.9,3.0],raChu=[1.72,2.75,9],F=.22;
 const tron=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t))+')';
-// nâu trung gian khi chuyển màu; giao diện tối thì đi thẳng tới nâu đen, không loé sáng
+// nâu trung gian khi chuyển từ nền be sang nâu đen
 let goc=[250,246,236];
 const nenTrang=()=>{const m=goc=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||goc).map(Number).slice(0,3);return m[0]+m[1]+m[2]<300?[30,23,17]:[146,112,82]};
-let giua=nenTrang();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{giua=nenTrang();ve()});
+let giua=nenTrang();
 
 function ve(){
   const h=khung.offsetHeight||innerHeight,r=san.getBoundingClientRect(),p=-r.top/h;
