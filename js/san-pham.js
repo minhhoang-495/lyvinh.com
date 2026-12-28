@@ -99,6 +99,11 @@ function doiLon(ma, tre){
 }
 to.dataset.ma = mauLon; gachTen();
 
+/* ---------- thanh điều hướng: nền nâu khi còn nằm trên dải vải, nền be khi đã qua ---------- */
+const dauTrang = Q('.dau-trang'), moTrang = Q('.mo-trang');
+function doiDau(){ dauTrang.classList.toggle('solid', scrollY > 4); dauTrang.classList.toggle('on-dark', moTrang.getBoundingClientRect().bottom > dauTrang.offsetHeight + 1); }
+addEventListener('scroll', doiDau, {passive: true}); addEventListener('resize', doiDau); doiDau();
+
 /* ---------- hàng tên 5 dòng khăn dưới ảnh, và menu ở đầu trang ---------- */
 const LOI = QA('.loi a'); let dongNay = -1, choCuon = 0;
 function cuon(){ if (choCuon) return; choCuon = requestAnimationFrame(() => { choCuon = 0; const H = innerHeight; let n = -1; khoi.forEach((s, i) => { if (s.getBoundingClientRect().top <= H * .45) n = i; });

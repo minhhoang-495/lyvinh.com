@@ -20,33 +20,36 @@
       cap:'Khăn kì lưng, 4 phiên bản màu',
       name:'Khăn Kì Lưng',
       desc:'Dệt thủ công từ sợi gai trên khung cửi do Lý Vinh phục dựng, cỡ 19 × 110 cm.',
-      img1:'assets/kiluung-1.webp', alt1:'Khăn kì lưng Lý Vinh đóng gói, hai màu xanh và đỏ',
-      img2:'assets/hero.webp', alt2:'Bốn chiếc khăn kì lưng xếp hình ngôi sao',
-      href:'san-pham.html#ki-lung'
-    },
-    {
-      id:'khan-tam', tag:'',
-      cap:'Khăn tắm, 70 × 140 cm',
-      name:'Khăn Tắm',
-      desc:'Kích thước đầy đủ cho sử dụng hằng ngày tại nhà.',
-      img1:'', alt1:'', img2:'', alt2:'',
-      href:'san-pham.html#khan-tam'
-    },
-    {
-      id:'combo', tag:'Quà tặng',
-      cap:'Combo gồm khăn mặt, khăn lau đầu và khăn tắm',
-      name:'Combo Quà Tặng',
-      desc:'Trọn bộ chăm sóc, đóng hộp sẵn, hợp làm quà 20/10 và 20/11.',
-      img1:'', alt1:'', img2:'', alt2:'',
-      href:'dat-hang.html?mau=combo%20qu%C3%A0%20t%E1%BA%B7ng#loi-nhan', link:'Hỏi mua combo'   // trang Sản phẩm chưa có mục combo
+      img1:'assets/trang-chu/khan-ki-lung-can-canh.webp', alt1:'Bốn chiếc khăn kì lưng gấp chồng lên nhau, thấy rõ sọc màu và mặt vải dệt',
+      img2:'assets/trang-chu/khan-ki-lung-mo-ra.webp', alt2:'Khăn kì lưng sọc xanh dương mở ra',
+      href:'san-pham.html#mau-khan-ki-lung'
     },
     {
       id:'khan-soi-soi', tag:'',
       cap:'Khăn sợi sồi, chất liệu Modal và Cotton',
       name:'Khăn Sợi Sồi',
       desc:'Dệt từ sợi Modal và Cotton cao cấp, mềm mại và thấm hút vượt trội.',
-      img1:'', alt1:'', img2:'', alt2:'',
+      img1:'assets/trang-chu/khan-soi-soi-can-canh.webp', alt1:'Cận cảnh vòng sợi bông của các khăn sợi sồi xếp chồng',
+      img2:'assets/trang-chu/khan-soi-soi-tam-mau.webp', alt2:'Tám màu khăn sợi sồi xếp thành chồng',
       href:'san-pham.html#mau-khan-soi-soi-modal'
+    },
+    {
+      id:'khan-lau-dau', tag:'',
+      cap:'Khăn lau đầu, 35 × 80 cm, 6 màu',
+      name:'Khăn Lau Đầu',
+      desc:'Thấm nhanh để lau khô tóc, gọn nhẹ để mang theo khi chơi thể thao.',
+      img1:'assets/trang-chu/khan-lau-dau-sau-mau.webp', alt1:'Sáu màu khăn lau đầu xếp thành chồng',
+      img2:'assets/trang-chu/khan-lau-dau-mo-ra.webp', alt2:'Khăn lau đầu màu vàng mở ra',
+      href:'san-pham.html#mau-khan-the-thao'
+    },
+    {
+      id:'tham-lau-chan', tag:'',
+      cap:'Thảm lau chân, 40 × 60 và 45 × 65 cm, 6 màu',
+      name:'Thảm Lau Chân',
+      desc:'Dệt dày và cứng để chùi sạch chân trước khi vào nhà.',
+      img1:'assets/trang-chu/tham-lau-chan-can-canh.webp', alt1:'Các màu thảm lau chân xếp lớp, thấy rõ mặt dệt',
+      img2:'assets/trang-chu/tham-lau-chan-ca-tam.webp', alt2:'Hai tấm thảm lau chân màu đỏ, giữa thảm dệt chữ Welcome',
+      href:'san-pham.html#mau-tham-lau-chan'
     }
   ];
 
@@ -65,7 +68,7 @@
         '<div class="piece-text">' +
           (p.tag ? '<span class="piece-tag">' + p.tag + '</span>' : '') +
           '<h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
-          '<a class="link-arrow" href="' + p.href + '">' + (p.link || 'Xem chi tiết') + '</a>' +
+          '<a class="link-arrow" href="' + p.href + '">Xem chi tiết</a>' +
         '</div></article>';
     }
     var last = SHOWCASE.length - 1;
