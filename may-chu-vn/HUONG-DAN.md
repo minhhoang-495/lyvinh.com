@@ -1,7 +1,7 @@
 # Máy chủ nhận lời nhắn đặt tại Việt Nam
 
 Các trang web vẫn chạy trên Cloudflare (không chứa dữ liệu cá nhân nào). Riêng biểu mẫu
-"Để lại lời nhắn" ở trang Đặt hàng gửi **thẳng** từ trình duyệt của khách tới một hosting
+"Để lại lời nhắn" ở trang Liên hệ và "Nhận báo giá" ở trang Doanh nghiệp gửi **thẳng** từ trình duyệt của khách tới một hosting
 đặt tại Việt Nam, không đi qua Cloudflare hay dịch vụ trung gian nào.
 
 ```
@@ -82,7 +82,7 @@ Trang web chạy trên Cloudflare nên tên miền cần dùng máy chủ tên (
 
 Gửi tên miền và địa chỉ `https://api.<tên-miền>/loi-nhan.php`. Phía trang web cần sửa:
 
-- `dat-hang.html`: điền `data-endpoint` trên thẻ `<form id="contact-form">`
+- `lien-he.html` và `doanh-nghiep.html`: điền `data-endpoint` trên thẻ `<form id="contact-form">`
 - `cloudflare/_headers`: thêm `https://api.<tên-miền>` vào `connect-src`
 - `chinh-sach-bao-mat.html`: bỏ đoạn "Trong thời gian máy chủ tại Việt Nam chưa hoạt động..."
 - thẻ chia sẻ (og:image, canonical) dùng địa chỉ đầy đủ theo tên miền
@@ -97,7 +97,7 @@ Gửi tên miền và địa chỉ `https://api.<tên-miền>/loi-nhan.php`. Ph�
   để chứng minh khi cần.
 - Lời nhắn quá 12 tháng tự xoá. Muốn đổi thời hạn, sửa `retention_months` **và** câu tương ứng
   trong Chính sách bảo mật.
-- Khi sửa câu cạnh ô đồng ý trên trang Đặt hàng: thêm một phiên bản mới vào `consent_versions`
+- Khi sửa câu cạnh ô đồng ý trên hai trang có biểu mẫu: thêm một phiên bản mới vào `consent_versions`
   trong `config.php` (không sửa phiên bản cũ) và đổi `data-consent-version` trên form cho khớp.
 - Nếu nghi bị lộ dữ liệu: đổi mật khẩu hosting và trang quản trị ngay, rồi báo cơ quan chuyên
   trách bảo vệ dữ liệu cá nhân (A05, Bộ Công an) trong 72 giờ.

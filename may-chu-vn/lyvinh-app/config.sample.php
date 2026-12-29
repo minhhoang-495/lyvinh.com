@@ -35,14 +35,19 @@ return [
 
     // Các phiên bản câu đồng ý. Khi sửa câu chữ trên trang, THÊM phiên bản mới, không sửa cái cũ.
     'consent_versions' => [
-        // phải TRÙNG từng chữ với câu cạnh ô đồng ý trên dat-hang.html (data-consent-version)
+        // phải TRÙNG từng chữ với câu cạnh ô đồng ý trên lien-he.html và doanh-nghiep.html (data-consent-version)
         '2026-12-09' => 'Tôi đồng ý để Công ty TNHH Dệt May Lý Vinh dùng họ tên, số điện thoại, email và nội dung trên để liên hệ lại và tư vấn cho tôi.',
     ],
 
+    // phải trùng từng chữ với các mục trong ô "Bạn cần" (lien-he.html) và "Bạn là" (doanh-nghiep.html)
     'topics' => [
         'Mua khăn dùng trong nhà',
-        'Combo quà tặng 20/10, 20/11',
-        'Đặt số lượng cho cửa hàng, đại lý',
+        'Mua Bộ Quà tặng',
+        'Ghé thăm xưởng',
         'Việc khác',
+        'Khách sạn, homestay, spa',
+        'Cửa hàng, đại lý',
+        'Quà tặng công ty',
+        'Đơn vị khác',
     ],
 ];

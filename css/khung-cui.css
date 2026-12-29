@@ -23,9 +23,6 @@
 .khung-cui.tai .a2{background-image:url(/assets/khung-cui-2-tam.webp);background-position:70% 50%;}
 .khung-cui.tai .a3{background-image:url(/assets/khung-cui-3-tam.webp);background-position:50% 50%;}
 
-/* sợi chỉ đỏ: nối tiếp sợi chỉ của ba chương, sát mép trái màn hình */
-.kc-chi{position:absolute;left:0;top:0;width:2.5px;height:100%;background:linear-gradient(var(--do) 70%,rgba(156,64,56,.35));transform-origin:top;visibility:hidden;}
-
 .kc-loi{position:absolute;left:var(--le);top:50%;width:min(500px,calc(100% - 40px));opacity:0;transform:translateY(calc(-50% + var(--y,0px))) scale(var(--z,1));}
 .kc-loi p{font-size:19px;line-height:1.8;color:#E4DAC7;text-align:justify;text-wrap:pretty;}
 .khung-cui .kc-loi p+p{margin-top:18px;}
@@ -75,6 +72,6 @@
 /* thanh đầu trang khi đoạn này đang ghim: trong suốt hẳn, chữ theo nền tối hay sáng (on-dark do js/dau-trang.js bật tắt) */
 html[data-khung] .dau-trang.solid{background:transparent;border-bottom-color:transparent;}
 html[data-khung="roi"] .dau-trang.solid{background:var(--bg);border-bottom-color:var(--line);}
-/* nút Đặt hàng nổi trên điện thoại nhường chỗ cho câu chuyện */
+/* nút Liên hệ nổi trên điện thoại nhường chỗ cho câu chuyện */
 html[data-khung] .order-pill{opacity:0;pointer-events:none;}
 @media (prefers-reduced-motion:reduce){.kc-ket *{transition-delay:0s !important;}}

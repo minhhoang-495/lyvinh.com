@@ -1,0 +1,56 @@
+/* Trang Doanh nghiệp (doanh-nghiep.html): khách mua số lượng lớn để lại yêu cầu, xưởng gọi lại báo giá.
+   Nhịp màu: kem (mở đầu, chồng khăn chạy ra mép phải) → nâu gỗ (ba nhóm khách) → kem (biểu mẫu) → chân trang.
+   Biểu mẫu dùng css/bieu-mau.css, chung với trang Liên hệ. */
+
+/* 1. mở đầu: chữ bên trái thẳng lề với các trang khác, tấm ảnh chồng khăn chạy hết mép phải */
+.dn-dau{display:grid;grid-template-columns:minmax(0,1fr) 44vw;min-height:min(calc(100vh - 57px),760px);min-height:min(calc(100svh - 57px),760px);}
+.dn-chu{align-self:center;padding:56px clamp(32px,5vw,80px) 64px max(20px,calc(50vw - 540px),env(safe-area-inset-left,0px));}
+.dn-chu h1{font-size:clamp(36px,4.3vw,62px);line-height:1.14;margin-top:14px;}
+.dn-loi{margin:22px 0 28px;max-width:46ch;font-size:17px;line-height:1.7;color:var(--fg-muted);}
+.dn-anh{position:relative;overflow:hidden;background:var(--bg-card);}
+.dn-anh img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;}
+/* vào trang: chồng khăn cao dần từ dưới lên, một lần */
+@media (prefers-reduced-motion:no-preference){.dn-anh img{animation:chong 1.25s cubic-bezier(.22,.8,.24,1) both;}}
+@keyframes chong{from{clip-path:inset(100% 0 0 0);transform:translateY(24px);}to{clip-path:inset(0);transform:none;}}
+
+/* 2. ba nhóm khách, trên nền nâu */
+.dn-ai{background:var(--brown);color:var(--kem);padding-block:clamp(64px,8vw,104px);}
+.dn-ai h2{font-size:var(--h2);line-height:1.16;}
+.dn-ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:clamp(32px,4.4vw,56px);}
+.dn-nhom{display:flex;flex-direction:column;align-items:flex-start;}
+.dn-khung{width:100%;aspect-ratio:1;overflow:hidden;background:#fff;}
+.dn-khung img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ra);}
+.dn-nhom h3{margin-top:24px;font-size:clamp(22px,2vw,27px);line-height:1.25;}
+.dn-nhom p{flex:1;margin:10px 0 16px;font-size:15.5px;line-height:1.7;color:#D9CEB9;}
+@media (hover:hover){.dn-nhom:hover .dn-khung img{transform:scale(1.035);}}
+
+/* 3. chọn loại khăn bằng nhãn vải viền chỉ khâu, giống nhãn ở đầu trang Sản phẩm */
+.chon{border:0;margin:0;padding:0;min-width:0;}
+.chon legend{padding:0;font-size:13.5px;font-weight:500;color:var(--fg);}
+.o-khan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px;}
+.field .nhan{min-height:62px;padding:10px 16px;font-size:15px;font-weight:600;background:#FAF6EC;color:var(--brown-deep);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background-color .25s ease,color .25s ease;}
+.nhan input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.field .nhan:hover{background:#EFE3C8;}
+.field .nhan:has(input:checked){background:var(--brown);color:var(--kem);}
+.field .nhan:has(input:checked)::after{opacity:.9;}
+.nhan:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px;}
+/* dấu tích ở cuối nhãn, để không chỉ phân biệt bằng màu */
+.field .nhan b{flex:1;padding-right:22px;}
+.field .nhan b::after{content:"";position:absolute;right:3px;top:50%;width:6px;height:12px;margin-top:-9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s var(--ra);}
+.field .nhan:has(input:checked) b::after{transform:rotate(45deg);}
+.dn-gui{padding-top:clamp(64px,8vw,104px);}
+.dn-sau .steps{margin-top:18px;}
+.dn-sau h3 + .info{margin-top:18px;}
+.dn-sau h3:not(:first-child){margin-top:40px;}
+
+@media (max-width:820px){
+  .dn-dau{grid-template-columns:minmax(0,1fr);min-height:0;}
+  .dn-chu{padding:48px max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px));}
+  .dn-chu h1{font-size:var(--h1);}
+  .dn-anh{aspect-ratio:4/3;}
+}
+@media (max-width:640px){
+  .dn-ds{grid-template-columns:minmax(0,1fr);gap:44px;}
+  .dn-khung{aspect-ratio:4/3;}
+  .o-khan{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+}

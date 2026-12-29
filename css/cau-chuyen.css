@@ -50,10 +50,11 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:bala
 .journey{overflow-x:clip;background:var(--bg);color:var(--fg);padding-top:clamp(40px,6vw,80px);}
 .journey-head{max-width:1120px;margin:0 auto;padding-inline:max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));text-align:center;}
 .journey-head h2{font-size:var(--h2);line-height:1.16;margin:10px auto 0;max-width:20ch;}
-/* gợi ý cuộn: một đoạn chỉ được khâu dần xuống dưới */
-.scroll-hint{display:block;width:2px;height:46px;margin:24px auto 0;color:var(--accent);background:linear-gradient(currentColor 62%,transparent 0) 0 0/2px 8px repeat-y;animation:khau 2.6s cubic-bezier(.65,0,.35,1) infinite;}
-@keyframes khau{0%{clip-path:inset(0 0 100% 0);}55%{clip-path:inset(0);}72%{clip-path:inset(0);}100%{clip-path:inset(100% 0 0 0);}}
-@media (prefers-reduced-motion:reduce){.scroll-hint{animation:none;}}
+/* gợi ý cuộn: con chuột máy tính, bánh lăn đỏ chạy xuống */
+.scroll-hint{display:block;width:20px;height:34px;margin:22px auto 0;border-radius:999px;box-shadow:inset 0 0 0 1.25px color-mix(in srgb, var(--fg) 38%, transparent);position:relative;}
+.scroll-hint i{position:absolute;left:50%;top:6px;width:4px;height:9px;margin-left:-2px;border-radius:999px;background:var(--accent);animation:hint 2.4s cubic-bezier(.65,0,.35,1) infinite;}
+@keyframes hint{0%{transform:translateY(0);opacity:.35;}18%{opacity:1;}45%{transform:translateY(13px);opacity:1;}62%{transform:translateY(13px);opacity:.35;}100%{transform:translateY(0);opacity:.35;}}
+@media (prefers-reduced-motion:reduce){.scroll-hint i{animation:none;top:12px;opacity:1;}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 /* the track is a normal block: the three drawings sit in the flow (text can be added beside them later);
    the thread canvas sticks to the screen on top and draws only the thread */

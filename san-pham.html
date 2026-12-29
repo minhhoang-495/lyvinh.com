@@ -54,10 +54,12 @@
 
 <header class="dau-trang on-dark">
   <a class="ten-hieu" href="index.html" aria-label="Khăn Bông Lý Vinh, về trang chủ"><img class="logo-mark" src="/assets/logo-black.webp" alt="" width="280" height="74"></a>
-  <nav aria-label="Trang chính">
+  <button class="nut-menu" type="button" aria-expanded="false" aria-controls="menu-chinh" aria-label="Menu"><i></i><i></i></button>
+  <nav id="menu-chinh" aria-label="Trang chính">
     <a href="cau-chuyen.html">Câu chuyện</a>
     <div class="co-td"><a href="san-pham.html" class="current" aria-current="page">Sản phẩm</a><div class="thuc-don"><ul class="td-ds" aria-label="Các dòng khăn"><li><a href="#thu-cong"><span>Khăn Dệt thủ công</span></a></li><li><a href="#khan-mat"><span>Khăn&nbsp;Mặt/<wbr>Khăn&nbsp;Tay</span></a></li><li><a href="#the-thao"><span>Khăn Thể thao</span></a></li><li><a href="#khan-tam"><span>Khăn Tắm</span></a></li><li><a href="#gia-dinh"><span>Khăn Gia đình</span></a></li><li><a href="#qua-tang"><span>Bộ Quà tặng</span></a></li></ul></div></div>
-    <a href="dat-hang.html">Đặt hàng</a>
+    <a href="doanh-nghiep.html">Doanh nghiệp</a>
+    <a href="lien-he.html">Liên hệ</a>
   </nav>
 </header>
 
@@ -169,13 +171,13 @@
 
 <nav class="hai-loi nen-toi" aria-label="Xem tiếp">
 <a href="cau-chuyen.html"><img src="/assets/loom.webp" alt="" width="1500" height="913" loading="lazy" decoding="async"><span>Đọc Câu chuyện nghề dệt<i aria-hidden="true"></i></span></a>
-<a href="dat-hang.html"><img src="/assets/loi-dat-hang.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span>Liên hệ đặt hàng<i aria-hidden="true"></i></span></a>
+<a href="lien-he.html"><img src="/assets/loi-dat-hang.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async"><span>Liên hệ đặt hàng<i aria-hidden="true"></i></span></a>
 </nav>
 </main>
 
-<a class="order-pill" id="order-pill" href="dat-hang.html">
+<a class="order-pill" id="order-pill" href="lien-he.html">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4Z"/></svg>
-  <span>Đặt hàng</span>
+  <span>Liên hệ</span>
 </a>
 
 
@@ -192,7 +194,8 @@
         <a href="index.html">Trang chủ</a>
         <a href="cau-chuyen.html">Câu chuyện</a>
         <a href="san-pham.html">Sản phẩm</a>
-        <a href="dat-hang.html">Đặt hàng</a>
+        <a href="doanh-nghiep.html">Doanh nghiệp</a>
+        <a href="lien-he.html">Liên hệ</a>
         <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>
       </div>
       <div class="footer-col contact">
@@ -223,7 +226,7 @@
 <dl class="muc"><dt>Màu sắc</dt><dd class="ten-mau" aria-live="polite"></dd></dl>
 <div class="bang-mau" role="group" aria-label="Chọn màu"></div>
 <dl class="muc chat"><dt>Thành phần</dt><dd class="ten-chat"></dd></dl>
-<a class="link-arrow hoi" href="dat-hang.html#loi-nhan">Hỏi mua mẫu này</a>
+<a class="link-arrow hoi" href="lien-he.html#loi-nhan">Hỏi mua mẫu này</a>
 <nav class="ke-mau" aria-label="Đổi mẫu khăn"><a class="ke truoc" href="#"><svg width="15" height="28" viewBox="0 0 26 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4 4 24 22 44"></path></svg><span class="o-ke"></span></a><a class="ke sau" href="#"><span class="o-ke"></span><svg width="15" height="28" viewBox="0 0 26 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4 22 24 4 44"></path></svg></a></nav>
 </div>
 <div class="kho-anh"></div>
@@ -243,7 +246,7 @@
 <script src="/js/san-pham-du-lieu.js"></script>
 <script src="/js/san-pham.js"></script>
 <script src="/js/menu.js"></script>
-<script src="/js/nut-dat-hang.js"></script>
+<script src="/js/nut-lien-he.js"></script>
 <script src="/js/smooth-scroll.js"></script>
 </body>
 </html>

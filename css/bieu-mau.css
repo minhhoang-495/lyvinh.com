@@ -1,0 +1,56 @@
+/* Biểu mẫu để lại thông tin, dùng chung cho trang Liên hệ và trang Doanh nghiệp (mã ở js/bieu-mau.js). */
+.msg{padding-block:clamp(64px,9vw,112px);}
+.msg-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(40px,7vw,96px);align-items:start;}
+.msg h2{font-size:var(--h3);line-height:1.15;}
+.msg-sub{margin:12px 0 0;color:var(--fg-muted);font-size:15.5px;}
+.form{margin-top:32px;display:grid;gap:22px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.field label{font-size:13.5px;font-weight:500;color:var(--fg);}
+.field .opt{font-weight:400;color:var(--fg-muted);}
+.field input[type=text],.field input[type=tel],.field input[type=email],.field select,.field textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--fg);background:transparent;
+  border:0;border-bottom:1px solid color-mix(in srgb,var(--fg) 30%,transparent);border-radius:0;
+  padding:10px 0;min-height:48px;transition:border-color .2s ease, box-shadow .2s ease;}
+.field textarea{resize:vertical;min-height:120px;line-height:1.6;}
+.field input::placeholder,.field textarea::placeholder{color:var(--fg-muted);opacity:.92;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--accent);box-shadow:0 1px 0 0 var(--accent);}
+.field [aria-invalid="true"]{border-bottom-color:var(--accent);}
+.select{position:relative;display:block;}
+.select select{appearance:none;-webkit-appearance:none;padding-right:28px;cursor:pointer;}
+.select::after{content:"";position:absolute;right:6px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:1.5px solid var(--fg-muted);border-bottom:1.5px solid var(--fg-muted);transform:rotate(45deg);pointer-events:none;}
+.err{margin:2px 0 0;font-size:13px;color:var(--accent);}
+.hp{display:none !important;}
+.check{display:grid !important;grid-template-columns:22px 1fr;gap:12px;align-items:start;font-weight:400 !important;color:var(--fg-muted) !important;font-size:14.5px !important;line-height:1.55;cursor:pointer;}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer;}
+.form-foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:4px;}
+.send{font:inherit;font-size:15px;font-weight:500;color:var(--kem);background:var(--brown);border:0;border-radius:2px;
+  height:50px;padding:0 30px;cursor:pointer;transition:background-color .2s ease, transform .12s ease;}
+.send:hover{background:color-mix(in srgb,var(--brown) 85%,var(--kem));}
+.send:active{transform:scale(.98);}
+.send:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.send[disabled]{opacity:.6;cursor:progress;}
+.status{margin:0;font-size:14.5px;color:var(--fg-muted);max-width:48ch;}
+.status.ok{color:#4F6E4F;}
+.status.bad{color:var(--accent);}
+.privacy{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--fg-muted);max-width:62ch;}
+
+.msg-info{border-top:1px solid var(--line);padding-top:24px;}
+.msg-info h3{font-size:20px;}
+.info,.biz{margin:18px 0 0;display:grid;gap:0;}
+.info > div,.biz > div{display:grid;grid-template-columns:7rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);}
+.info dt,.biz dt{font-size:13px;color:var(--fg-muted);padding-top:2px;}
+.info dd,.biz dd{margin:0;font-size:15px;line-height:1.7;color:var(--fg);}
+.biz .num{font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+
+/* các bước đánh số: việc diễn ra lần lượt sau khi gửi */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line);}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);color:var(--fg-muted);font-size:15px;line-height:1.6;}
+.steps .n{font-family:var(--font-display);font-size:24px;line-height:1;color:var(--accent);}
+.steps b{color:var(--fg);font-weight:600;}
+
+@media (max-width:820px){
+  .msg-grid,.row2{grid-template-columns:1fr;}
+  .send{width:100%;}
+}
+@media (prefers-reduced-motion:reduce){.send,.field input,.field textarea{transition:none;}}

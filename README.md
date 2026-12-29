@@ -10,9 +10,10 @@ index.html        Trang chủ
 san-pham.html     Sản phẩm
 cau-chuyen.html   Câu chuyện nghề dệt, có hiệu ứng vẽ tay theo cuộn chuột
 assets/           Ảnh, video, và ba hình sketch dùng cho hiệu ứng
-dat-hang.html     Đặt hàng: cách liên hệ, biểu mẫu lời nhắn, bản đồ
+doanh-nghiep.html Dành cho doanh nghiệp: ba nhóm khách, biểu mẫu nhận báo giá
+lien-he.html      Liên hệ: hai số Zalo, biểu mẫu lời nhắn, bản đồ (trước là dat-hang.html)
 css/chung.css     Màu, cỡ tiêu đề, link, thanh đầu trang, chân trang: dùng chung cho mọi trang
-cloudflare/       Tiêu đề bảo mật khi đăng trên Cloudflare (build.sh chép vào dist/)
+cloudflare/       Tiêu đề bảo mật và chuyển hướng link cũ trên Cloudflare (build.sh chép vào dist/)
 ```
 
 Trang web tĩnh thuần, không cần build, không cần máy chủ. Mở thẳng `index.html`
@@ -47,6 +48,9 @@ Tất cả nằm trong `css/chung.css`, sửa một chỗ là mọi trang đổi
 - Link nhỏ (`.link-arrow`): chữ đậm và một đoạn chỉ đỏ ngắn theo sau, không gạch chân; rê chuột thì con thoi (`assets/con-thoi-2.svg`) kéo chỉ dài ra.
 - Link trong câu chữ (`.ln`): chữ đỏ đậm, rê chuột mới có gạch chân.
 - Hai link lớn khép lại trang chủ và trang Sản phẩm (`.hai-loi`): hai tấm ảnh thật, mỗi tấm một câu.
+- Điện thoại (từ 640px trở xuống): bốn mục nằm trong tấm menu mở bằng nút hai sợi chỉ, có luôn các dòng khăn.
+- Hai biểu mẫu (`lien-he.html`, `doanh-nghiep.html`) dùng chung `css/bieu-mau.css` và `js/bieu-mau.js`. Ô có `data-dong="..."`
+  tự thành một dòng trong nội dung gửi đi. Đổi mục trong ô chọn thì sửa cả `topics` ở `may-chu-vn/lyvinh-app/config.sample.php`.
 - Nút sang mẫu trước, mẫu sau trong cửa sổ khăn (`.ke-mau`): ảnh khăn kèm mũi nhọn, không có chữ.
 - Ảnh khăn đặt trong khung vuông, phẳng, không bo góc, không đổ bóng.
 - Tên khăn viết hoa chữ thứ hai: Khăn Thể thao, Khăn Dí hoa, Khăn Sợi sồi Modal. Thương hiệu: Khăn Bông Lý Vinh.

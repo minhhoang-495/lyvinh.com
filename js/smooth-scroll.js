@@ -58,7 +58,7 @@
     e.preventDefault();
     var hdr = document.querySelector('.dau-trang');
     sync();
-    go(el.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 12);
+    go(el.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - (el.hasAttribute('data-sat') ? 0 : 12));   // data-sat: phần có màu nền riêng, dừng sát dưới thanh
   });
 
   window.lvScroll = { to: go, sync: sync };

@@ -1,7 +1,7 @@
 /* Mã của trang cau-chuyen.html, tách khỏi HTML để chính sách bảo mật (CSP) không phải
    cho phép chạy script nội tuyến. */
 (function(){
-  var META = {"bong": {"w": 1500, "h": 1129, "rel": 1.0, "exit": [0.5061720430107527, 0.9867139061116031], "exit_dir": [-0.6283090784492311, 0.7779638178850468]}, "coi": {"w": 1500, "h": 912, "rel": 1.0, "entry": [0.9506666666666667, 0.20833333333333334], "exit": [0.992, 0.9418859649122807], "tailattach": [0.4533333333333333, 0.7171052631578947], "entry_dir": [0.9443670728650712, -0.3288933439403377], "exit_dir": [0.969025973681563, 0.24695882719696177]}, "khan": {"w": 1800, "h": 1852, "rel": 1.0, "entry": [0.9784871616932685, 0.02327150084317032], "entry_dir": [0.6786630629630526, -0.7344497579614332], "exit": [0.185, 0.979], "exit_dir": [-0.55, 0.835]}};
+  var META = {"bong": {"w": 1500, "h": 1129, "rel": 1.0, "exit": [0.5061720430107527, 0.9867139061116031], "exit_dir": [-0.6283090784492311, 0.7779638178850468]}, "coi": {"w": 1500, "h": 912, "rel": 1.0, "entry": [0.9506666666666667, 0.20833333333333334], "exit": [0.992, 0.9418859649122807], "tailattach": [0.4533333333333333, 0.7171052631578947], "entry_dir": [0.9443670728650712, -0.3288933439403377], "exit_dir": [0.969025973681563, 0.24695882719696177]}, "khan": {"w": 1800, "h": 1852, "rel": 1.0, "entry": [0.9784871616932685, 0.02327150084317032], "entry_dir": [0.6786630629630526, -0.7344497579614332]}};
   var track = document.getElementById('journey-track');
   var tcv = document.getElementById('thread-canvas'), ctx = tcv.getContext('2d');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,7 +22,7 @@
   }
 
   // ---------- one hand-drawn thread (two passes + gentle tremor, smoothed) ----------
-  function sk(pts, r, lw, a, seed, toRed){
+  function sk(pts, r, lw, a, seed){
     if (r <= 0 || pts.length < 4) return;
     if (pts.y1 < viewTop || pts.y0 > viewBot) return;
     var n = pts.length / 2, m = clamp(r) * (n - 1), last = Math.floor(m), f = m - last;
@@ -38,10 +38,6 @@
       for (var k = 1; k < cnt - 1; k++) ctx.quadraticCurveTo(P[2*k], P[2*k+1], (P[2*k] + P[2*k+2]) / 2, (P[2*k+1] + P[2*k+3]) / 2);
       ctx.lineTo(P[2*cnt-2], P[2*cnt-1]);
       ctx.strokeStyle = 'rgba(' + inkRGB.join(',') + ',' + (pass ? a * 0.45 : a) + ')';
-      if (toRed && !pass){            // sợi chỉ cuối ngả dần sang đỏ để nối vào sợi chỉ của đoạn khung cửi
-        var g = ctx.createLinearGradient(0, pts[1], 0, pts[2*n-1]);
-        g.addColorStop(0, 'rgba(' + inkRGB.join(',') + ',' + a + ')'); g.addColorStop(.75, 'rgb(156,64,56)'); ctx.strokeStyle = g;
-      }
       ctx.lineWidth = pass ? lw * 0.65 : lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
     }
   }
@@ -115,9 +111,6 @@
     G = {A: A, B: B, C: C, D: D,
          T1: thread(A, META.bong.exit_dir, B, META.coi.entry_dir),
          T2: thread(C, META.coi.exit_dir, D, META.khan.entry_dir)};
-    // từ góc dưới chiếc khăn lượn ra mép trái màn hình, tới đáy của hành trình
-    G.E = actual(2, 'exit'); G.F = [1.25 - offX, CH];
-    G.T3 = thread(G.E, META.khan.exit_dir, G.F, [0, -1]);
   }
   function frame(){
     ticking = false;
@@ -144,8 +137,6 @@
     if (!reduce) r1 = Math.min(r1, clamp((pB - 0.9) / 0.1));
     var r2 = reduce ? 1 : clamp((pen0 - rC.height * 0.14 - G.C[1]) / (G.D[1] - G.C[1]));
     sk(G.T1, r1, 1.7, 0.95, 5); sk(G.T2, r2, 1.7, 0.95, 17);
-    var r3 = reduce ? 1 : Math.min(clamp((pen0 - G.E[1]) / (G.F[1] - G.E[1])), clamp((pK - 0.97) / 0.03));
-    sk(G.T3, r3, 2, 0.95, 29, true);
   }
   function req(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }
   function size(){

@@ -1,5 +1,5 @@
 <?php
-/* Nhận lời nhắn từ trang Đặt hàng.
+/* Nhận lời nhắn từ trang Liên hệ và yêu cầu báo giá từ trang Doanh nghiệp.
    Địa chỉ: https://api.lyvinh.vn/loi-nhan.php  (POST, JSON)
    Trả về JSON: {"ok":true} hoặc {"ok":false,"error":"...","fields":{...}} */
 declare(strict_types=1);

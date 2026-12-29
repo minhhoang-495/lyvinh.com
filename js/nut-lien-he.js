@@ -1,4 +1,4 @@
-/* Nút "Đặt hàng" nổi trên điện thoại (dùng chung cho cả ba trang).
+/* Nút "Liên hệ" nổi trên điện thoại (dùng chung cho cả ba trang).
    - Màn hình đầu: không hiện, để người xem vào trang mà chưa bị mời mua ngay.
    - Đang cuộn xuống đọc: ẩn đi để không che chữ. Cuộn ngược lên: hiện.
    - Chân trang đã có đủ cách liên hệ nên cũng ẩn. */

@@ -85,7 +85,7 @@ js = json.dumps(dict(khan=KH, anh=A, alt=D['alt']), ensure_ascii=False, separato
 open(os.path.join(GOC, 'js/san-pham-du-lieu.js'), 'w', encoding='utf-8').write('/* Do cong-cu/tao-san-pham.py viết ra từ cong-cu/san-pham.json, đừng sửa tay. */\nwindow.LV_SP=' + js + ';\n')
 
 # menu các dòng khăn ở đầu các trang khác, nằm giữa hai dấu <!-- menu --> ... <!-- /menu -->
-for f in ('index.html', 'cau-chuyen.html', 'dat-hang.html', 'chinh-sach-bao-mat.html'):
+for f in ('index.html', 'cau-chuyen.html', 'doanh-nghiep.html', 'lien-he.html', 'chinh-sach-bao-mat.html'):
     s = doc(f); a, b = '<!-- menu -->', '<!-- /menu -->'
     assert s.count(a) == s.count(b) == 1, f
     i, j = s.index(a) + len(a), s.index(b)

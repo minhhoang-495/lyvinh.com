@@ -8,7 +8,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=v=>Math.min(1,Math.max(0,v)),ease=t=>t*t*(3-2*t);
 const san=$('#khung-cui');if(!san)return;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
-const khung=$('.kc-khung'),nen=$('.kc-nen'),A=$$('.kc-anh'),L=$$('.kc-loi'),chi=$('.kc-chi'),ket=$('.kc-ket');
+const khung=$('.kc-khung'),nen=$('.kc-nen'),A=$$('.kc-anh'),L=$$('.kc-loi'),ket=$('.kc-ket');
 const TOI=[27,19,14],SANG=[241,232,214];
 const vaoAnh=[0,1.9,3.0],vaoChu=[.58,1.9,3.0],raChu=[1.72,2.75,9],F=.22;
 const tron=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t))+')';
@@ -32,14 +32,9 @@ function ve(){
     el.style.opacity=q;el.classList.toggle('hien',q>.7||lui>0);
     if(!still){el.style.setProperty('--y',(1-v)*26-ra*18+'px');
       if(i===2){el.style.setProperty('--z',1-lui*.16);el.style.filter=lui>0?'blur('+(lui*7).toFixed(1)+'px)':'none'}}});
-  // 4. sợi chỉ: đầu trên là chỗ sợi chỉ của chương 3 chạm mép trái, đi lên cùng trang; đầu dưới dài dần tới đáy
-  const tren=Math.max(0,1-p),duoi=.8+.2*cl(p/4.4);
-  chi.style.visibility=duoi>tren&&p<5.3?'visible':'hidden';
-  chi.style.transform='translateY('+tren*h+'px) scaleY('+Math.max(0,duoi-tren)+')';
-  chi.style.opacity=1-cl((p-4.8)/.4);
-  // 5. câu kết
+  // 4. câu kết
   ket.classList.toggle('vao',p>(ket.classList.contains('vao')?5.2:5.3));
-  // 6. thanh đầu trang đổi màu theo nền
+  // 5. thanh đầu trang đổi màu theo nền
   // (sang = nền sáng, toi = nền tối, roi = khung hình đã rời ghim nên thanh cần nền để chữ không chồng nhau)
   const hd=$('.dau-trang'),con=r.bottom>(hd?hd.offsetHeight:0),nenToi=giua[0]<100,cu=root.dataset.khung||'';
   const moi=!con||e<=.02?'':s>.5?(r.bottom<h-1?'roi':'sang'):e>.42||nenToi?'toi':'sang';

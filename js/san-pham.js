@@ -153,7 +153,7 @@ function chonMau(j){
   QA('.o', cua).forEach((o, i) => { o.classList.toggle('chon', i === j); o.setAttribute('aria-pressed', i === j); });
   let i = Q('[data-j="' + j + '"]', c); if (!i){ i = netDan(taoAnh(k.mau[j][0], k.ten + ', màu ' + k.mau[j][1].toLowerCase()), k.mau[j][0], CO_CHINH); i.dataset.j = j; c.append(i); i.getBoundingClientRect(); }
   QA('.hinh', c).forEach(e => e.classList.toggle('ro', e === i)); c.setAttribute('aria-label', 'Xem riêng ' + k.ten + ', màu ' + k.mau[j][1].toLowerCase());
-  QA('.hoi', cua).forEach(a => { a.href = 'dat-hang.html?mau=' + encodeURIComponent(k.ten) + '&mau-sac=' + encodeURIComponent(k.mau[j][1].toLowerCase()) + '#loi-nhan'; });
+  QA('.hoi', cua).forEach(a => { a.href = 'lien-he.html?mau=' + encodeURIComponent(k.ten) + '&mau-sac=' + encodeURIComponent(k.mau[j][1].toLowerCase()) + '#loi-nhan'; });
 }
 function dien(ma, j){
   const k = KHAN[ma]; dangMo = ma; danhSach = k.mau.map(m => m[0]).concat(k.ben, k.hang.flat().map(i => i[0]));

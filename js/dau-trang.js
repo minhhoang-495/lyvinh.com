@@ -14,4 +14,19 @@
   addEventListener('resize', set);
   addEventListener('load', set);
   set();
+
+  // Điện thoại: nút hai sợi chỉ mở tấm menu phủ dưới thanh. Bấm một mục, bấm lại nút hoặc phím Esc thì đóng.
+  var nut = h.querySelector('.nut-menu'), menu = document.getElementById('menu-chinh'), hep = window.matchMedia('(max-width: 640px)');
+  if (!nut || !menu) return;
+  function doi(mo){
+    if (mo === h.classList.contains('mo')) return;
+    h.classList.toggle('mo', mo);
+    nut.setAttribute('aria-expanded', mo); nut.setAttribute('aria-label', mo ? 'Đóng menu' : 'Menu');
+    [].forEach.call(document.querySelectorAll('main, footer, .order-pill'), function(e){ e.inert = mo; });
+  }
+  nut.addEventListener('click', function(){ doi(!h.classList.contains('mo')); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) doi(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && h.classList.contains('mo')){ doi(false); nut.focus(); } });
+  hep.addEventListener('change', function(){ doi(false); });
+  window.addEventListener('pageshow', function(){ doi(false); });
 })();
