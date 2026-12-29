@@ -1,81 +1,6 @@
 /* Mã của trang index.html, tách khỏi HTML để chính sách bảo mật (CSP) không phải
    cho phép chạy script nội tuyến. */
-  // header background on scroll
   (function(){
-    var header = document.getElementById('site-header');
-    function onScroll(){
-      var scrolled = window.scrollY > 40;
-      header.classList.toggle('scrolled', scrolled);
-      document.body.classList.toggle('scrolled', scrolled);
-    }
-    window.addEventListener('scroll', onScroll, {passive:true});
-    onScroll();
-  })();
-
-  // ---- Showcase: edit this list to add/replace pieces. Leave an image as
-  // "" to show the "ảnh sắp cập nhật" placeholder. ----
-  var SHOWCASE = [
-    {
-      id:'ki-lung', tag:'Mới',
-      cap:'Khăn kì lưng, 4 phiên bản màu',
-      name:'Khăn Kì Lưng',
-      desc:'Dệt thủ công từ sợi gai trên khung cửi do Lý Vinh phục dựng, cỡ 19 × 110 cm.',
-      img1:'assets/trang-chu/khan-ki-lung-can-canh.webp', alt1:'Bốn chiếc khăn kì lưng gấp chồng lên nhau, thấy rõ sọc màu và mặt vải dệt',
-      img2:'assets/trang-chu/khan-ki-lung-mo-ra.webp', alt2:'Khăn kì lưng sọc xanh dương mở ra',
-      href:'san-pham.html#mau-khan-ki-lung'
-    },
-    {
-      id:'khan-soi-soi', tag:'',
-      cap:'Khăn sợi sồi, chất liệu Modal và Cotton',
-      name:'Khăn Sợi Sồi',
-      desc:'Dệt từ sợi Modal và Cotton cao cấp, mềm mại và thấm hút vượt trội.',
-      img1:'assets/trang-chu/khan-soi-soi-can-canh.webp', alt1:'Cận cảnh vòng sợi bông của các khăn sợi sồi xếp chồng',
-      img2:'assets/trang-chu/khan-soi-soi-tam-mau.webp', alt2:'Tám màu khăn sợi sồi xếp thành chồng',
-      href:'san-pham.html#mau-khan-soi-soi-modal'
-    },
-    {
-      id:'khan-lau-dau', tag:'',
-      cap:'Khăn lau đầu, 35 × 80 cm, 6 màu',
-      name:'Khăn Lau Đầu',
-      desc:'Thấm nhanh để lau khô tóc, gọn nhẹ để mang theo khi chơi thể thao.',
-      img1:'assets/trang-chu/khan-lau-dau-sau-mau.webp', alt1:'Sáu màu khăn lau đầu xếp thành chồng',
-      img2:'assets/trang-chu/khan-lau-dau-mo-ra.webp', alt2:'Khăn lau đầu màu vàng mở ra',
-      href:'san-pham.html#mau-khan-the-thao'
-    },
-    {
-      id:'tham-lau-chan', tag:'',
-      cap:'Thảm lau chân, 40 × 60 và 45 × 65 cm, 6 màu',
-      name:'Thảm Lau Chân',
-      desc:'Dệt dày và cứng để chùi sạch chân trước khi vào nhà.',
-      img1:'assets/trang-chu/tham-lau-chan-can-canh.webp', alt1:'Các màu thảm lau chân xếp lớp, thấy rõ mặt dệt',
-      img2:'assets/trang-chu/tham-lau-chan-ca-tam.webp', alt2:'Hai tấm thảm lau chân màu đỏ, giữa thảm dệt chữ Welcome',
-      href:'san-pham.html#mau-tham-lau-chan'
-    }
-  ];
-
-  (function(){
-    var list = document.getElementById('showcase-list');
-    var emptyIcon = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M7 31l10-9 8 7 6-5 10 9" stroke="currentColor" stroke-width="1.3"/></svg>';
-    function shot(src, alt){
-      if (src) return '<div class="shot"><img src="' + src + '" alt="' + alt + '" loading="lazy"></div>';
-      return '<div class="shot is-empty">' + emptyIcon + '<span>Ảnh sắp cập nhật</span></div>';
-    }
-    function pieceHTML(p, i, isLast){
-      return '<article class="piece' + (i % 2 ? ' flip' : '') + (isLast ? ' last' : '') + '" id="' + p.id + '">' +
-        '<div class="piece-cap">' + p.cap + '</div>' +
-        '<div class="piece-main">' + shot(p.img1, p.alt1) + '</div>' +
-        '<div class="piece-side">' + shot(p.img2, p.alt2) + '</div>' +
-        '<div class="piece-text">' +
-          (p.tag ? '<span class="piece-tag">' + p.tag + '</span>' : '') +
-          '<h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
-          '<a class="link-arrow" href="' + p.href + '">Xem chi tiết</a>' +
-        '</div></article>';
-    }
-    var last = SHOWCASE.length - 1;
-    document.getElementById('list-spacer').insertAdjacentHTML('beforebegin',
-      SHOWCASE.slice(0, last).map(function(p, i){ return pieceHTML(p, i, false); }).join(''));
-    list.insertAdjacentHTML('afterend', '<div class="last-wrap">' + pieceHTML(SHOWCASE[last], last, true) + '<div class="hold"></div></div>');
-
     // as the next card slides over, the one beneath dims and recedes slightly
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var wide = window.matchMedia('(min-width: 821px)');
@@ -113,96 +38,20 @@
       var cs = getComputedStyle(section);
       full = parseFloat(cs.getPropertyValue('--hf')) || 0;
       compact = parseFloat(cs.getPropertyValue('--hc')) || 0;
-      var hd = document.querySelector('header');
-      var hh = hd && hd.classList.contains('scrolled') ? Math.floor(hd.getBoundingClientRect().height) : 0;
-      if (hh) section.style.setProperty('--stick', 'calc(' + hh + 'px + env(safe-area-inset-top,0px))');
       stick = parseFloat(getComputedStyle(pin).top) || 0;
     }
-    var fitted = false;
     function update(){
       ticking = false;
-      if (!fitted && document.querySelector('header').classList.contains('scrolled')){ fitted = true; measure(); }
       var range = full - compact;
       var d = Math.min(range, Math.max(0, stick - sentinel.getBoundingClientRect().top));
       var c = range ? d / range : 0;
       head.style.setProperty('--c', c.toFixed(3));
-      head.classList.toggle('compact', c > 0.85);
+      head.classList.toggle('compact', c > 0.86);
     }
     function req(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', req, {passive:true});
     window.addEventListener('resize', function(){ measure(); req(); });
     measure(); update();
-  })();
-
-  // soft "cloth" hover: the photo drifts toward the pointer like fabric being
-  // touched, with a spring-like ease, a diffuse shadow and a moving satin sheen.
-  (function(){
-    var list = document.getElementById('san-pham');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    var items = new Map(), running = false;
-    var KEYS = ['tx','ty','rot','skx','sky','sc','h','fx','sx','sy','gx','gy'];
-    var UNIT = {tx:'px',ty:'px',rot:'deg',skx:'deg',sky:'deg',sc:'',h:'',fx:'px',sx:'px',sy:'px',gx:'%',gy:'%'};
-    function shotOf(e){ return e.target.closest ? e.target.closest('.shot') : null; }
-    function state(el){
-      var st = items.get(el);
-      if (!st){
-        st = {cur:{tx:0,ty:0,rot:0,skx:0,sky:0,sc:1,h:0,fx:0,sx:0,sy:12,gx:50,gy:50},
-              tgt:{tx:0,ty:0,rot:0,skx:0,sky:0,sc:1,h:0,fx:0,sx:0,sy:12,gx:50,gy:50}};
-        items.set(el, st);
-      }
-      return st;
-    }
-    function loop(){
-      var busy = false;
-      items.forEach(function(st, el){
-        var settled = true;
-        KEYS.forEach(function(k){
-          var d = st.tgt[k] - st.cur[k];
-          if (Math.abs(d) > 0.004) settled = false;
-          st.cur[k] += d * 0.085;           // low factor = slow, soft follow
-          el.style.setProperty('--' + k, st.cur[k].toFixed(3) + UNIT[k]);
-        });
-        if (settled && st.tgt.h === 0){
-          KEYS.forEach(function(k){ el.style.removeProperty('--' + k); });
-          el.classList.remove('is-hover');
-          items.delete(el);
-        } else busy = true;
-      });
-      if (busy) requestAnimationFrame(loop); else running = false;
-    }
-    function kick(){ if (!running){ running = true; requestAnimationFrame(loop); } }
-    list.addEventListener('pointermove', function(e){
-      if (e.pointerType === 'touch') return;
-      var el = shotOf(e); if (!el) return;
-      // thẻ đang bị phủ tối thì không nhận hover nữa: bóng đổ và quầng sáng
-      // cũng ăn theo --h, để nguyên sẽ thành nhấp nháy dưới lớp phủ
-      var pc = el.closest('.piece');
-      if (pc && parseFloat(getComputedStyle(pc).getPropertyValue('--p')) > 0.02) return;
-      var r = el.getBoundingClientRect();
-      var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      var y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-      var nx = (x - .5) * 2, ny = (y - .5) * 2;
-      var st = state(el);
-      el.classList.add('is-hover');
-      var t = st.tgt;
-      t.tx = nx * 8;  t.ty = ny * 6 - 5;
-      t.rot = nx * 1.3;
-      t.skx = ny * 1.1; t.sky = -nx * 0.9;
-      t.sc = 1.035; t.h = 1;
-      t.gx = x * 100; t.gy = y * 100;
-      t.fx = nx * 46;
-      t.sx = -nx * 20; t.sy = 20 - ny * 10;
-      kick();
-    });
-    list.addEventListener('pointerout', function(e){
-      var el = shotOf(e); if (!el) return;
-      if (e.relatedTarget && el.contains(e.relatedTarget)) return;
-      var st = items.get(el); if (!st) return;
-      var t = st.tgt;
-      t.tx = 0; t.ty = 0; t.rot = 0; t.skx = 0; t.sky = 0; t.sc = 1; t.h = 0; t.fx = 0; t.sx = 0; t.sy = 12;
-      kick();
-    });
   })();
 
   // fringe divider — evenly spaced threads, matches packaging motif
@@ -228,8 +77,7 @@
   // quote: each word lights up as the section scrolls into view
   (function(){
     var quoteEl = document.getElementById('quote-text');
-    var text = 'Có những giá trị không chỉ đo bằng thời gian, bởi chúng được dệt nên từ cả ký ức, sự tâm huyết và tình yêu dành cho quê hương!';
-    quoteEl.innerHTML = text.split(' ').map(function(w){
+    quoteEl.innerHTML = quoteEl.textContent.trim().split(/\s+/).map(function(w){
       return '<span class="word">' + w + '</span>';
     }).join(' ');
     var words = quoteEl.querySelectorAll('.word');
@@ -265,18 +113,38 @@
     els.forEach(function(el){ obs.observe(el); });
   })();
 
-  // Video hero: một số trình duyệt điện thoại (iPhone ở chế độ Nguồn điện thấp,
-  // trình duyệt trong Facebook/Zalo, tiết kiệm dữ liệu) chặn tự phát. Thử phát
-  // lại khi trang hiện ra và ở lần chạm/cuộn đầu tiên, để mọi máy đều thấy video.
+  // Video khung cửi. Máy đặt chế độ giảm chuyển động thì chỉ thấy ảnh tĩnh. Các máy khác: một số trình duyệt
+  // điện thoại (iPhone ở chế độ Nguồn điện thấp, trình duyệt trong Facebook/Zalo) chặn tự phát, nên thử lại
+  // khi trang hiện ra và ở lần chạm/cuộn đầu tiên. Cuộn qua rồi thì dừng để đỡ tốn pin.
   (function(){
     var v = document.querySelector('.hero video');
     if (!v) return;
+    var it = window.matchMedia('(prefers-reduced-motion: reduce)'), thay = true;
     v.muted = true; v.setAttribute('muted', '');
-    function kick(){ if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } }
+    function kick(){
+      if (it.matches){ v.removeAttribute('autoplay'); v.pause(); v.poster = v.getAttribute('data-tinh'); if (v.currentTime) v.load(); return; }
+      if (thay && !document.hidden && v.paused){ var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    }
     kick();
     v.addEventListener('loadeddata', kick, {once:true});
-    ['touchstart','pointerdown','scroll','keydown'].forEach(function(t){
-      window.addEventListener(t, kick, {once:true, passive:true});
+    ['touchstart','pointerdown','scroll','keydown'].forEach(function(t){ window.addEventListener(t, kick, {once:true, passive:true}); });
+    document.addEventListener('visibilitychange', kick);
+    it.addEventListener('change', kick);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
+      thay = es[es.length - 1].isIntersecting; if (thay) kick(); else v.pause();
+    }).observe(v);
+  })();
+
+  // Bộ quà tặng: rê chuột vào ảnh thì lần lượt hiện các màu, rời ra thì về màu đầu (như lưới ở trang Sản phẩm)
+  (function(){
+    var o = document.getElementById('qua-anh');
+    if (!o || !window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var MAU = ['cam-dao', 'xanh-la', 'xanh-da-troi'], nap = false, hen = 0;
+    function hien(k){ Array.prototype.forEach.call(o.children, function(i, n){ i.classList.toggle('ro', n === k); }); }
+    o.addEventListener('mouseenter', function(){
+      if (!nap){ nap = true; MAU.forEach(function(m){ var i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = 'assets/trang-chu/bo-qua-tang-01-' + m + '.webp'; o.appendChild(i); }); }
+      var k = 0;
+      (function buoc(){ hen = setTimeout(function(){ var n = (k + 1) % o.children.length, i = o.children[n]; if (i.complete && i.naturalWidth){ k = n; hien(k); } buoc(); }, k ? 1050 : 420); })();
     });
-    document.addEventListener('visibilitychange', function(){ if (!document.hidden) kick(); });
+    o.addEventListener('mouseleave', function(){ clearTimeout(hen); hien(0); });
   })();

@@ -97,7 +97,7 @@ try {
 }
 
 // --- Thư báo (lỗi gửi thư không làm hỏng việc lưu)
-$subject = 'Lời nhắn mới #' . $id . ' từ website Khăn bông Lý Vinh';
+$subject = 'Lời nhắn mới #' . $id . ' từ website Khăn Bông Lý Vinh';
 if (cfg('notify_details')) {
     $body = "Có lời nhắn mới trên website.\n\n"
           . "Họ tên: $name\nĐiện thoại / Zalo: $phone\nEmail: " . ($email ?: '(không có)') . "\n"

@@ -1,4 +1,4 @@
-/* Menu 5 dòng khăn dưới chữ "Sản phẩm" (kiểu dáng ở css/chung.css).
+/* Menu các dòng khăn dưới chữ "Sản phẩm" (kiểu dáng ở css/chung.css).
    Việc mở ra đã do CSS lo; ở đây chỉ thêm: phím Esc để đóng, và đóng lại sau khi bấm chọn. */
 (function(){
   var o = document.querySelector('.co-td');

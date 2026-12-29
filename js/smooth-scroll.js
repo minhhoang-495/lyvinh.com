@@ -56,7 +56,7 @@
     var el = document.getElementById(a.getAttribute('href').slice(1));
     if (!el) return;
     e.preventDefault();
-    var hdr = document.querySelector('header');
+    var hdr = document.querySelector('.dau-trang');
     sync();
     go(el.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 12);
   });

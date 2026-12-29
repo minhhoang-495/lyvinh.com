@@ -88,7 +88,7 @@ function send_mail(string $to, string $subject, string $body, ?string $replyTo =
 {
     $from = (string) cfg('mail_from');
     $headers = [
-        'From: Website Khăn bông Lý Vinh <' . $from . '>',
+        'From: Website Khăn Bông Lý Vinh <' . $from . '>',
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: 8bit',

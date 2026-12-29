@@ -4,7 +4,7 @@
    Mỗi mẫu có đường dẫn riêng (san-pham.html#mau-khan-hoa); nút Quay lại của trình duyệt đóng cửa sổ. */
 (function(){
 const SP = window.LV_SP; if (!SP) return;
-const KHAN = SP.khan, ANH = SP.anh, THU = '/assets/san-pham/', DAU_HASH = '#mau-', TEN_TRANG = document.title;
+const KHAN = SP.khan, ANH = SP.anh, ALT = SP.alt || {}, THU = '/assets/san-pham/', DAU_HASH = '#mau-', TEN_TRANG = document.title;
 const Q = (s, g = document) => g.querySelector(s), QA = (s, g = document) => [...g.querySelectorAll(s)];
 const px = v => Math.round(v) + 'px', kep = (v, a, b) => Math.min(b, Math.max(a, v));
 const im = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -99,23 +99,22 @@ function doiLon(ma, tre){
 }
 to.dataset.ma = mauLon; gachTen();
 
-/* ---------- thanh điều hướng: nền nâu khi còn nằm trên dải vải, nền be khi đã qua ---------- */
-const dauTrang = Q('.dau-trang'), moTrang = Q('.mo-trang');
-function doiDau(){ dauTrang.classList.toggle('solid', scrollY > 4); dauTrang.classList.toggle('on-dark', moTrang.getBoundingClientRect().bottom > dauTrang.offsetHeight + 1); }
-addEventListener('scroll', doiDau, {passive: true}); addEventListener('resize', doiDau); doiDau();
-
-/* ---------- hàng tên 5 dòng khăn dưới ảnh, và menu ở đầu trang ---------- */
-const LOI = QA('.loi a'); let dongNay = -1, choCuon = 0;
+/* ---------- hàng tên các dòng khăn (dưới ảnh lớn; trên điện thoại là hàng trượt ngang dưới thanh đầu trang) ---------- */
+const LOI = [QA('.loi a'), QA('.loi-dt a')], loiDt = Q('.loi-dt'); let dongNay = -1, choCuon = 0;
 function cuon(){ if (choCuon) return; choCuon = requestAnimationFrame(() => { choCuon = 0; const H = innerHeight; let n = -1; khoi.forEach((s, i) => { if (s.getBoundingClientRect().top <= H * .45) n = i; });
-  if (n === dongNay) return; dongNay = n; LOI.forEach((a, i) => { const d = i === Math.max(0, n); a.classList.toggle('day', d); if (d) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); if (!trenO) doiLon(DAU[Math.max(0, n)]); }); }
+  if (n === dongNay) return; dongNay = n; LOI.forEach(L => L.forEach((a, i) => { const d = i === Math.max(0, n); a.classList.toggle('day', d); if (d) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }));
+  if (hep()){ const a = LOI[1][Math.max(0, n)]; loiDt.scrollTo({left: a.offsetLeft - (loiDt.clientWidth - a.offsetWidth) / 2, behavior: im() ? 'auto' : 'smooth'}); } if (!trenO) doiLon(DAU[Math.max(0, n)]); }); }
 addEventListener('scroll', cuon, {passive: true}); addEventListener('resize', cuon); cuon();
 function toiDong(id){
   const s = document.getElementById(id); if (!s) return; const y = Math.max(0, s.getBoundingClientRect().top + scrollY - (hep() ? parseFloat(getComputedStyle(s).scrollMarginTop) || 0 : 0));
   history.replaceState(history.state, '', '#' + id);
   if (window.lvScroll && !im()){ window.lvScroll.sync(); window.lvScroll.to(y); } else scrollTo({top: y, behavior: im() ? 'auto' : 'smooth'});
 }
+// điện thoại: chạm vào dải vải cũng tới dòng khăn đó, như chạm vào nhãn
+QA('.dong', quyen).forEach(g => Q('.dais', g).addEventListener('click', () => { if (hep()) toiDong(Q('.nhan', g).hash.slice(1)); }));
 document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  if (a.classList.contains('ke')){ e.preventDefault(); sangMau(a.dataset.ma); return; }
   if (a.dataset.ma){ e.preventDefault(); const ma = a.dataset.ma, t = a.classList.contains('to') ? KHAN[ma].ben : a.dataset.khoa || null; mo(ma, a, {cs: t ? 0 : mauO[ma] || 0, khoa: t}); return; }
   if (khoi.some(s => '#' + s.id === a.hash)){ e.preventDefault(); toiDong(a.hash.slice(1)); if (a.classList.contains('nhay')) Q(a.hash + ' .khan').focus({preventScroll: true}); }
 }, true);
@@ -137,6 +136,7 @@ QA('.khan').forEach(o => {
 
 /* ---------- cửa sổ của từng mẫu khăn ---------- */
 const CO_CHINH = '(max-width:760px) 100vw, 31vw', CO_HANG = '(max-width:760px) 60vw, 34vw';
+const THU_TU = Object.keys(KHAN);
 let dangMo = null, cs = 0, nguon = null, khoaNguon = null, dangDong = false, henDong = 0, danhSach = [], muonDong = false;
 // chỗ xuất phát của cửa sổ: đúng khung ảnh khăn hoặc đúng dải vải vừa bấm
 function cho(ma, mau){
@@ -147,23 +147,28 @@ function cho(ma, mau){
   const p = v => Math.max(0, v).toFixed(1) + 'px', c = cua.style; c.setProperty('--tren', p(r.top)); c.setProperty('--phai', p(W - r.right)); c.setProperty('--duoi', p(H - r.bottom)); c.setProperty('--trai', p(r.left));
   Object.assign(bong.style, {left: r.left.toFixed(1) + 'px', top: r.top.toFixed(1) + 'px', width: r.width.toFixed(1) + 'px', height: r.height.toFixed(1) + 'px'});
 }
-function nutAnh(n, j, a, them){ const b = document.createElement('button'); b.type = 'button'; b.className = 'anh' + them; b.style.setProperty('--a', a); b.setAttribute('aria-label', 'Xem riêng ảnh ' + (j + 1) + ' của ' + KHAN[dangMo].ten); b.addEventListener('click', () => moDon(b.classList.contains('chinh') ? cs : j)); return b; }
+function nutAnh(n, j, a, them){ const b = document.createElement('button'); b.type = 'button'; b.className = 'anh' + them; b.style.setProperty('--a', a); b.setAttribute('aria-label', 'Xem riêng ảnh: ' + (ALT[n] || KHAN[dangMo].ten + ', đủ ' + KHAN[dangMo].mau.length + ' màu')); b.addEventListener('click', () => moDon(b.classList.contains('chinh') ? cs : j)); return b; }
 function chonMau(j){
   cs = j; const k = KHAN[dangMo], c = Q('.chinh', kho); Q('.ten-mau', cua).textContent = k.mau[j][1];
   QA('.o', cua).forEach((o, i) => { o.classList.toggle('chon', i === j); o.setAttribute('aria-pressed', i === j); });
   let i = Q('[data-j="' + j + '"]', c); if (!i){ i = netDan(taoAnh(k.mau[j][0], k.ten + ', màu ' + k.mau[j][1].toLowerCase()), k.mau[j][0], CO_CHINH); i.dataset.j = j; c.append(i); i.getBoundingClientRect(); }
   QA('.hinh', c).forEach(e => e.classList.toggle('ro', e === i)); c.setAttribute('aria-label', 'Xem riêng ' + k.ten + ', màu ' + k.mau[j][1].toLowerCase());
-  Q('.hoi', cua).href = 'dat-hang.html?mau=' + encodeURIComponent(k.ten) + '&mau-sac=' + encodeURIComponent(k.mau[j][1].toLowerCase()) + '#loi-nhan';
+  QA('.hoi', cua).forEach(a => { a.href = 'dat-hang.html?mau=' + encodeURIComponent(k.ten) + '&mau-sac=' + encodeURIComponent(k.mau[j][1].toLowerCase()) + '#loi-nhan'; });
 }
 function dien(ma, j){
   const k = KHAN[ma]; dangMo = ma; danhSach = k.mau.map(m => m[0]).concat(k.ben, k.hang.flat().map(i => i[0]));
-  Q('#cua-ten').textContent = k.ten; Q('.ten-chat', cua).textContent = k.chat;
-  Q('.cac-co', cua).replaceChildren(...k.co.map(([r, d, g]) => { const o = document.createElement('div'), h = document.createElement('i'), t = document.createElement('b'); h.style.cssText = 'width:' + d * 1.9 + 'px;height:' + r * 1.9 + 'px'; t.textContent = r + ' × ' + d + ' cm'; o.append(h, t); if (g){ const n = document.createElement('em'); n.textContent = 'Nặng ' + g; o.append(n); } return o; }));
+  Q('#cua-ten').textContent = k.ten; Q('.ten-chat', cua).textContent = k.chat; Q('.chat', cua).hidden = !k.chat;
+  const loi = Q('.mo-ta', cua), thoi = Q('.thoi', cua); loi.textContent = k.loi || (k.goi ? k.goi + '.' : ''); loi.hidden = !loi.textContent;
+  thoi.hidden = !k.link; if (k.link){ Q('span', thoi).textContent = k.link[0]; thoi.href = k.link[1]; }
+  Q('.cac-co', cua).replaceChildren(...k.co.map(([r, d, g, ten]) => { const o = document.createElement('div'), h = document.createElement('i'), t = document.createElement('b'); const z = ten ? .92 : 1.9; h.style.cssText = 'width:' + d * z + 'px;height:' + r * z + 'px'; t.textContent = ten || r + ' × ' + d + ' cm'; o.append(h, t); if (ten){ const c = document.createElement('em'); c.textContent = r + ' × ' + d + ' cm'; o.append(c); } if (g){ const n = document.createElement('em'); n.textContent = 'Nặng ' + g; o.append(n); } return o; }));
   Q('.bang-mau', cua).replaceChildren(...k.mau.map((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'o'; b.title = m[1]; b.setAttribute('aria-label', m[1]); b.style.background = m[2]; b.addEventListener('click', () => chonMau(i)); return b; }));
   const nc = k.mau.length, hang = (L, tong) => { const h = document.createElement('div'); h.className = 'hang'; h.style.cssText = '--tong:' + tong.toFixed(2) + ';--so:' + L.length; h.append(...L); return h; };
   const chinh = nutAnh('', 0, .8, ' chinh'), ben = nutAnh(k.ben, nc, .86, ' phu'), ib = taoAnh(k.ben, k.ten + ', đủ ' + nc + ' màu'); ib.sizes = CO_HANG; ib.srcset = bo(k.ben); ib.src = THU + k.ben + '-nho.webp'; ben.append(ib);
-  let j0 = nc; const R = k.hang.map(L => hang(L.map(([n, a]) => { const b = nutAnh(n, ++j0, a, ' phu'), i = taoAnh(n, k.ten + ', ảnh ' + (j0 + 1)); i.loading = 'lazy'; i.sizes = CO_HANG; i.srcset = bo(n); i.src = THU + n + '-nho.webp'; b.append(i); return b; }), L.reduce((v, i) => v + i[1], 0)));
-  kho.replaceChildren(hang([chinh, ben], 1.66), ...R); chonMau(j);
+  let j0 = nc; const R = k.hang.map(L => hang(L.map(([n, a]) => { const b = nutAnh(n, ++j0, a, ' phu'), i = taoAnh(n, ALT[n]); i.loading = 'lazy'; i.sizes = CO_HANG; i.srcset = bo(n); i.src = THU + n + '-nho.webp'; b.append(i); return b; }), L.reduce((v, i) => v + i[1], 0)));
+  // mẫu đứng kế trong danh sách; trên điện thoại hai link này nhắc lại sau ảnh cuối
+  const sau = THU_TU[(THU_TU.indexOf(ma) + 1) % THU_TU.length], ke = Q('.tiep .ke', cua); ke.dataset.ma = sau; ke.setAttribute('href', DAU_HASH + sau); ke.replaceChildren('Xem tiếp: ', Object.assign(document.createElement('b'), {textContent: KHAN[sau].ten}));
+  const cuoi = Q('.tiep', cua).cloneNode(true); cuoi.classList.add('cuoi-dt');
+  kho.replaceChildren(hang([chinh, ben], 1.66), ...R, cuoi); chonMau(j);
   // ảnh nào tải chậm thì hiện dần lên, không bật ra đột ngột
   QA('.phu .hinh', kho).forEach(i => { if (i.complete && i.naturalWidth) return; i.style.opacity = 0; const h = () => { i.style.opacity = ''; }; i.addEventListener('load', h, {once: true}); i.addEventListener('error', h, {once: true}); });
 }
@@ -173,8 +178,17 @@ function mo(ma, el, {cs: j = 0, khoa = null, lichSu = true} = {}){
   // khoá cuộn nhưng giữ nguyên chỗ của thanh cuộn, để trang phía sau không xê dịch
   const g = document.documentElement, s = innerWidth - g.clientWidth; g.style.overflow = 'hidden'; if (s > 0) goc.style.paddingRight = s + 'px';
   [man, cua].forEach(e => { e.classList.remove('dong-lai'); e.classList.toggle('ngay', ngay); e.hidden = false; }); cua.scrollTop = 0; nen.forEach(e => { e.inert = true; });
-  if (lichSu) history.pushState({lv: 'mau', ma}, '', DAU_HASH + ma); document.title = KHAN[ma].ten + ' — Khăn bông Lý Vinh';
+  if (lichSu) history.pushState({lv: 'mau', ma}, '', DAU_HASH + ma); document.title = KHAN[ma].ten + ' — Khăn Bông Lý Vinh';
   setTimeout(() => { if (dangMo === ma && don.hidden) (ngay ? cua : Q('.thoat', cua)).focus({preventScroll: true}); }, 60);
+  if (KHAN[ma].link && window.lvThoi && !im()) setTimeout(() => { if (dangMo === ma) window.lvThoi(Q('.thoi', cua)); }, 1100);
+}
+// sang thẳng mẫu kế: chữ và ảnh cũ mờ đi, mẫu mới hiện ra tại chỗ; nút Quay lại vẫn đóng cửa sổ như cũ
+let dangSang = false;
+function sangMau(ma){
+  if (!dangMo || dangDong || dangSang || !KHAN[ma]) return; dangSang = true; const T = Q('.cua-trong', cua);
+  const thay = () => { dien(ma, 0); cua.scrollTop = 0; khoaNguon = null; nguon = Q('.khan[data-ma="' + ma + '"]', document.getElementById(khoiCua(ma))); history.replaceState(history.state && history.state.lv ? {lv: 'mau', ma} : null, '', DAU_HASH + ma); document.title = KHAN[ma].ten + ' — Khăn Bông Lý Vinh'; cua.focus({preventScroll: true}); dangSang = false; };
+  if (im() || !T.animate){ thay(); return; }
+  T.animate([{opacity: 1}, {opacity: 0}], {duration: 180, easing: 'ease-in', fill: 'forwards'}).onfinish = e => { thay(); e.target.cancel(); T.animate([{opacity: 0}, {opacity: 1}], {duration: 420, easing: 'cubic-bezier(.16,1,.3,1)'}); };
 }
 const khoiCua = ma => khoi.find(s => Q('.khan[data-ma="' + ma + '"]', s)).id;
 function xongDong(){ dangDong = false; [man, cua].forEach(e => { e.hidden = true; e.classList.remove('dong-lai'); }); kho.replaceChildren(); document.documentElement.style.overflow = ''; goc.style.paddingRight = ''; nen.forEach(e => { e.inert = false; }); dangMo = null; if (nguon) nguon.focus({preventScroll: true}); }
@@ -194,7 +208,7 @@ let d = -1, tatDon = false, phong = false, tl = 2.6, tam = {x: 0, y: 0}, keo = n
 const anhGoc = j => { const n = KHAN[dangMo].mau.length; return j < n ? Q('.chinh .ro', kho) : Q('.hinh', QA('.phu', kho)[j - n]); };
 const oDon = () => Q('.o-don', bang.children[d]);
 const oLat = j => 'translate3d(' + (-100 * j) + '%, 0px, 0px)';
-function napLat(j){ const l = bang.children[j]; if (!l || Q('.o-don', l)) return; const n = danhSach[j], o = document.createElement('div'), i = taoAnh(n, KHAN[dangMo].ten + ', ảnh ' + (j + 1)); i.draggable = false; o.className = 'o-don'; o.style.setProperty('--a', tiLe(n).toFixed(3)); i.style.removeProperty('--p');
+function napLat(j){ const l = bang.children[j]; if (!l || Q('.o-don', l)) return; const n = danhSach[j], o = document.createElement('div'), m = KHAN[dangMo].mau, i = taoAnh(n, ALT[n] || KHAN[dangMo].ten + (j < m.length ? ', màu ' + m[j][1].toLowerCase() : ', đủ ' + m.length + ' màu')); i.draggable = false; o.className = 'o-don'; o.style.setProperty('--a', tiLe(n).toFixed(3)); i.style.removeProperty('--p');
   const s = anhGoc(j); i.src = j === d && s && s.currentSrc ? s.currentSrc : THU + n + '-vua.webp'; const t = new Image(); t.src = THU + n + '.webp'; if (t.decode) t.decode().then(() => { i.src = t.src; }, () => {}); o.append(i); Q('.o-lat', l).append(o); }
 function capNhat(){ Q('.dem span', don).textContent = (d + 1) + ' / ' + danhSach.length; Q('.lui', don).disabled = d <= 0; Q('.toi', don).disabled = d >= danhSach.length - 1; [d, d - 1, d + 1].forEach(napLat); }
 function moDon(j){

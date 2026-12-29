@@ -1,22 +1,11 @@
 /* Mã của trang cau-chuyen.html, tách khỏi HTML để chính sách bảo mật (CSP) không phải
    cho phép chạy script nội tuyến. */
-(function(){                       // đầu trang nằm trên ảnh: header trong suốt tới khi cuộn qua
-  var h=document.querySelector('header'), band=document.querySelector('.hero-band');
-  if(!h||!band) return;
-  function set(){
-    document.documentElement.style.setProperty('--hdr', h.offsetHeight+'px');
-    h.classList.toggle('solid', (window.scrollY||document.documentElement.scrollTop) > 4);
-    h.classList.toggle('on-dark', band.getBoundingClientRect().bottom > h.offsetHeight+1 || document.documentElement.dataset.khung === 'toi');
-  }
-  window.lvHeader = set;            // js/khung-cui.js gọi lại khi nền của đoạn khung cửi đổi sáng tối
-  addEventListener('scroll', set, {passive:true}); addEventListener('resize', set);
-  addEventListener('load', set); set();
-})();
 (function(){
   var META = {"bong": {"w": 1500, "h": 1129, "rel": 1.0, "exit": [0.5061720430107527, 0.9867139061116031], "exit_dir": [-0.6283090784492311, 0.7779638178850468]}, "coi": {"w": 1500, "h": 912, "rel": 1.0, "entry": [0.9506666666666667, 0.20833333333333334], "exit": [0.992, 0.9418859649122807], "tailattach": [0.4533333333333333, 0.7171052631578947], "entry_dir": [0.9443670728650712, -0.3288933439403377], "exit_dir": [0.969025973681563, 0.24695882719696177]}, "khan": {"w": 1800, "h": 1852, "rel": 1.0, "entry": [0.9784871616932685, 0.02327150084317032], "entry_dir": [0.6786630629630526, -0.7344497579614332], "exit": [0.185, 0.979], "exit_dir": [-0.55, 0.835]}};
   var track = document.getElementById('journey-track');
   var tcv = document.getElementById('thread-canvas'), ctx = tcv.getContext('2d');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hep = window.matchMedia('(max-width: 979px)');
   var stages = [].slice.call(track.querySelectorAll('.stage canvas'));
   var keys = ['bong', 'coi', 'khan'];
   var W = 0, CH = 0, dpr = 1, vh = 0, ticking = false, viewTop = 0, viewBot = 0, inkRGB = [58, 42, 32];
@@ -51,7 +40,7 @@
       ctx.strokeStyle = 'rgba(' + inkRGB.join(',') + ',' + (pass ? a * 0.45 : a) + ')';
       if (toRed && !pass){            // sợi chỉ cuối ngả dần sang đỏ để nối vào sợi chỉ của đoạn khung cửi
         var g = ctx.createLinearGradient(0, pts[1], 0, pts[2*n-1]);
-        g.addColorStop(0, 'rgba(' + inkRGB.join(',') + ',' + a + ')'); g.addColorStop(.75, 'rgb(168,62,70)'); ctx.strokeStyle = g;
+        g.addColorStop(0, 'rgba(' + inkRGB.join(',') + ',' + a + ')'); g.addColorStop(.75, 'rgb(156,64,56)'); ctx.strokeStyle = g;
       }
       ctx.lineWidth = pass ? lw * 0.65 : lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
     }
@@ -80,15 +69,15 @@
     return st;
   }
   var S = stages.map(initStage);
-  // ba bản vẽ nặng ~1,5MB: không tranh băng thông với phần đầu trang.
-  // Tải khi người xem cuộn gần tới Hành trình, hoặc ngay sau khi trang đã hiện xong, tùy cái nào đến trước.
-  var loaded = false;
-  function loadAll(){ if (loaded) return; loaded = true; S.forEach(function(st){ st.load(); }); }
+  // Ba bản vẽ nặng ~1,5MB, nên mỗi bản chỉ tải khi người xem còn cách nó chừng một màn rưỡi.
+  // Bản đầu tải thêm ngay sau khi trang hiện xong, vì hầu như ai cũng cuộn tới.
   if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){ if (es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); loadAll(); } }, {rootMargin: '0px 0px 300px 0px'});
-    io.observe(track);
-  }
-  function afterLoad(){ setTimeout(loadAll, 800); }
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ io.unobserve(e.target); S[stages.indexOf(e.target)].load(); } });
+    }, {rootMargin: '0px 0px 150% 0px'});
+    stages.forEach(function(cv){ io.observe(cv); });
+  } else S.forEach(function(st){ st.load(); });
+  function afterLoad(){ setTimeout(function(){ S[0].load(); }, 800); }
   if (document.readyState === 'complete') afterLoad(); else window.addEventListener('load', afterLoad);
   function drawStage(st, p){
     if (!st.ready) return;
@@ -147,7 +136,8 @@
     var pC = reduce ? 1 : clamp((penVp - rC.top) / (rC.height * 0.92)), pK = reduce ? 1 : clamp((penVp - rK.top) / (rK.height * 0.92));
     drawStage(S[0], pB); drawStage(S[1], pC); drawStage(S[2], pK);
     var pp = [pB, pC, pK];
-    for (var ci = 0; ci < chapters.length; ci++){ if (reduce || pp[ci] > 0.12) chapters[ci].classList.add('in'); }
+    // Màn rộng: chữ nằm cạnh hình, hiện khi nét vẽ chạm tới. Màn hẹp: chữ nằm trên hình, hiện ngay khi đầu đoạn vào màn hình.
+    for (var ci = 0; ci < chapters.length; ci++){ if (reduce || (hep.matches ? chapters[ci].getBoundingClientRect().top < vh * 0.86 : pp[ci] > 0.12)) chapters[ci].classList.add('in'); }
 
     ctx.setTransform(dpr, 0, 0, dpr, offX * dpr, 0); ctx.clearRect(-offX, 0, W, CH);
     var r1 = reduce ? 1 : clamp((pen0 - G.A[1]) / (G.B[1] - G.A[1]));
@@ -177,7 +167,7 @@
   var btn = document.getElementById('replay'), sec = document.getElementById('hanh-trinh-soi');
   if (!btn || !sec) return;
   btn.addEventListener('click', function(){
-    var hdr = document.querySelector('header');
+    var hdr = document.querySelector('.dau-trang');
     var y = Math.max(0, sec.getBoundingClientRect().top + window.scrollY - (hdr ? hdr.offsetHeight : 0) - 12);
     if (window.lvScroll){ window.lvScroll.sync(); window.lvScroll.to(y); }
     else window.scrollTo(0, y);

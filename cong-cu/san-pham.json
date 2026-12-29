@@ -4,11 +4,11 @@
    "id": "thu-cong",
    "ten": "Khăn Dệt thủ công",
    "mo": "Dòng khăn được dệt thủ công 100% trên những khung cửi do Khăn Bông Lý Vinh phục dựng.",
-   "rong": 4.9,
+   "rong": 5,
    "khan": [
     {
      "ma": "khan-ki-lung",
-     "ten": "Khăn kì lưng",
+     "ten": "Khăn Kì lưng",
      "co": [
       [
        19,
@@ -76,15 +76,24 @@
      "vai": "vai-khan-ki-lung",
      "them": [
       "khan-ki-lung-4"
+     ],
+     "loi": "Khăn dệt tay bằng sợi gai, trên khung cửi xưa do Lý Vinh phục dựng. Khổ khăn hẹp mà dài, cầm hai đầu là kì được cả lưng.",
+     "link": [
+      "Chuyện khung cửi",
+      "cau-chuyen.html#khung-cui"
      ]
     }
+   ],
+   "link": [
+    "Chuyện khung cửi",
+    "cau-chuyen.html#khung-cui"
    ]
   },
   {
    "id": "khan-mat",
-   "ten": "Khăn mặt/Khăn tay",
+   "ten": "Khăn Mặt/Khăn Tay",
    "mo": "Sợi bông mềm, thấm nước nhanh, dịu nhẹ với mọi làn da.",
-   "rong": 16,
+   "rong": 13.2,
    "khan": [
     {
      "ma": "khan-hoa",
@@ -96,7 +105,7 @@
        "65 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Xanh lá",
@@ -147,7 +156,7 @@
     },
     {
      "ma": "khan-di-hoa",
-     "ten": "Khăn dí hoa",
+     "ten": "Khăn Dí hoa",
      "co": [
       [
        30,
@@ -155,7 +164,7 @@
        "70 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Xanh dương",
@@ -201,7 +210,8 @@
        ]
       ]
      ],
-     "vai": "vai-khan-di-hoa"
+     "vai": "vai-khan-di-hoa",
+     "goi": "Viền dệt cành lá"
     },
     {
      "ma": "khan-hoa-dao",
@@ -213,7 +223,7 @@
        "65 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Hồng",
@@ -267,7 +277,7 @@
        "66 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Xanh dương",
@@ -307,7 +317,7 @@
        "60 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Hồng",
@@ -360,7 +370,7 @@
        "62 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Hồng",
@@ -405,7 +415,7 @@
        "63 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Be",
@@ -456,11 +466,12 @@
        ]
       ]
      ],
-     "vai": "vai-khan-ke-di"
+     "vai": "vai-khan-ke-di",
+     "goi": "Đường kẻ nét đứt"
     },
     {
      "ma": "khan-di-xuong-ca",
-     "ten": "Khăn dí xương cá",
+     "ten": "Khăn Dí xương cá",
      "co": [
       [
        30,
@@ -468,7 +479,7 @@
        "64 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Vàng kem",
@@ -505,11 +516,12 @@
        ]
       ]
      ],
-     "vai": "vai-khan-di-xuong-ca"
+     "vai": "vai-khan-di-xuong-ca",
+     "goi": "Đường kẻ xương cá"
     },
     {
      "ma": "khan-di-tram",
-     "ten": "Khăn dí trám",
+     "ten": "Khăn Dí trám",
      "co": [
       [
        30,
@@ -517,7 +529,7 @@
        "70 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Xanh than",
@@ -584,7 +596,8 @@
        ]
       ]
      ],
-     "vai": "vai-khan-di-tram"
+     "vai": "vai-khan-di-tram",
+     "goi": "Viền dệt ô trám"
     },
     {
      "ma": "mau-212",
@@ -596,7 +609,7 @@
        "67 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Nâu",
@@ -638,7 +651,8 @@
        ]
       ]
      ],
-     "vai": "vai-mau-212"
+     "vai": "vai-mau-212",
+     "goi": "Viền dệt kẻ ô"
     },
     {
      "ma": "mau-205",
@@ -650,7 +664,7 @@
        "65 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Xanh than",
@@ -702,7 +716,8 @@
        ]
       ]
      ],
-     "vai": "vai-mau-205"
+     "vai": "vai-mau-205",
+     "goi": "Kẻ mảnh, hai đầu sẫm màu"
     },
     {
      "ma": "khan-soi-soi-modal",
@@ -783,7 +798,7 @@
        "66 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Đỏ đô",
@@ -852,7 +867,7 @@
        "60 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Tím",
@@ -878,7 +893,8 @@
      "vong": 4,
      "ben": "mau-338-1",
      "hang": [],
-     "vai": "vai-mau-338"
+     "vai": "vai-mau-338",
+     "goi": "Trơn một màu, gân chìm"
     },
     {
      "ma": "khan-ban-do",
@@ -890,7 +906,7 @@
        "65 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Xanh lá",
@@ -939,7 +955,7 @@
        "67 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Be",
@@ -977,14 +993,14 @@
    ]
   },
   {
-   "id": "khan-lau-dau",
-   "ten": "Khăn lau đầu",
+   "id": "the-thao",
+   "ten": "Khăn Thể thao",
    "mo": "Thấm nhanh để lau khô tóc, gọn nhẹ để mang theo khi chơi thể thao.",
-   "rong": 3.9,
+   "rong": 4.5,
    "khan": [
     {
      "ma": "khan-the-thao",
-     "ten": "Khăn thể thao",
+     "ten": "Khăn Thể thao",
      "co": [
       [
        35,
@@ -992,7 +1008,7 @@
        "115 g"
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Xanh dương",
@@ -1041,13 +1057,13 @@
   },
   {
    "id": "khan-tam",
-   "ten": "Khăn tắm",
+   "ten": "Khăn Tắm",
    "mo": "Đủ rộng để quấn kín người sau khi tắm, 100% cotton mềm và thấm nước.",
-   "rong": 3.6,
+   "rong": 3.5,
    "khan": [
     {
      "ma": "khan-tam",
-     "ten": "Khăn tắm",
+     "ten": "Khăn Tắm",
      "co": [
       [
        70,
@@ -1055,7 +1071,7 @@
        ""
       ]
      ],
-     "chat": "100% cotton",
+     "chat": "100% cotton, thân thiện với mọi làn da",
      "mau": [
       {
        "ten": "Xanh lá",
@@ -1089,13 +1105,13 @@
   },
   {
    "id": "gia-dinh",
-   "ten": "Khăn gia đình",
+   "ten": "Khăn Gia đình",
    "mo": "Khăn mềm vừa tay cho bé, và thảm dày để chùi sạch chân trước khi vào nhà.",
-   "rong": 4,
+   "rong": 4.4,
    "khan": [
     {
      "ma": "khan-tre-em",
-     "ten": "Khăn trẻ em",
+     "ten": "Khăn Trẻ em",
      "co": [
       [
        26,
@@ -1140,7 +1156,7 @@
     },
     {
      "ma": "tham-lau-chan",
-     "ten": "Thảm lau chân",
+     "ten": "Thảm Lau chân",
      "co": [
       [
        40,
@@ -1197,6 +1213,65 @@
       ]
      ],
      "vai": "vai-tham-lau-chan"
+    }
+   ]
+  },
+  {
+   "id": "qua-tang",
+   "ten": "Bộ Quà tặng",
+   "mo": "Khăn mặt, khăn thể thao và khăn tắm cùng một màu, xếp sẵn trong hộp để biếu tặng.",
+   "rong": 4,
+   "khan": [
+    {
+     "ma": "bo-qua-tang-01",
+     "ten": "Bộ Quà tặng 01",
+     "co": [
+      [
+       30,
+       50,
+       "",
+       "Khăn mặt"
+      ],
+      [
+       60,
+       120,
+       "",
+       "Khăn thể thao"
+      ],
+      [
+       70,
+       140,
+       "",
+       "Khăn tắm"
+      ]
+     ],
+     "chat": "",
+     "mau": [
+      {
+       "ten": "Kem",
+       "anh": "bo-qua-tang-01-kem",
+       "nen": "linear-gradient(90deg,#F6EFD6 62%,#D99A2B 62% 74%,#7A4A2C 74%)"
+      },
+      {
+       "ten": "Cam đào",
+       "anh": "bo-qua-tang-01-cam-dao",
+       "nen": "linear-gradient(90deg,#F59A82 62%,#CFC3E6 62% 74%,#A63A24 74%)"
+      },
+      {
+       "ten": "Xanh lá nhạt",
+       "anh": "bo-qua-tang-01-xanh-la",
+       "nen": "linear-gradient(90deg,#A9C3A0 62%,#8CA6DC 62% 74%,#4F6F2A 74%)"
+      },
+      {
+       "ten": "Xanh da trời",
+       "anh": "bo-qua-tang-01-xanh-da-troi",
+       "nen": "linear-gradient(90deg,#A5C6EE 62%,#5B63AE 62% 74%,#5A2A9A 74%)"
+      }
+     ],
+     "vong": 4,
+     "ben": "bo-qua-tang-01-1",
+     "hang": [],
+     "vai": "vai-bo-qua-tang-01"
     }
    ]
   }
@@ -2469,6 +2544,42 @@
    829,
    552,
    "day"
+  ],
+  "bo-qua-tang-01-kem": [
+   1438,
+   1138,
+   900,
+   600,
+   ""
+  ],
+  "bo-qua-tang-01-cam-dao": [
+   1434,
+   1113,
+   900,
+   600,
+   ""
+  ],
+  "bo-qua-tang-01-xanh-la": [
+   1500,
+   1146,
+   900,
+   600,
+   ""
+  ],
+  "bo-qua-tang-01-xanh-da-troi": [
+   1500,
+   1122,
+   900,
+   600,
+   ""
+  ],
+  "bo-qua-tang-01-1": [
+   1204,
+   1400,
+   774,
+   516,
+   "",
+   0
   ]
  },
  "vai": {
@@ -2492,6 +2603,55 @@
   "vai-khan-the-thao": 340,
   "vai-khan-tam": 320,
   "vai-khan-tre-em": 210,
-  "vai-tham-lau-chan": 210
+  "vai-tham-lau-chan": 210,
+  "vai-bo-qua-tang-01": 340
+ },
+ "alt": {
+  "khan-ki-lung-2": "Hai khăn kì lưng sọc xanh và sọc hồng trải ra",
+  "khan-ki-lung-3": "Chồng khăn kì lưng gấp gọn, thấy rõ tua ở đầu khăn",
+  "khan-ki-lung-4": "Khăn kì lưng sọc xanh dương mở ra, hẹp và dài",
+  "khan-ki-lung-5": "Cận cảnh mặt vải dệt và các sọc bốn màu",
+  "khan-ki-lung-6": "Khăn kì lưng sọc nâu và sọc xanh lá thắt nơ vải thô",
+  "khan-ki-lung-7": "Khăn kì lưng trong bao bì",
+  "khan-hoa-2": "Cận cảnh vòng sợi bông và hoa nổi trên bốn màu khăn",
+  "khan-hoa-3": "Bốn màu khăn xếp chéo nhau, chữ Lyvinh dệt ở mép",
+  "khan-hoa-4": "Bốn màu khăn gấp chồng lên nhau, nhìn gần",
+  "khan-hoa-5": "Khăn màu xanh dương trải ra",
+  "khan-di-hoa-2": "Năm cuộn khăn năm màu xếp chồng",
+  "khan-di-hoa-3": "Cận cảnh mép khăn màu hồng có chữ Lyvinh",
+  "khan-di-hoa-4": "Cận cảnh dải viền dệt hình cành lá",
+  "khan-hoa-dao-2": "Mép của năm màu khăn, có chữ Lyvinh",
+  "khan-hoa-dao-3": "Cận cảnh viền hoa trên khăn màu xanh lá",
+  "khan-hoa-lan-2": "Cận cảnh bông hoa nổi và chữ Lyvinh trên khăn màu nâu",
+  "khan-hoa-lon-2": "Bốn màu khăn gấp chồng lên nhau",
+  "khan-hoa-lon-3": "Bốn màu khăn gấp đứng cạnh nhau",
+  "khan-hoa-lon-4": "Khăn màu hồng trải ra, một chiếc gấp gọn đặt bên trên",
+  "khan-co-hoa-2": "Bốn màu khăn gấp chồng, chữ Lyvinh ở mép",
+  "khan-ke-di-2": "Sáu màu khăn cuộn trong đai giấy, xếp thành cột",
+  "khan-ke-di-3": "Cận cảnh đai giấy Hisashi Katsumi trên khăn cuộn",
+  "khan-ke-di-4": "Khăn màu xanh cốm, một chiếc cuộn đặt trên chiếc trải ra",
+  "khan-di-xuong-ca-2": "Bốn màu khăn gấp chồng, nhìn gần",
+  "khan-di-xuong-ca-3": "Khăn trong bao bì Lyvinh",
+  "khan-di-tram-2": "Bốn khăn màu be, nâu, xanh lá và xanh rêu trong đai giấy Lyvinh",
+  "khan-di-tram-3": "Bốn khăn màu xanh tím, xanh than, xanh da trời và xanh dương trong đai giấy Lyvinh",
+  "khan-di-tram-4": "Khăn màu xanh rêu trong đai giấy, đặt trên mặt khăn trải",
+  "khan-di-tram-5": "Khăn màu nâu trong đai giấy, đặt trên mặt khăn trải",
+  "mau-212-2": "Năm màu khăn gấp chồng lên nhau",
+  "mau-212-3": "Năm màu khăn trong bao bì Hisashi Katsumi",
+  "mau-205-2": "Cận cảnh gáy của bảy màu khăn xếp chồng",
+  "mau-205-3": "Khăn màu xanh rêu trải ra cạnh một chiếc còn trong bao bì",
+  "khan-soi-soi-modal-2": "Cận cảnh vòng sợi của tám màu khăn",
+  "khan-soi-soi-modal-3": "Khăn màu xanh tím trải ra cạnh một chiếc còn trong bao bì",
+  "khan-mau-don-2": "Khăn màu xanh lá vắt cạnh chồng khăn năm màu",
+  "khan-mau-don-3": "Sáu màu khăn gấp chồng lên nhau",
+  "khan-mau-don-4": "Khăn màu cam đất xoắn lại, thấy hai đường kẻ vàng",
+  "khan-mau-don-5": "Sáu màu khăn trong bao bì",
+  "khan-ban-do-2": "Khăn màu nâu trải ra, dệt hình bản đồ Việt Nam có Hoàng Sa và Trường Sa",
+  "khan-ban-do-3": "Cận cảnh mặt khăn và thẻ giới thiệu",
+  "khan-con-de-2": "Bốn màu khăn trong bao bì Lyvinh",
+  "khan-the-thao-2": "Sáu màu khăn gấp chồng, chiếc xanh dương vắt trên cùng",
+  "khan-tam-2": "Ba màu khăn tắm cuộn lại, viền dệt ô vuông trắng",
+  "khan-tre-em-2": "Bốn màu khăn trẻ em ghép thành hình vuông, mép viền chỉ đen trắng",
+  "tham-lau-chan-2": "Các màu thảm xếp lớp, viền dệt răng cưa"
  }
 }

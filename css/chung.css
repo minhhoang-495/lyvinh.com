@@ -1,52 +1,186 @@
-/* Phần dùng chung cho các trang: dòng ghi chú dẫn tới trang Đặt hàng
-   và nút "Đặt hàng" nổi trên điện thoại. */
+/* Phần dùng chung cho mọi trang: màu, cỡ chữ, thanh đầu trang, menu dòng khăn, link, chân trang.
+   Muốn đổi màu hay cỡ tiêu đề của cả website thì chỉ sửa ở đây. */
 
-/* ghi chú ngắn đặt trên đầu trang Sản phẩm */
-.order-note{margin-top:14px;font-size:14.5px;color:var(--fg-muted);}
-.order-note a{position:relative;color:var(--accent);text-decoration:none;font-weight:500;padding-bottom:2px;}
-.order-note a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:currentColor;transition:right .32s ease;}
-.order-note a:hover::after,.order-note a:focus-visible::after{right:0;}
+:root{
+  --bg:#F1E8D6;          /* nền be, chung cho mọi trang */
+  --bg-card:#E8DCC5;     /* be đậm hơn một bậc */
+  --fg:#232220;
+  --fg-muted:#5B5344;
+  --accent:#9C4038;      /* đỏ gạch: link, chỉ khâu */
+  --hong:#EDAEA4;        /* đỏ gạch khi nằm trên nền tối */
+  --kem:#F3EEE2;         /* chữ trên nền tối */
+  --line:rgba(35,34,32,.16);
+  --brown:#3A2A20;
+  --brown-deep:#2A1D15;
+  --font-display:'Noto Serif Display',Georgia,'Times New Roman',serif;
+  --font-body:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --font-quote:'Lora',Georgia,'Times New Roman',serif;
+  /* thang tiêu đề: tên trang, tên phần, tên mục nhỏ. Tất cả đậm 600 */
+  --h1:clamp(30px,9.2vw,38px);
+  --h2:clamp(27px,7.8vw,32px);
+  --h3:clamp(24px,6.6vw,28px);
+  --ra:cubic-bezier(.16,1,.3,1);
+  --le-dau:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --chi:linear-gradient(90deg,currentColor 62%,transparent 0);   /* một mũi chỉ khâu */
+  color-scheme:only light;
+}
+@media (min-width:761px){:root{--h1:clamp(40px,5vw,72px);--h2:clamp(34px,3.9vw,56px);--h3:clamp(28px,2.8vw,40px);--le-dau:max(40px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));}}
+html{background:var(--brown-deep);}
+::selection{background:var(--accent);color:#FFF9EC;}
 
-/* nút "Đặt hàng" nổi, chỉ trên điện thoại và máy tính bảng */
+/* ---------- viền khi đi bằng phím Tab, và link nhảy tới nội dung ---------- */
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;}
+.dau-trang.on-dark :focus-visible,.nen-toi :focus-visible,footer :focus-visible{outline-color:var(--hong);}
+.dau-trang .thuc-don a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.nhay{position:absolute;left:-9999px;}
+.nhay:focus{position:fixed;left:16px;top:16px;z-index:40;padding:11px 18px;background:var(--bg);color:var(--brown-deep);font-size:15px;font-weight:600;text-decoration:none;}
+
+/* ---------- link: chữ có gạch chân mảnh, rê chuột thì một sợi đậm chạy qua ---------- */
+.link-arrow,.ln,.replay{
+  --cach:0px;
+  display:inline-block;padding:0 0 4px;border:0;cursor:pointer;
+  font-family:var(--font-body);font-size:15px;font-weight:600;line-height:1.55;letter-spacing:.01em;text-decoration:none;color:var(--accent);
+  background:
+    linear-gradient(currentColor,currentColor) 0 calc(100% - var(--cach))/0 2px no-repeat,
+    linear-gradient(color-mix(in srgb,currentColor 60%,transparent),color-mix(in srgb,currentColor 60%,transparent)) 0 calc(100% - var(--cach))/100% 1px no-repeat;
+  transition:background-size .5s var(--ra);
+}
+.link-arrow:hover,.ln:hover,.replay:hover,.link-arrow:focus-visible,.ln:focus-visible,.replay:focus-visible{background-size:100% 2px,100% 1px;}
+.link-arrow.on-dark,.nen-toi .link-arrow{color:var(--kem);}
+.nen-toi .link-arrow:focus-visible{outline-color:var(--hong);}
+p .ln{font-size:inherit;font-weight:500;padding-bottom:2px;}
+@media (max-width:820px){.link-arrow,.replay{--cach:7px;padding-block:11px;margin-block:-7px;}}
+
+/* ---------- thanh đầu trang ----------
+   on-dark: đang nằm trên phần nền tối ở đầu trang (js/dau-trang.js bật tắt). */
+.dau-trang{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  height:57px;padding:0 var(--le-dau);border-bottom:1px solid var(--line);
+  background:var(--bg);
+  transition:background-color .3s ease,border-color .3s ease;}
+.dau-trang.on-dark{background:transparent;border-bottom-color:transparent;}
+.dau-trang.on-dark.solid{background:rgba(42,29,21,.97);border-bottom-color:rgba(247,241,229,.14);}
+.dau-trang .ten-hieu{flex:none;display:flex;align-items:center;height:56px;}
+.logo-mark{flex:none;display:block;height:22px;width:auto;max-width:none;}
+.dau-trang .logo-mark{margin-left:-4px;transition:filter .3s ease;}  /* tệp logo có 4px trống bên trái */
+.dau-trang.on-dark .logo-mark{filter:brightness(0) invert(1);}
+.dau-trang nav{display:flex;gap:28px;}
+.dau-trang nav > a,.co-td > a{position:relative;display:flex;align-items:center;height:56px;font-size:14px;font-weight:500;line-height:1.5;text-decoration:none;white-space:nowrap;color:var(--fg-muted);transition:color .2s ease;}
+.dau-trang nav > a:hover,.co-td:hover > a,.dau-trang nav a[aria-current="page"]{color:var(--fg);}
+.dau-trang.on-dark nav > a,.dau-trang.on-dark .co-td > a{color:#D9CEB9;}
+.dau-trang.on-dark nav > a:hover,.dau-trang.on-dark .co-td:hover > a,.dau-trang.on-dark nav a[aria-current="page"]{color:#FFF9EC;}
+/* đường chỉ khâu dưới tên trang đang xem; trang khác thì khâu dần ra khi rê chuột */
+.dau-trang nav > a::after,.co-td > a::after{content:"";position:absolute;left:0;right:0;top:calc(50% + 12px);height:2px;background:var(--chi) 0 0/8px 2px repeat-x;clip-path:inset(0 100% 0 0);transition:clip-path .5s var(--ra);}
+.dau-trang nav > a:hover::after,.co-td:hover > a::after,.dau-trang nav a[aria-current="page"]::after{clip-path:inset(0);}
+/* dải an toàn phía trên của điện thoại có tai thỏ mang cùng màu với thanh */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--bg);}
+body:has(.dau-trang.on-dark)::before{background:var(--brown-deep);}
+@media (max-width:640px){.dau-trang nav{gap:16px;}.dau-trang nav > a,.co-td > a{font-size:12.5px;}}
+@media (max-width:350px){:root{--le-dau:16px;}.dau-trang nav{gap:11px;}.dau-trang .logo-mark{height:19px;}}
+
+/* ---------- menu các dòng khăn thả xuống dưới chữ "Sản phẩm" ----------
+   Chỉ mở khi rê chuột hoặc đi tới bằng phím Tab; trên màn cảm ứng, bấm "Sản phẩm" vào thẳng trang. */
+.co-td{position:relative;}
+.thuc-don{position:absolute;z-index:5;top:100%;left:50%;padding-top:4px;transform:translate(-50%,-4px);opacity:0;visibility:hidden;
+  transition:opacity .22s ease,transform .35s var(--ra),visibility 0s .22s;}
+.co-td:hover .thuc-don{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.05s,.05s,0s;}
+.co-td:has(:focus-visible) .thuc-don{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s;}
+.co-td.an .thuc-don{opacity:0;visibility:hidden;}
+@media (hover:none){.thuc-don{display:none;}}
+.td-ds{position:relative;width:max-content;margin:0;padding:18px 28px;list-style:none;background:#FAF6EC;box-shadow:0 14px 34px -16px rgba(30,20,14,.45);}
+/* đường chỉ may quanh nhãn, giống nhãn dòng khăn ở đầu trang Sản phẩm */
+.td-ds::after{content:"";position:absolute;inset:6px;pointer-events:none;color:var(--brown-deep);opacity:.45;
+  --c:linear-gradient(90deg,currentColor 62%,transparent 0);--d:linear-gradient(currentColor 62%,transparent 0);
+  background:var(--c) 0 0/11px 1.5px repeat-x,var(--c) 0 100%/11px 1.5px repeat-x,var(--d) 0 0/1.5px 11px repeat-y,var(--d) 100% 0/1.5px 11px repeat-y;}
+.co-td .thuc-don .td-ds a{display:block;padding:8px 0;font-size:15px;font-weight:500;line-height:1.4;color:var(--brown-deep);white-space:nowrap;text-decoration:none;}
+.td-ds a span{padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ra);}
+.td-ds a:hover span,.td-ds a:focus-visible span{background-size:100% 1px;}
+
+/* ---------- nhãn vải viền chỉ khâu, mỗi nhãn là một dòng khăn ---------- */
+.nhan{position:relative;display:flex;align-items:center;min-height:76px;box-sizing:border-box;padding:12px 16px;overflow:hidden;background:var(--bg);color:#2A1D15;font-size:17px;font-weight:600;line-height:1.3;transition:background-color .35s ease-out}
+@keyframes may{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.nhan::after{content:"";position:absolute;inset:6px;opacity:.6;--c:linear-gradient(90deg,currentColor 62%,transparent 0);--d:linear-gradient(currentColor 62%,transparent 0);background:var(--c) 0 0/11px 1.5px repeat-x,var(--c) 0 100%/11px 1.5px repeat-x,var(--d) 0 0/1.5px 11px repeat-y,var(--d) 100% 0/1.5px 11px repeat-y}
+.nhan b{position:relative;font-weight:inherit}
+.nhan:hover,.nhan:focus-visible{background:#CDB382;color:#2A1D15}
+.nhan:hover::after,.nhan:focus-visible::after{opacity:1;animation:chi .7s linear infinite}
+@keyframes chi{to{background-position:11px 0,-11px 100%,0 -11px,100% 11px}}
+.nhan:active b{transform:translateY(1px)}
+.nhan{text-decoration:none;}
+
+/* ---------- link có con thoi: con thoi chạy qua, kéo theo sợi chỉ thành nét gạch chân ----------
+   Chạy một lần khi link vừa vào màn hình (js/con-thoi.js), và mỗi lần rê chuột. */
+.thoi{position:relative;}
+.thoi i{position:absolute;left:0;right:0;bottom:calc(var(--cach) - 3px);height:8px;pointer-events:none;opacity:0;}
+.thoi i::before{content:"";position:absolute;left:-14px;top:0;width:28px;height:8px;background:url(/assets/con-thoi.svg) center/contain no-repeat;}
+.thoi:hover,.thoi:focus-visible{transition-duration:.95s;transition-timing-function:cubic-bezier(.5,0,.2,1);}
+.thoi:hover i,.thoi:focus-visible i,.thoi.chay i{animation:dua-thoi .95s cubic-bezier(.5,0,.2,1);}
+.thoi.chay{animation:keo-chi 1.5s cubic-bezier(.5,0,.2,1);}
+@keyframes dua-thoi{0%{transform:translateX(0);opacity:0;}14%,84%{opacity:1;}100%{transform:translateX(100%);opacity:0;}}
+@keyframes keo-chi{0%{background-size:0 2px,100% 1px;}63%{background-size:100% 2px,100% 1px;}100%{background-size:100% 1px,100% 1px;}}
+
+/* ---------- nút "Đặt hàng" nổi, chỉ trên điện thoại và máy tính bảng ---------- */
 .order-pill{display:none;}
 @media (max-width:820px){
-
   .order-pill{
     display:inline-flex;align-items:center;gap:8px;
     position:fixed;z-index:29;
     right:max(16px,env(safe-area-inset-right,0px));
     bottom:calc(16px + env(safe-area-inset-bottom,0px));
     height:48px;padding:0 20px 0 16px;border-radius:999px;
-    background:var(--brown,#3A2A20);color:#F3EEE2;
+    background:var(--brown);color:var(--kem);
     font-family:var(--font-body);font-size:14.5px;font-weight:500;text-decoration:none;
     box-shadow:0 6px 20px rgba(42,29,21,.22);
-    opacity:0;transform:translateY(12px);pointer-events:none;
-    transition:opacity .35s ease, transform .45s cubic-bezier(.16,1,.3,1);
+    opacity:0;visibility:hidden;transform:translateY(12px);
+    transition:opacity .3s ease,transform .4s var(--ra),visibility 0s .3s;
   }
-  .order-pill.show{opacity:1;transform:none;pointer-events:auto;}
+  .order-pill.show{opacity:1;visibility:visible;transform:none;transition-delay:0s;}
   .order-pill:active{transform:scale(.96);}
-  .order-pill:focus-visible{outline:2px solid #D98C84;outline-offset:3px;}
   .order-pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;}
 }
-@media (prefers-reduced-motion:reduce){.order-pill{transition:none;}}
 
-/* menu 5 dòng khăn thả xuống dưới chữ "Sản phẩm" ở đầu mọi trang.
-   Chỉ mở khi rê chuột hoặc đi tới bằng phím Tab; trên màn cảm ứng, bấm "Sản phẩm" vào thẳng trang. */
-.co-td{position:relative;}
-.co-td > a{display:block;}
-.thuc-don{position:absolute;z-index:5;top:100%;left:50%;padding-top:14px;transform:translate(-50%,-4px);opacity:0;visibility:hidden;
-  transition:opacity .22s ease,transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .22s;}
-.co-td:hover .thuc-don{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.05s,.05s,0s;}
-.co-td:has(:focus-visible) .thuc-don{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s;}
-.co-td.an .thuc-don{opacity:0;visibility:hidden;}
-@media (hover:none){.thuc-don{display:none;}}
-.td-ds{position:relative;width:max-content;margin:0;padding:18px 28px;list-style:none;background:#F1E8D6;box-shadow:0 14px 34px -16px rgba(30,20,14,.45);}
-/* đường chỉ may quanh nhãn, giống nhãn dòng khăn ở đầu trang Sản phẩm */
-.td-ds::after{content:"";position:absolute;inset:6px;pointer-events:none;color:#2A1D15;opacity:.45;
-  --c:linear-gradient(90deg,currentColor 62%,transparent 0);--d:linear-gradient(currentColor 62%,transparent 0);
-  background:var(--c) 0 0/11px 1.5px repeat-x,var(--c) 0 100%/11px 1.5px repeat-x,var(--d) 0 0/1.5px 11px repeat-y,var(--d) 100% 0/1.5px 11px repeat-y;}
-.co-td .thuc-don .td-ds a{display:block;padding:8px 0;font-size:15px;font-weight:500;line-height:1.4;color:#2A1D15;white-space:nowrap;text-decoration:none;}
-.td-ds a span{padding-bottom:3px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s cubic-bezier(.16,1,.3,1);}
-.td-ds a:hover span,.td-ds a:focus-visible span{background-size:100% 1px;}
-.td-ds a:focus-visible{outline:2px solid #A83E46;outline-offset:2px;}
-@media (prefers-reduced-motion:reduce){.thuc-don,.td-ds a span{transition:none;}}
+/* ---------- câu trích của thương hiệu ---------- */
+.trich::before{content:"\201C";display:block;height:84px;margin-left:-8px;font:600 150px/1 var(--font-display);color:var(--accent);}
+.ky-ten{display:flex;align-items:center;gap:16px;margin-top:30px;font:600 18px/1.3 var(--font-display);color:var(--kem);}
+.ky-ten::before,.ky-ten::after{content:"";width:44px;height:2px;background:var(--accent);}
+@media (max-width:760px){.trich::before{height:56px;font-size:96px;}.ky-ten{margin-top:18px;font-size:16px;}}
+
+/* ---------- chân trang ---------- */
+footer{background:var(--brown-deep);color:#CFC5B2;padding-block:48px calc(48px + env(safe-area-inset-bottom,0px));font-size:14px;line-height:1.55;}
+footer .trong{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));}
+.footer-row{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+.footer-col h3{margin:0 0 14px;font-family:var(--font-body);font-size:12px;font-weight:600;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;color:#A99D86;}
+.footer-col p{margin:0 0 9px;}
+.footer-col a{color:#CFC5B2;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - var(--cach,0px))/0 1px no-repeat;transition:background-size .4s var(--ra),color .2s ease;}
+.footer-col a:hover,.footer-col a:focus-visible{color:var(--kem);background-size:100% 1px;}
+.footer-col.muc-luc a{display:table;margin:0 0 9px;padding-bottom:1px;}
+.footer-col.co .logo-mark{height:20px;margin:0 0 14px -2px;}
+.footer-col.co .co-name{margin:0;font-size:13px;letter-spacing:.06em;color:var(--kem);}
+.footer-col.co .co-tax{margin:8px 0 0;font-size:13px;color:#A99D86;}
+.footer-col.contact{max-width:40ch;}
+.footer-col.contact .k{color:#A99D86;}
+.footer-col.contact a{padding-block:6px;--cach:5px;}
+.footer-col.contact a.fb{background-size:100% 1px;}
+.footer-bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(243,238,226,.12);text-align:center;font-size:12.5px;color:#A99D86;}
+/* điện thoại: mỗi link cao đủ 44px để chạm không nhầm */
+@media (max-width:820px){
+  .footer-col.muc-luc a{margin:0;padding-block:11px;--cach:9px;}
+  .footer-col.contact p{margin:0;}
+  .footer-col.contact p:has(a){line-height:44px;}
+  .footer-col.contact p:first-of-type{margin-bottom:10px;}
+  .footer-col.contact a{display:inline-block;padding-block:0;--cach:10px;}
+}
+
+/* ---------- chuyển trang: thanh đầu trang đứng yên, phần dưới hoà sang trang mới ----------
+   Trình duyệt chưa hỗ trợ thì chuyển trang như bình thường. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto;}
+  .dau-trang{view-transition-name:dau-trang;}
+  ::view-transition-group(dau-trang){z-index:10;}
+  ::view-transition-old(root){animation:.22s ease both vt-di;}
+  ::view-transition-new(root){animation:.42s var(--ra) both vt-den;}
+}
+@keyframes vt-di{to{opacity:0;}}
+@keyframes vt-den{from{opacity:0;}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;transition-delay:0s !important;scroll-behavior:auto !important;}
+}

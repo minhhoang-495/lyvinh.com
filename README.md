@@ -1,6 +1,6 @@
-# Khăn bông Lý Vinh — website
+# Khăn Bông Lý Vinh — website
 
-Trang giới thiệu thương hiệu Khăn bông Lý Vinh, hộ kinh doanh dệt khăn thủ công
+Trang giới thiệu thương hiệu Khăn Bông Lý Vinh, hộ kinh doanh dệt khăn thủ công
 tại làng nghề Phùng Xá (Mỹ Đức, nay là xã Hồng Sơn, Hà Nội).
 
 ## Cấu trúc
@@ -10,7 +10,9 @@ index.html        Trang chủ
 san-pham.html     Sản phẩm
 cau-chuyen.html   Câu chuyện nghề dệt, có hiệu ứng vẽ tay theo cuộn chuột
 assets/           Ảnh, video, và ba hình sketch dùng cho hiệu ứng
-netlify.toml      Cấu hình đăng trang trên Netlify
+dat-hang.html     Đặt hàng: cách liên hệ, biểu mẫu lời nhắn, bản đồ
+css/chung.css     Màu, cỡ tiêu đề, link, thanh đầu trang, chân trang: dùng chung cho mọi trang
+cloudflare/       Tiêu đề bảo mật khi đăng trên Cloudflare (build.sh chép vào dist/)
 ```
 
 Trang web tĩnh thuần, không cần build, không cần máy chủ. Mở thẳng `index.html`
@@ -22,7 +24,7 @@ python3 -m http.server 8000
 
 ## Trang Sản phẩm
 
-`san-pham.html`, `js/san-pham-du-lieu.js` và menu 5 dòng khăn ở đầu các trang được viết ra từ
+`san-pham.html`, `js/san-pham-du-lieu.js` và menu các dòng khăn ở đầu các trang và hàng nhãn cuối trang chủ được viết ra từ
 danh sách trong `cong-cu/san-pham.json`. Muốn thêm hoặc sửa mẫu khăn: sửa tệp đó rồi chạy
 
 ```bash
@@ -34,6 +36,19 @@ Khung trang nằm ở `cong-cu/san-pham.mau.html`, kiểu dáng ở `css/san-pha
 `ten-nho.webp`); đổi ảnh thì đổi cả tên tệp vì trình duyệt nhớ ảnh cả năm.
 
 Mỗi mẫu có đường dẫn riêng để gửi cho khách, ví dụ `san-pham.html#mau-khan-hoa`.
+
+## Quy ước giao diện chung
+
+Tất cả nằm trong `css/chung.css`, sửa một chỗ là mọi trang đổi theo.
+
+- Nền be `#F1E8D6`, nâu `#3A2A20`, chân trang `#2A1D15`, đỏ gạch `#9C4038` (trên nền tối dùng `#EDAEA4`).
+- Ba cỡ tiêu đề `--h1`, `--h2`, `--h3`, đều đậm 600. Riêng tên thương hiệu ở đầu trang chủ đậm 800.
+- Link là chữ có gạch chân mảnh. Gạch chỉ khâu (nét đứt) nghĩa là "đang ở đây", không phải link.
+- Ảnh khăn đặt trong khung vuông, phẳng, không bo góc, không đổ bóng.
+- Tên khăn viết hoa chữ thứ hai: Khăn Thể thao, Khăn Dí hoa, Khăn Sợi sồi Modal. Thương hiệu: Khăn Bông Lý Vinh.
+
+Video đầu trang chủ có bốn bản: `hero-v3-av1.mp4` và `hero-v3.mp4` cho máy tính, `hero-v3-dt-av1.mp4` và
+`hero-v3-dt.mp4` cho điện thoại. Có bản quay nét hơn thì xuất lại cả bốn với tên mới rồi đổi trong `index.html`.
 
 ## Về ba hình sketch
 
@@ -52,8 +67,8 @@ Muốn thay hình thì phải tạo lại cả hai kênh, không thể chỉ đ�
 
 ## Đăng trang
 
-Netlify tự lấy mã từ nhánh `main` của repo này. Mỗi lần đẩy commit mới là trang
-được dựng lại và lên sóng sau khoảng một phút.
+Cloudflare tự lấy mã từ nhánh `main` của repo này, chạy `sh build.sh` rồi đăng thư mục `dist/`.
+Mỗi lần đẩy commit mới, trang được dựng lại và lên sóng sau khoảng một phút.
 
 ## Ghi chú pháp lý
 

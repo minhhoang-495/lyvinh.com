@@ -120,7 +120,7 @@ if ($authed) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Lời nhắn — Khăn bông Lý Vinh</title>
+<title>Lời nhắn — Khăn Bông Lý Vinh</title>
 <style>
   :root{--bg:#FAF6EC;--card:#F1E8D6;--fg:#232220;--muted:#716A5C;--accent:#A83E46;--line:rgba(35,34,32,.15);--brown:#3A2A20;}
   *{box-sizing:border-box}
@@ -162,7 +162,7 @@ if ($authed) {
   <?php endif; ?>
 <?php elseif (!$authed): ?>
   <h1>Lời nhắn từ website</h1>
-  <p class="muted">Trang dành cho Khăn bông Lý Vinh.</p>
+  <p class="muted">Trang dành cho Khăn Bông Lý Vinh.</p>
   <?php if ($msg): ?><p class="note"><?= h($msg) ?></p><?php endif; ?>
   <form method="post" class="bar">
     <input type="hidden" name="csrf" value="<?= h($csrf) ?>">

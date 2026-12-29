@@ -5,8 +5,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sản phẩm — Khăn bông Lý Vinh</title>
-<meta name="description" content="Khăn kì lưng dệt thủ công, khăn mặt, khăn lau đầu, khăn tắm, khăn trẻ em và thảm lau chân của Khăn bông Lý Vinh, làng dệt Phùng Xá, Hà Nội.">
+<title>Sản phẩm — Khăn Bông Lý Vinh</title>
+<meta name="description" content="Khăn kì lưng dệt thủ công, khăn mặt, khăn thể thao, khăn tắm, khăn trẻ em, thảm lau chân và bộ quà tặng của Khăn Bông Lý Vinh, làng dệt Phùng Xá, Hà Nội.">
 <meta name="theme-color" content="#2A1D15">
 <style>
 /* phông chữ tự chứa (bộ ký tự tiếng Việt + Latin), không gọi ra Google */
@@ -36,10 +36,10 @@
 <link rel="icon" href="/icons/favicon-512.png" sizes="512x512">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Khăn bông Lý Vinh">
+<meta property="og:site_name" content="Khăn Bông Lý Vinh">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:title" content="Sản phẩm — Khăn bông Lý Vinh">
-<meta property="og:description" content="Khăn kì lưng dệt thủ công, khăn mặt, khăn lau đầu, khăn tắm, khăn trẻ em và thảm lau chân của Khăn bông Lý Vinh.">
+<meta property="og:title" content="Sản phẩm — Khăn Bông Lý Vinh">
+<meta property="og:description" content="Khăn kì lưng dệt thủ công, khăn mặt, khăn thể thao, khăn tắm, khăn trẻ em, thảm lau chân và bộ quà tặng của Khăn Bông Lý Vinh.">
 <meta property="og:image" content="/icons/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -53,8 +53,8 @@
 <a class="nhay" href="#khan-mat">Tới danh sách khăn</a>
 
 <header class="dau-trang on-dark">
-  <a href="index.html" aria-label="Lý Vinh, về trang chủ"><img class="logo-mark logo-light" src="/assets/logo-black.webp" alt="Lý Vinh" width="280" height="74"><img class="logo-mark logo-dark" src="/assets/logo-white.webp" alt="" width="280" height="74"></a>
-  <nav>
+  <a class="ten-hieu" href="index.html" aria-label="Khăn Bông Lý Vinh, về trang chủ"><img class="logo-mark" src="/assets/logo-black.webp" alt="" width="280" height="74"></a>
+  <nav aria-label="Trang chính">
     <a href="cau-chuyen.html">Câu chuyện</a>
     [[MENU]]
     <a href="dat-hang.html">Đặt hàng</a>
@@ -62,18 +62,20 @@
 </header>
 
 <main>
-<section class="mo-trang">
+<section class="mo-trang nen-toi" data-toi>
 <h1>Sản phẩm</h1>
-<div class="quyen">
+<div class="quyen" style="--cot:[[COT]]">
 [[DAI]]
 </div>
 </section>
+
+<nav class="loi-dt" aria-label="Các dòng khăn">[[LOI]]</nav>
 
 <div class="doi">
 <div class="trai">
 [[DONG]]
 </div>
-<div class="ban"><div class="dinh">
+<div class="ban nen-toi"><div class="dinh">
 <a class="to" href="#[[TO_MA]]" aria-label="Các màu của [[TO_TEN]]"><span class="tranh mo" data-ma="[[TO_KHOA]]">[[TO_ANH]]</span></a>
 <nav class="loi" aria-label="Các dòng khăn">[[LOI]]</nav>
 </div></div>
@@ -87,15 +89,15 @@
 
 
 <footer id="lien-he">
-  <div class="wrap">
+  <div class="trong">
     <div class="footer-row">
       <div class="footer-col co">
-        <img class="logo-mark" src="/assets/logo-white.webp" alt="Lý Vinh" style="height:20px;margin-bottom:14px;">
+        <img class="logo-mark" src="/assets/logo-white.webp" alt="Lý Vinh" width="280" height="74">
         <p class="co-name">CÔNG TY TNHH DỆT MAY LÝ VINH</p>
         <p class="co-tax">Mã số thuế: 0108750142</p>
       </div>
-      <div class="footer-col">
-        <h4>Điều hướng</h4>
+      <div class="footer-col muc-luc">
+        <h3>Điều hướng</h3>
         <a href="index.html">Trang chủ</a>
         <a href="cau-chuyen.html">Câu chuyện</a>
         <a href="san-pham.html">Sản phẩm</a>
@@ -103,34 +105,34 @@
         <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a>
       </div>
       <div class="footer-col contact">
-        <h4>Liên hệ</h4>
-        <p><span class="k">Địa chỉ:</span> Thôn Phùng Xá, Xã Hồng Sơn, Thành phố Hà Nội, Việt Nam</p>
-        <p><span class="k">Điện thoại:</span> <a class="inl" href="tel:+84984732676">0984 732 676</a> - <a class="inl" href="tel:+84978438833">0978 438 833</a></p>
-        <p><span class="k">Zalo:</span> <a class="inl" href="https://zalo.me/0984732676" target="_blank" rel="noopener">0984 732 676</a> - <a class="inl" href="https://zalo.me/0978438833" target="_blank" rel="noopener">0978 438 833</a></p>
-        <p><span class="k">Email:</span> <a class="inl" href="mailto:DMlyvinh@gmail.com">DMlyvinh@gmail.com</a></p>
-        <p><span class="k">Facebook:</span> <a class="fb" href="https://www.facebook.com/profile.php?id=100057351013828" target="_blank" rel="noopener">Khăn bông Lý Vinh</a></p>
+        <h3>Liên hệ</h3>
+        <p><span class="k">Địa chỉ:</span> Thôn Phùng Xá, Xã Hồng Sơn, Thành phố Hà Nội, Việt&nbsp;Nam</p>
+        <p><span class="k">Điện thoại:</span> <a href="tel:+84984732676">0984 732 676</a> - <a href="tel:+84978438833">0978 438 833</a></p>
+        <p><span class="k">Zalo:</span> <a href="https://zalo.me/0984732676" target="_blank" rel="noopener">0984 732 676</a> - <a href="https://zalo.me/0978438833" target="_blank" rel="noopener">0978 438 833</a></p>
+        <p><span class="k">Email:</span> <a href="mailto:DMlyvinh@gmail.com">DMlyvinh@gmail.com</a></p>
+        <p><span class="k">Facebook:</span> <a class="fb" href="https://www.facebook.com/profile.php?id=100057351013828" target="_blank" rel="noopener">Khăn Bông Lý Vinh</a></p>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>© Copyright 2026, All Rights Reserved</span>
-    </div>
+    <div class="footer-bottom">© 2026 Khăn Bông Lý Vinh. Bảo lưu mọi quyền.</div>
   </div>
 </footer>
 
 <!-- cửa sổ của từng mẫu khăn: js/san-pham.js điền nội dung khi mở -->
 <div class="man" hidden></div>
 <div class="cua" role="dialog" aria-modal="true" aria-labelledby="cua-ten" tabindex="-1" hidden>
-<button type="button" class="thoat" aria-label="Đóng"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#2A1D15" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5 33 33"></path><path d="M33 5 22.5 15.5M15.5 22.5 5 33"></path></svg></button>
+<button type="button" class="thoat" aria-label="Đóng"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5 33 33"></path><path d="M33 5 22.5 15.5M15.5 22.5 5 33"></path></svg></button>
 <div class="bong" aria-hidden="true"></div>
 <div class="cua-trong">
 <div class="cua-chu">
 <a class="hieu" href="index.html" aria-label="Lý Vinh, về trang chủ"><img src="/assets/logo-black.webp" alt="Lý Vinh" width="280" height="74" loading="lazy"></a>
 <h2 id="cua-ten"></h2>
+<p class="mo-ta"></p>
+<a class="link-arrow thoi" href="cau-chuyen.html#khung-cui"><span></span><i aria-hidden="true"></i></a>
 <div class="cac-co"></div>
 <dl class="muc"><dt>Màu sắc</dt><dd class="ten-mau" aria-live="polite"></dd></dl>
 <div class="bang-mau" role="group" aria-label="Chọn màu"></div>
 <dl class="muc chat"><dt>Thành phần</dt><dd class="ten-chat"></dd></dl>
-<a class="gach san hoi" href="dat-hang.html#loi-nhan">Hỏi mua mẫu này</a>
+<div class="tiep"><a class="link-arrow hoi" href="dat-hang.html#loi-nhan">Hỏi mua mẫu này</a><a class="ke" href="#"></a></div>
 </div>
 <div class="kho-anh"></div>
 </div>
@@ -141,12 +143,14 @@
 <button type="button" class="lui" aria-label="Ảnh trước"><svg width="26" height="48" viewBox="0 0 26 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4 4 24 22 44"></path></svg></button>
 <button type="button" class="toi" aria-label="Ảnh sau"><svg width="26" height="48" viewBox="0 0 26 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4 22 24 4 44"></path></svg></button>
 <div class="dem"><span></span><em>Bấm vào ảnh để phóng to</em></div>
-<button type="button" class="thoat" aria-label="Đóng xem đơn"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#2A1D15" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5 33 33"></path><path d="M33 5 22.5 15.5M15.5 22.5 5 33"></path></svg></button>
+<button type="button" class="thoat" aria-label="Đóng xem đơn"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5 33 33"></path><path d="M33 5 22.5 15.5M15.5 22.5 5 33"></path></svg></button>
 </div>
 </div>
 
+<script src="/js/dau-trang.js"></script>
 <script src="/js/san-pham-du-lieu.js"></script>
 <script src="/js/san-pham.js"></script>
+<script src="/js/con-thoi.js"></script>
 <script src="/js/menu.js"></script>
 <script src="/js/nut-dat-hang.js"></script>
 <script src="/js/smooth-scroll.js"></script>

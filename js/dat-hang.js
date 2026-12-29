@@ -61,6 +61,7 @@
   (function(){
     var q = new URLSearchParams(location.search), mau = (q.get('mau') || '').trim().slice(0, 60), sac = (q.get('mau-sac') || '').trim().slice(0, 30);
     var o = field('message');
+    if (/^Bộ Quà tặng/.test(mau) && field('topic')) field('topic').selectedIndex = 1;   // hỏi bộ quà thì chọn sẵn mục quà tặng
     if (mau && !o.value) o.value = 'Tôi muốn hỏi mua ' + mau + (sac ? ', màu ' + sac : '') + '.';
   })();
 
@@ -145,7 +146,7 @@
   btn.addEventListener('click', function(){
     var box = document.getElementById('map');
     var f = document.createElement('iframe');
-    f.title = 'Bản đồ vị trí xưởng Khăn bông Lý Vinh ở Phùng Xá';
+    f.title = 'Bản đồ vị trí xưởng Khăn Bông Lý Vinh ở Phùng Xá';
     f.src = btn.getAttribute('data-src');
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.setAttribute('allowfullscreen', '');

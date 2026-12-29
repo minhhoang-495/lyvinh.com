@@ -13,7 +13,7 @@ const TOI=[27,19,14],SANG=[241,232,214];
 const vaoAnh=[0,1.9,3.0],vaoChu=[.58,1.9,3.0],raChu=[1.72,2.75,9],F=.22;
 const tron=(a,b,t)=>'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t))+')';
 // nâu trung gian khi chuyển từ nền be sang nâu đen
-let goc=[250,246,236];
+let goc=SANG;
 const nenTrang=()=>{const m=goc=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||goc).map(Number).slice(0,3);return m[0]+m[1]+m[2]<300?[30,23,17]:[146,112,82]};
 let giua=nenTrang();
 
@@ -29,7 +29,7 @@ function ve(){
   // 3. chữ: cả ba đoạn hiện cùng một kiểu
   L.forEach((el,i)=>{
     const v=cl((p-vaoChu[i]-.08)/F),ra=cl((p-raChu[i])/F),lui=i===2?ease(cl((p-4.8)/.4)):0,q=v*(1-cl(ra*1.4))*(1-lui);
-    el.style.opacity=q;el.style.visibility=q>.002?'visible':'hidden';el.classList.toggle('hien',q>.7||lui>0);
+    el.style.opacity=q;el.classList.toggle('hien',q>.7||lui>0);
     if(!still){el.style.setProperty('--y',(1-v)*26-ra*18+'px');
       if(i===2){el.style.setProperty('--z',1-lui*.16);el.style.filter=lui>0?'blur('+(lui*7).toFixed(1)+'px)':'none'}}});
   // 4. sợi chỉ: đầu trên là chỗ sợi chỉ của chương 3 chạm mép trái, đi lên cùng trang; đầu dưới dài dần tới đáy
@@ -41,7 +41,7 @@ function ve(){
   ket.classList.toggle('vao',p>(ket.classList.contains('vao')?5.2:5.3));
   // 6. thanh đầu trang đổi màu theo nền
   // (sang = nền sáng, toi = nền tối, roi = khung hình đã rời ghim nên thanh cần nền để chữ không chồng nhau)
-  const hd=$('header'),con=r.bottom>(hd?hd.offsetHeight:0),nenToi=giua[0]<100,cu=root.dataset.khung||'';
+  const hd=$('.dau-trang'),con=r.bottom>(hd?hd.offsetHeight:0),nenToi=giua[0]<100,cu=root.dataset.khung||'';
   const moi=!con||e<=.02?'':s>.5?(r.bottom<h-1?'roi':'sang'):e>.42||nenToi?'toi':'sang';
   // lúc nền mới tối dần, thanh mang đúng màu nền lúc đó để che chữ của chương 3 trôi bên dưới
   if(hd)hd.style.background=con&&e>.02&&e<.5?tron(goc,giua,e*2):'';
@@ -98,5 +98,7 @@ document.fonts.ready.then(()=>Promise.all([500,700].map(n=>document.fonts.load(n
 new MutationObserver(()=>{const v=ket.classList.contains('vao');if(still){mo=1;veKhan(0);return}
   if(v&&!chay){thay=true;chay=true;cu=performance.now();requestAnimationFrame(buoc)}else if(!v)chay=false}).observe(ket,{attributes:true,attributeFilter:['class']});
 }
+// phím Tab đi tới chiếc khăn hoặc nút xem lại khi câu kết chưa hiện: cuộn tới đúng lúc nó hiện ra
+ket.addEventListener('focusin',()=>{if(ket.classList.contains('vao'))return;const y=san.getBoundingClientRect().top+scrollY+khung.offsetHeight*5.6;if(window.lvScroll)window.lvScroll.sync();scrollTo({top:y,behavior:'instant'})});
 ve();
 })();
