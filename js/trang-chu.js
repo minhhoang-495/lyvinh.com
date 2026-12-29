@@ -54,6 +54,77 @@
     measure(); update();
   })();
 
+  // Rê chuột vào ảnh khăn: ảnh ngả nhẹ theo con trỏ như tấm vải bị chạm vào, có bóng đổ mềm
+  // và một vệt sáng đi theo. Khung ảnh vẫn vuông góc, lúc yên thì phẳng như ở trang Sản phẩm.
+  (function(){
+    var list = document.getElementById('san-pham');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !window.matchMedia('(hover: hover)').matches) return;
+    var items = new Map(), running = false;
+    var KEYS = ['tx','ty','rot','skx','sky','sc','h','fx','sx','sy','gx','gy'];
+    var UNIT = {tx:'px',ty:'px',rot:'deg',skx:'deg',sky:'deg',sc:'',h:'',fx:'px',sx:'px',sy:'px',gx:'%',gy:'%'};
+    function shotOf(e){ return e.target.closest ? e.target.closest('.shot') : null; }
+    function state(el){
+      var st = items.get(el);
+      if (!st){
+        st = {cur:{tx:0,ty:0,rot:0,skx:0,sky:0,sc:1,h:0,fx:0,sx:0,sy:12,gx:50,gy:50},
+              tgt:{tx:0,ty:0,rot:0,skx:0,sky:0,sc:1,h:0,fx:0,sx:0,sy:12,gx:50,gy:50}};
+        items.set(el, st);
+      }
+      return st;
+    }
+    function loop(){
+      var busy = false;
+      items.forEach(function(st, el){
+        var settled = true;
+        KEYS.forEach(function(k){
+          var d = st.tgt[k] - st.cur[k];
+          if (Math.abs(d) > 0.004) settled = false;
+          st.cur[k] += d * 0.085;           // low factor = slow, soft follow
+          el.style.setProperty('--' + k, st.cur[k].toFixed(3) + UNIT[k]);
+        });
+        if (settled && st.tgt.h === 0){
+          KEYS.forEach(function(k){ el.style.removeProperty('--' + k); });
+          el.classList.remove('is-hover');
+          items.delete(el);
+        } else busy = true;
+      });
+      if (busy) requestAnimationFrame(loop); else running = false;
+    }
+    function kick(){ if (!running){ running = true; requestAnimationFrame(loop); } }
+    list.addEventListener('pointermove', function(e){
+      if (e.pointerType === 'touch') return;
+      var el = shotOf(e); if (!el) return;
+      // thẻ đang bị phủ tối thì không nhận hover nữa: bóng đổ và quầng sáng
+      // cũng ăn theo --h, để nguyên sẽ thành nhấp nháy dưới lớp phủ
+      var pc = el.closest('.piece');
+      if (pc && parseFloat(getComputedStyle(pc).getPropertyValue('--p')) > 0.02) return;
+      var r = el.getBoundingClientRect();
+      var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      var y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      var nx = (x - .5) * 2, ny = (y - .5) * 2;
+      var st = state(el);
+      el.classList.add('is-hover');
+      var t = st.tgt;
+      t.tx = nx * 8;  t.ty = ny * 6 - 5;
+      t.rot = nx * 1.3;
+      t.skx = ny * 1.1; t.sky = -nx * 0.9;
+      t.sc = 1.035; t.h = 1;
+      t.gx = x * 100; t.gy = y * 100;
+      t.fx = nx * 46;
+      t.sx = -nx * 20; t.sy = 20 - ny * 10;
+      kick();
+    });
+    list.addEventListener('pointerout', function(e){
+      var el = shotOf(e); if (!el) return;
+      if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+      var st = items.get(el); if (!st) return;
+      var t = st.tgt;
+      t.tx = 0; t.ty = 0; t.rot = 0; t.skx = 0; t.sky = 0; t.sc = 1; t.h = 0; t.fx = 0; t.sx = 0; t.sy = 12;
+      kick();
+    });
+  })();
+
   // fringe divider — evenly spaced threads, matches packaging motif
   (function(){
     var svg = document.querySelector('.fringe');
@@ -133,18 +204,4 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function(es){
       thay = es[es.length - 1].isIntersecting; if (thay) kick(); else v.pause();
     }).observe(v);
-  })();
-
-  // Bộ quà tặng: rê chuột vào ảnh thì lần lượt hiện các màu, rời ra thì về màu đầu (như lưới ở trang Sản phẩm)
-  (function(){
-    var o = document.getElementById('qua-anh');
-    if (!o || !window.matchMedia('(hover: hover)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var MAU = ['cam-dao', 'xanh-la', 'xanh-da-troi'], nap = false, hen = 0;
-    function hien(k){ Array.prototype.forEach.call(o.children, function(i, n){ i.classList.toggle('ro', n === k); }); }
-    o.addEventListener('mouseenter', function(){
-      if (!nap){ nap = true; MAU.forEach(function(m){ var i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = 'assets/trang-chu/bo-qua-tang-01-' + m + '.webp'; o.appendChild(i); }); }
-      var k = 0;
-      (function buoc(){ hen = setTimeout(function(){ var n = (k + 1) % o.children.length, i = o.children[n]; if (i.complete && i.naturalWidth){ k = n; hien(k); } buoc(); }, k ? 1050 : 420); })();
-    });
-    o.addEventListener('mouseleave', function(){ clearTimeout(hen); hien(0); });
   })();

@@ -33,14 +33,14 @@ Visitors arrive mostly on phones. There is no cart or checkout: orders and enqui
 ## Brand Commitments
 - The logo (`assets/logo-black.webp`, `assets/logo-white.webp`) is a fixed asset.
 - The scroll-drawn sketch effect on the story page stays.
-- One ground colour (`#F1E8D6`), one link style (underlined text, no arrows, no button look), one heading scale, square flat photo frames; all in `css/chung.css`. Light theme only.
+- One ground colour (`#F1E8D6`), one link grammar (navigation and names: red text and red underline on hover, red underline alone for the current item; small links: bold text followed by a short red thread that a shuttle pulls longer on hover, no permanent underline; no arrows, no button look), one heading scale, square flat photo frames; all in `css/chung.css`. Light theme only.
 - Names: brand "Khăn Bông Lý Vinh"; towels capitalise the second word ("Khăn Thể thao", "Khăn Sợi sồi Modal").
 - Bulk orders are not mentioned on the three main pages until the owner decides how to handle them.
 - Voice: warm, respectful of craft and tradition, plain-spoken (current copy speaks of "chữ Tâm", patience and care).
 
 ## Evidence on Hand
 - Real photography and video: `assets/hero-v3*.mp4`, `assets/loom.webp`, `assets/kiluung-cutout.webp`, `assets/trang-chu/`, `assets/san-pham/`.
-- Gift set "Bộ Quà tặng 01": one box with khăn mặt 30 × 50, khăn thể thao 60 × 120 and khăn tắm 70 × 140 cm in the same colour, 4 colours. Its fibre composition has not been confirmed by the owner, so the site does not state it.
+- Gift set "Bộ Quà tặng 01": one box with khăn mặt 30 × 50, khăn thể thao 60 × 120 and khăn tắm 70 × 140 cm in the same colour, 4 colours. 100% cotton (confirmed by the owner, 29 Dec 2026).
 - Product facts: `cong-cu/san-pham.json` is the source for lines, models, sizes, weights, composition, colours and photos (from the Description file in the owner's product Drive folder). Only the handwoven line is handwoven; the other towels are not.
 - No testimonials, customer logos, certifications, prices or sales figures exist on the site. Do not invent them.
 

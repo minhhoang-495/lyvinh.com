@@ -61,6 +61,7 @@
 .kc-khan canvas{position:absolute;inset:0;width:100%;height:100%;}
 .kc-ket :focus-visible{outline-color:var(--accent);}
 .kc-ket .replay{margin-top:18px;}
+@media (hover:hover){.kc-ket .replay{margin-right:-38px;}}   /* bù đoạn chỉ còn ẩn, để chữ đứng giữa */
 
 @media (max-width:760px){
   .kc-anh::after,.kc-anh.a2::after{background:linear-gradient(rgba(27,19,14,.45) 0,rgba(27,19,14,.3) 30%,rgba(27,19,14,.94) 58%);}

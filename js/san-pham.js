@@ -114,7 +114,7 @@ function toiDong(id){
 QA('.dong', quyen).forEach(g => Q('.dais', g).addEventListener('click', () => { if (hep()) toiDong(Q('.nhan', g).hash.slice(1)); }));
 document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const a = e.target.closest('a[href^="#"]'); if (!a) return;
-  if (a.classList.contains('ke')){ e.preventDefault(); sangMau(a.dataset.ma); return; }
+  if (a.classList.contains('ke')){ e.preventDefault(); sangMau(a.dataset.ma, a.classList.contains('truoc') ? -1 : 1); return; }
   if (a.dataset.ma){ e.preventDefault(); const ma = a.dataset.ma, t = a.classList.contains('to') ? KHAN[ma].ben : a.dataset.khoa || null; mo(ma, a, {cs: t ? 0 : mauO[ma] || 0, khoa: t}); return; }
   if (khoi.some(s => '#' + s.id === a.hash)){ e.preventDefault(); toiDong(a.hash.slice(1)); if (a.classList.contains('nhay')) Q(a.hash + ' .khan').focus({preventScroll: true}); }
 }, true);
@@ -158,16 +158,18 @@ function chonMau(j){
 function dien(ma, j){
   const k = KHAN[ma]; dangMo = ma; danhSach = k.mau.map(m => m[0]).concat(k.ben, k.hang.flat().map(i => i[0]));
   Q('#cua-ten').textContent = k.ten; Q('.ten-chat', cua).textContent = k.chat; Q('.chat', cua).hidden = !k.chat;
-  const loi = Q('.mo-ta', cua), thoi = Q('.thoi', cua); loi.textContent = k.loi || (k.goi ? k.goi + '.' : ''); loi.hidden = !loi.textContent;
-  thoi.hidden = !k.link; if (k.link){ Q('span', thoi).textContent = k.link[0]; thoi.href = k.link[1]; }
-  Q('.cac-co', cua).replaceChildren(...k.co.map(([r, d, g, ten]) => { const o = document.createElement('div'), h = document.createElement('i'), t = document.createElement('b'); const z = ten ? .92 : 1.9; h.style.cssText = 'width:' + d * z + 'px;height:' + r * z + 'px'; t.textContent = ten || r + ' × ' + d + ' cm'; o.append(h, t); if (ten){ const c = document.createElement('em'); c.textContent = r + ' × ' + d + ' cm'; o.append(c); } if (g){ const n = document.createElement('em'); n.textContent = 'Nặng ' + g; o.append(n); } return o; }));
+  const loi = Q('.mo-ta', cua), chuyen = Q('.chuyen', cua); loi.textContent = k.loi || (k.goi ? k.goi + '.' : ''); loi.hidden = !loi.textContent;
+  chuyen.hidden = !k.link; if (k.link){ chuyen.textContent = k.link[0]; chuyen.href = k.link[1]; }
+  Q('.cac-co', cua).replaceChildren(...k.co.map(([r, d, g, ten]) => { const o = document.createElement('div'), h = document.createElement('i'), t = document.createElement('b'); const z = ten ? .92 : 1.9; h.style.cssText = '--w:' + d * z + ';--h:' + r * z; t.textContent = ten || r + ' × ' + d + ' cm'; o.append(h, t); if (ten){ const c = document.createElement('em'); c.textContent = r + ' × ' + d + ' cm'; o.append(c); } if (g){ const n = document.createElement('em'); n.textContent = 'Nặng ' + g; o.append(n); } return o; }));
   Q('.bang-mau', cua).replaceChildren(...k.mau.map((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'o'; b.title = m[1]; b.setAttribute('aria-label', m[1]); b.style.background = m[2]; b.addEventListener('click', () => chonMau(i)); return b; }));
   const nc = k.mau.length, hang = (L, tong) => { const h = document.createElement('div'); h.className = 'hang'; h.style.cssText = '--tong:' + tong.toFixed(2) + ';--so:' + L.length; h.append(...L); return h; };
   const chinh = nutAnh('', 0, .8, ' chinh'), ben = nutAnh(k.ben, nc, .86, ' phu'), ib = taoAnh(k.ben, k.ten + ', đủ ' + nc + ' màu'); ib.sizes = CO_HANG; ib.srcset = bo(k.ben); ib.src = THU + k.ben + '-nho.webp'; ben.append(ib);
   let j0 = nc; const R = k.hang.map(L => hang(L.map(([n, a]) => { const b = nutAnh(n, ++j0, a, ' phu'), i = taoAnh(n, ALT[n]); i.loading = 'lazy'; i.sizes = CO_HANG; i.srcset = bo(n); i.src = THU + n + '-nho.webp'; b.append(i); return b; }), L.reduce((v, i) => v + i[1], 0)));
-  // mẫu đứng kế trong danh sách; trên điện thoại hai link này nhắc lại sau ảnh cuối
-  const sau = THU_TU[(THU_TU.indexOf(ma) + 1) % THU_TU.length], ke = Q('.tiep .ke', cua); ke.dataset.ma = sau; ke.setAttribute('href', DAU_HASH + sau); ke.replaceChildren('Xem tiếp: ', Object.assign(document.createElement('b'), {textContent: KHAN[sau].ten}));
-  const cuoi = Q('.tiep', cua).cloneNode(true); cuoi.classList.add('cuoi-dt');
+  // mẫu đứng trước và mẫu đứng sau: ảnh thật của khăn kèm mũi nhọn chỉ hướng, tới cuối danh sách thì vòng lại
+  const N = THU_TU.length, vt = THU_TU.indexOf(ma);
+  [['.truoc', THU_TU[(vt + N - 1) % N], 'Mẫu trước: '], ['.sau', THU_TU[(vt + 1) % N], 'Mẫu sau: ']].forEach(([c, m, chu]) => { const a = Q('.ke' + c, cua), n = KHAN[m].mau[0][0], i = taoAnh(n); i.src = THU + n + '-nho.webp'; a.dataset.ma = m; a.setAttribute('href', DAU_HASH + m); a.setAttribute('aria-label', chu + KHAN[m].ten); a.title = KHAN[m].ten; Q('.o-ke', a).replaceChildren(i); });
+  // trên điện thoại, link hỏi mua và hai nút này nhắc lại sau ảnh cuối
+  const cuoi = document.createElement('div'); cuoi.className = 'cuoi-dt'; cuoi.append(Q('.hoi', cua).cloneNode(true), Q('.ke-mau', cua).cloneNode(true));
   kho.replaceChildren(hang([chinh, ben], 1.66), ...R, cuoi); chonMau(j);
   // ảnh nào tải chậm thì hiện dần lên, không bật ra đột ngột
   QA('.phu .hinh', kho).forEach(i => { if (i.complete && i.naturalWidth) return; i.style.opacity = 0; const h = () => { i.style.opacity = ''; }; i.addEventListener('load', h, {once: true}); i.addEventListener('error', h, {once: true}); });
@@ -180,15 +182,17 @@ function mo(ma, el, {cs: j = 0, khoa = null, lichSu = true} = {}){
   [man, cua].forEach(e => { e.classList.remove('dong-lai'); e.classList.toggle('ngay', ngay); e.hidden = false; }); cua.scrollTop = 0; nen.forEach(e => { e.inert = true; });
   if (lichSu) history.pushState({lv: 'mau', ma}, '', DAU_HASH + ma); document.title = KHAN[ma].ten + ' — Khăn Bông Lý Vinh';
   setTimeout(() => { if (dangMo === ma && don.hidden) (ngay ? cua : Q('.thoat', cua)).focus({preventScroll: true}); }, 60);
-  if (KHAN[ma].link && window.lvThoi && !im()) setTimeout(() => { if (dangMo === ma) window.lvThoi(Q('.thoi', cua)); }, 1100);
 }
-// sang thẳng mẫu kế: chữ và ảnh cũ mờ đi, mẫu mới hiện ra tại chỗ; nút Quay lại vẫn đóng cửa sổ như cũ
+// sang thẳng mẫu trước hoặc mẫu sau: khăn cũ trôi đi, khăn mới trôi vào từ phía vừa bấm; nút Quay lại vẫn đóng cửa sổ như cũ
 let dangSang = false;
-function sangMau(ma){
-  if (!dangMo || dangDong || dangSang || !KHAN[ma]) return; dangSang = true; const T = Q('.cua-trong', cua);
-  const thay = () => { dien(ma, 0); cua.scrollTop = 0; khoaNguon = null; nguon = Q('.khan[data-ma="' + ma + '"]', document.getElementById(khoiCua(ma))); history.replaceState(history.state && history.state.lv ? {lv: 'mau', ma} : null, '', DAU_HASH + ma); document.title = KHAN[ma].ten + ' — Khăn Bông Lý Vinh'; cua.focus({preventScroll: true}); dangSang = false; };
-  if (im() || !T.animate){ thay(); return; }
-  T.animate([{opacity: 1}, {opacity: 0}], {duration: 180, easing: 'ease-in', fill: 'forwards'}).onfinish = e => { thay(); e.target.cancel(); T.animate([{opacity: 0}, {opacity: 1}], {duration: 420, easing: 'cubic-bezier(.16,1,.3,1)'}); };
+function sangMau(ma, huong){
+  if (!dangMo || dangDong || dangSang || !KHAN[ma]) return; dangSang = true;
+  const P = [...QA('.cua-chu > :not(.hieu):not(.ke-mau)', cua), kho], x = 36 * huong, nut = document.activeElement && document.activeElement.classList.contains('ke');
+  const thay = () => { dien(ma, 0); cua.scrollTop = 0; khoaNguon = null; nguon = Q('.khan[data-ma="' + ma + '"]', document.getElementById(khoiCua(ma))); history.replaceState(history.state && history.state.lv ? {lv: 'mau', ma} : null, '', DAU_HASH + ma); document.title = KHAN[ma].ten + ' — Khăn Bông Lý Vinh';
+    (nut && !hep() ? Q('.cua-chu .ke' + (huong < 0 ? '.truoc' : '.sau'), cua) : cua).focus({preventScroll: true}); dangSang = false; };
+  if (im() || !cua.animate){ thay(); return; }
+  Promise.all(P.map(e => e.animate([{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateX(' + -x + 'px)'}], {duration: 170, easing: 'ease-in', fill: 'forwards'}).finished)).then(A => {
+    thay(); A.forEach(a => a.cancel()); P.forEach(e => e.animate([{opacity: 0, transform: 'translateX(' + x + 'px)'}, {opacity: 1, transform: 'none'}], {duration: 460, easing: 'cubic-bezier(.16,1,.3,1)'})); });
 }
 const khoiCua = ma => khoi.find(s => Q('.khan[data-ma="' + ma + '"]', s)).id;
 function xongDong(){ dangDong = false; [man, cua].forEach(e => { e.hidden = true; e.classList.remove('dong-lai'); }); kho.replaceChildren(); document.documentElement.style.overflow = ''; goc.style.paddingRight = ''; nen.forEach(e => { e.inert = false; }); dangMo = null; if (nguon) nguon.focus({preventScroll: true}); }
@@ -243,7 +247,7 @@ function thaKeo(e){
 }
 don.addEventListener('pointerup', thaKeo); don.addEventListener('pointercancel', thaKeo);
 Q('.lui', don).addEventListener('click', () => sang(-1)); Q('.toi', don).addEventListener('click', () => sang(1)); Q('.thoat', don).addEventListener('click', yeuCauDongDon);
-addEventListener('keydown', e => { if (d >= 0){ if (e.key === 'ArrowRight') sang(1); else if (e.key === 'ArrowLeft') sang(-1); else if (e.key === 'Escape'){ if (phong) thuNho(); else yeuCauDongDon(); } } else if (e.key === 'Escape') yeuCauDong(); });
+addEventListener('keydown', e => { if (d >= 0){ if (e.key === 'ArrowRight') sang(1); else if (e.key === 'ArrowLeft') sang(-1); else if (e.key === 'Escape'){ if (phong) thuNho(); else yeuCauDongDon(); } } else if (e.key === 'Escape') yeuCauDong(); else if (dangMo && !dangDong && !e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')){ const t = e.key === 'ArrowLeft', a = Q('.cua-chu .ke' + (t ? '.truoc' : '.sau'), cua); sangMau(a.dataset.ma, t ? -1 : 1); } });
 
 /* ---------- đường dẫn và nút Quay lại ---------- */
 addEventListener('popstate', () => {

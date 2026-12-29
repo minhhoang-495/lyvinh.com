@@ -24,7 +24,7 @@ python3 -m http.server 8000
 
 ## Trang Sản phẩm
 
-`san-pham.html`, `js/san-pham-du-lieu.js` và menu các dòng khăn ở đầu các trang và hàng nhãn cuối trang chủ được viết ra từ
+`san-pham.html`, `js/san-pham-du-lieu.js` và menu các dòng khăn ở đầu các trang được viết ra từ
 danh sách trong `cong-cu/san-pham.json`. Muốn thêm hoặc sửa mẫu khăn: sửa tệp đó rồi chạy
 
 ```bash
@@ -43,7 +43,11 @@ Tất cả nằm trong `css/chung.css`, sửa một chỗ là mọi trang đổi
 
 - Nền be `#F1E8D6`, nâu `#3A2A20`, chân trang `#2A1D15`, đỏ gạch `#9C4038` (trên nền tối dùng `#EDAEA4`).
 - Ba cỡ tiêu đề `--h1`, `--h2`, `--h3`, đều đậm 600. Riêng tên thương hiệu ở đầu trang chủ đậm 800.
-- Link là chữ có gạch chân mảnh. Gạch chỉ khâu (nét đứt) nghĩa là "đang ở đây", không phải link.
+- Thanh đầu trang, menu, tên dòng khăn, tên mẫu khăn: rê chuột thì chữ đỏ và gạch chân đỏ; mục đang xem thì chỉ gạch chân đỏ.
+- Link nhỏ (`.link-arrow`): chữ đậm và một đoạn chỉ đỏ ngắn theo sau, không gạch chân; rê chuột thì con thoi (`assets/con-thoi-2.svg`) kéo chỉ dài ra.
+- Link trong câu chữ (`.ln`): chữ đỏ đậm, rê chuột mới có gạch chân.
+- Hai link lớn khép lại trang chủ và trang Sản phẩm (`.hai-loi`): hai tấm ảnh thật, mỗi tấm một câu.
+- Nút sang mẫu trước, mẫu sau trong cửa sổ khăn (`.ke-mau`): ảnh khăn kèm mũi nhọn, không có chữ.
 - Ảnh khăn đặt trong khung vuông, phẳng, không bo góc, không đổ bóng.
 - Tên khăn viết hoa chữ thứ hai: Khăn Thể thao, Khăn Dí hoa, Khăn Sợi sồi Modal. Thương hiệu: Khăn Bông Lý Vinh.
 

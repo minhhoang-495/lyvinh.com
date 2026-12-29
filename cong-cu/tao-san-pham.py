@@ -5,7 +5,7 @@
 
 Đọc  cong-cu/san-pham.json      danh sách dòng khăn, mẫu, màu, cỡ, ảnh
      cong-cu/san-pham.mau.html  khung trang
-Viết san-pham.html, js/san-pham-du-lieu.js, menu dòng khăn ở mọi trang và hàng nhãn cuối trang chủ
+Viết san-pham.html, js/san-pham-du-lieu.js và menu dòng khăn ở mọi trang
 
 Trong san-pham.json:
   dong[]         id, ten, mo (câu giới thiệu), rong (bề rộng ở đầu trang), link [chữ, đường dẫn] nếu có
@@ -40,7 +40,6 @@ def co_chu(k):
     return ' và '.join(f'{r} × {d}' for r, d, _ in k['co']) + f' cm, {len(k["mau"])} màu'
 
 CU = {'thu-cong': 'ki-lung', 'the-thao': 'khan-lau-dau'}  # đường dẫn cũ vẫn chạy
-KET = '\n<p class="ket">Ưng mẫu nào, bạn nhắn cho chúng tôi ở trang <a class="ln" href="dat-hang.html">Đặt hàng</a>. Còn muốn biết khăn được dệt ra sao thì ghé <a class="ln" href="cau-chuyen.html">Câu chuyện</a>.</p>'
 CO_O = '(max-width:760px) 46vw, (max-width:1080px) 25vw, 18vw'
 CO_LON = '(max-width:760px) 100vw, 35vw'
 dai = []; dong = []; loi = []; menu = []; n = 0
@@ -58,10 +57,9 @@ for i, g in enumerate(D['dong']):
             O.append(f'<a class="khan" href="#{MAU}{k["ma"]}" data-ma="{k["ma"]}" data-khoa="{t}" aria-label="{e(k["ten"])}, xem ảnh khi mở ra"><span class="khung">{anh(t, CO_O, k["ten"] + " khi mở ra", " ro", True)}</span></a>')
     k0 = g['khan'][0]
     neo = f'<span class="neo" id="{CU[g["id"]]}"></span>' if g['id'] in CU else ''
-    link = f'<a class="link-arrow thoi" href="{g["link"][1]}"><span>{e(g["link"][0])}</span><i aria-hidden="true"></i></a>' if g.get('link') else ''
-    ket = KET if g is D['dong'][-1] else ''
+    link = f'<a class="link-arrow" href="{g["link"][1]}">{e(g["link"][0])}</a>' if g.get('link') else ''
     dong.append(f'<section id="{g["id"]}" class="khoi" data-dau="{k0["ma"]}">{neo}\n<div class="dau"><h2>{ten_dong(g["ten"])}</h2><p>{e(g["mo"])}</p>{link}</div>\n'
-        f'<a class="to-nho" href="#{MAU}{k0["ma"]}" data-ma="{k0["ma"]}" data-khoa="{k0["ben"]}" aria-label="Các màu của {e(k0["ten"])}">{anh(k0["ben"], "100vw")}</a>\n<div class="bay">\n' + '\n'.join(O) + f'\n</div>{ket}\n</section>')
+        f'<a class="to-nho" href="#{MAU}{k0["ma"]}" data-ma="{k0["ma"]}" data-khoa="{k0["ben"]}" aria-label="Các màu của {e(k0["ten"])}">{anh(k0["ben"], "100vw")}</a>\n<div class="bay">\n' + '\n'.join(O) + '\n</div>\n</section>')
     loi.append(f'<a href="#{g["id"]}">{ten_dong(g["ten"])}</a>')
     menu.append(f'<li><a href="{{}}#{g["id"]}"><span>{ten_dong(g["ten"])}</span></a></li>')
 
@@ -92,8 +90,5 @@ for f in ('index.html', 'cau-chuyen.html', 'dat-hang.html', 'chinh-sach-bao-mat.
     assert s.count(a) == s.count(b) == 1, f
     i, j = s.index(a) + len(a), s.index(b)
     s = s[:i] + khoi_menu('san-pham.html') + s[j:]
-    if f == 'index.html':  # hàng nhãn các dòng khăn ở cuối trang chủ
-        a, b = '<!-- dong -->', '<!-- /dong -->'; i, j = s.index(a) + len(a), s.index(b)
-        s = s[:i] + '<div class="nhan-dong">' + ''.join(f'<a class="nhan" style="--i:{n}" href="san-pham.html#{g["id"]}"><b>{ten_dong(g["ten"])}</b></a>' for n, g in enumerate(D['dong'])) + '</div>' + s[j:]
     open(os.path.join(GOC, f), 'w', encoding='utf-8').write(s)
 print('Đã dựng san-pham.html:', len(T) // 1024, 'KB,', len(KH), 'mẫu khăn; dữ liệu', len(js) // 1024, 'KB')
