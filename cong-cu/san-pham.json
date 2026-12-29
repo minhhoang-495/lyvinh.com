@@ -1219,7 +1219,7 @@
   {
    "id": "qua-tang",
    "ten": "Bộ Quà tặng",
-   "mo": "Khăn mặt, khăn thể thao và khăn tắm cùng một màu, xếp sẵn trong hộp để biếu tặng.",
+   "mo": "Khăn Mặt, Khăn Thể thao và Khăn Tắm cùng một màu, xếp sẵn trong hộp để biếu tặng.",
    "rong": 4,
    "khan": [
     {
@@ -1230,19 +1230,19 @@
        30,
        50,
        "",
-       "Khăn mặt"
+       "Khăn Mặt"
       ],
       [
        60,
        120,
        "",
-       "Khăn thể thao"
+       "Khăn Thể thao"
       ],
       [
        70,
        140,
        "",
-       "Khăn tắm"
+       "Khăn Tắm"
       ]
      ],
      "chat": "",
@@ -2607,12 +2607,12 @@
   "vai-bo-qua-tang-01": 340
  },
  "alt": {
-  "khan-ki-lung-2": "Hai khăn kì lưng sọc xanh và sọc hồng trải ra",
-  "khan-ki-lung-3": "Chồng khăn kì lưng gấp gọn, thấy rõ tua ở đầu khăn",
-  "khan-ki-lung-4": "Khăn kì lưng sọc xanh dương mở ra, hẹp và dài",
+  "khan-ki-lung-2": "Hai Khăn Kì lưng sọc xanh và sọc hồng trải ra",
+  "khan-ki-lung-3": "Chồng Khăn Kì lưng gấp gọn, thấy rõ tua ở đầu khăn",
+  "khan-ki-lung-4": "Khăn Kì lưng sọc xanh dương mở ra, hẹp và dài",
   "khan-ki-lung-5": "Cận cảnh mặt vải dệt và các sọc bốn màu",
-  "khan-ki-lung-6": "Khăn kì lưng sọc nâu và sọc xanh lá thắt nơ vải thô",
-  "khan-ki-lung-7": "Khăn kì lưng trong bao bì",
+  "khan-ki-lung-6": "Khăn Kì lưng sọc nâu và sọc xanh lá thắt nơ vải thô",
+  "khan-ki-lung-7": "Khăn Kì lưng trong bao bì",
   "khan-hoa-2": "Cận cảnh vòng sợi bông và hoa nổi trên bốn màu khăn",
   "khan-hoa-3": "Bốn màu khăn xếp chéo nhau, chữ Lyvinh dệt ở mép",
   "khan-hoa-4": "Bốn màu khăn gấp chồng lên nhau, nhìn gần",
@@ -2650,8 +2650,8 @@
   "khan-ban-do-3": "Cận cảnh mặt khăn và thẻ giới thiệu",
   "khan-con-de-2": "Bốn màu khăn trong bao bì Lyvinh",
   "khan-the-thao-2": "Sáu màu khăn gấp chồng, chiếc xanh dương vắt trên cùng",
-  "khan-tam-2": "Ba màu khăn tắm cuộn lại, viền dệt ô vuông trắng",
-  "khan-tre-em-2": "Bốn màu khăn trẻ em ghép thành hình vuông, mép viền chỉ đen trắng",
+  "khan-tam-2": "Ba màu Khăn Tắm cuộn lại, viền dệt ô vuông trắng",
+  "khan-tre-em-2": "Bốn màu Khăn Trẻ em ghép thành hình vuông, mép viền chỉ đen trắng",
   "tham-lau-chan-2": "Các màu thảm xếp lớp, viền dệt răng cưa"
  }
 }
