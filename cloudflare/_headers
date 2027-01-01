@@ -22,3 +22,17 @@
 # Biểu tượng và ảnh chia sẻ hay bị thay tại chỗ: chỉ nhớ 1 giờ
 /icons/*
   Cache-Control: public, max-age=3600, must-revalidate
+
+# Trang quản trị sản phẩm: gọi được GitHub, xem được ảnh vừa chọn trên máy (blob:) và nhúng khung xem thử
+# của chính mình. Dấu "!" gỡ giá trị đặt ở khối /* phía trên trước khi đặt giá trị mới.
+/quan-tri*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: https://raw.githubusercontent.com; font-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+# Trang quản trị hỏi tệp này để biết bản mới đã lên web chưa
+/phien-ban.json
+  Cache-Control: no-store

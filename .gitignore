@@ -19,3 +19,7 @@ dist/
 
 # Cấu hình máy chủ nhận lời nhắn (chứa mật khẩu CSDL), không bao giờ đưa lên repo
 may-chu-vn/lyvinh-app/config.php
+
+# Do build.sh dựng ra từ cong-cu/san-pham.json, không sửa tay
+/san-pham.html
+/js/san-pham-du-lieu.js

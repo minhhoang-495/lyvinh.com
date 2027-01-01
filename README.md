@@ -7,7 +7,8 @@ tại làng nghề Phùng Xá (Mỹ Đức, nay là xã Hồng Sơn, Hà Nội).
 
 ```
 index.html        Trang chủ
-san-pham.html     Sản phẩm
+san-pham.html     Sản phẩm (không có trong repo, build.sh dựng ra từ danh sách khăn)
+quan-tri.html     Trang quản trị sản phẩm, mở ở /quan-tri
 cau-chuyen.html   Câu chuyện nghề dệt, có hiệu ứng vẽ tay theo cuộn chuột
 assets/           Ảnh, video, và ba hình sketch dùng cho hiệu ứng
 doanh-nghiep.html Dành cho doanh nghiệp: ba nhóm khách, biểu mẫu nhận báo giá
@@ -16,24 +17,23 @@ css/chung.css     Màu, cỡ tiêu đề, link, thanh đầu trang, chân trang:
 cloudflare/       Tiêu đề bảo mật và chuyển hướng link cũ trên Cloudflare (build.sh chép vào dist/)
 ```
 
-Trang web tĩnh thuần, không cần build, không cần máy chủ. Mở thẳng `index.html`
-bằng trình duyệt là xem được, hoặc chạy một máy chủ tạm:
+Trang web tĩnh. Muốn xem trên máy thì dựng thư mục `dist/` (cần Node 22 trở lên) rồi chạy một máy chủ tạm:
 
 ```bash
-python3 -m http.server 8000
+sh build.sh
+python3 -m http.server 8000 -d dist
 ```
 
 ## Trang Sản phẩm
 
-`san-pham.html`, `js/san-pham-du-lieu.js` và menu các dòng khăn ở đầu các trang được viết ra từ
-danh sách trong `cong-cu/san-pham.json`. Muốn thêm hoặc sửa mẫu khăn: sửa tệp đó rồi chạy
+Thêm, sửa, sắp xếp mẫu khăn và ảnh: dùng trang quản trị `/quan-tri`, cách dùng ở `cong-cu/HUONG-DAN-QUAN-TRI.md`.
 
-```bash
-python3 cong-cu/tao-san-pham.py
-```
+Trang quản trị ghi vào `cong-cu/san-pham.json` và `assets/san-pham/`. Lúc đăng web, `build.sh` gọi `cong-cu/dung.mjs`
+để dựng `san-pham.html`, `js/san-pham-du-lieu.js` và menu các dòng khăn từ danh sách đó. Danh sách có lỗi hoặc thiếu ảnh
+thì lệnh dừng lại, web giữ nguyên bản đang chạy. Ý nghĩa từng ô trong danh sách ghi ở đầu `js/dung-san-pham.mjs`.
 
 Khung trang nằm ở `cong-cu/san-pham.mau.html`, kiểu dáng ở `css/san-pham.css`, phần chuyển động
-ở `js/san-pham.js`. Mỗi ảnh khăn có ba cỡ trong `assets/san-pham/` (`ten.webp`, `ten-vua.webp`,
+ở `js/san-pham.js`. Mã dựng trang ở `js/dung-san-pham.mjs`, dùng chung cho lúc đăng web và lúc xem thử trong trang quản trị. Mỗi ảnh khăn có ba cỡ trong `assets/san-pham/` (`ten.webp`, `ten-vua.webp`,
 `ten-nho.webp`); đổi ảnh thì đổi cả tên tệp vì trình duyệt nhớ ảnh cả năm.
 
 Mỗi mẫu có đường dẫn riêng để gửi cho khách, ví dụ `san-pham.html#mau-khan-hoa`.
