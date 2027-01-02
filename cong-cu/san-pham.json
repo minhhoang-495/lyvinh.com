@@ -26,7 +26,7 @@
      ["khan-ki-lung-6",1.051],
      ["khan-ki-lung-7",1.214]
     ],
-    "vai": "vai-khan-ki-lung",
+    "vai": "vai-khan-ki-lung-mych77hs0",
     "them": ["khan-ki-lung-4"],
     "loi": "Khăn dệt tay bằng sợi gai, trên khung cửi xưa do Lý Vinh phục dựng. Khổ khăn hẹp mà dài, cầm hai đầu là kì được cả lưng.",
     "link": ["Câu chuyện nghề dệt","cau-chuyen.html"]
@@ -54,10 +54,9 @@
     "khac": [
      ["khan-hoa-2",1.041],
      ["khan-hoa-3",0.78],
-     ["khan-hoa-4",1.057],
-     ["khan-hoa-5",0.8]
+     ["khan-hoa-4",1.057]
     ],
-    "vai": "vai-khan-hoa"
+    "vai": "vai-khan-hoa-mychagfq1"
    },
    {
     "ma": "khan-di-hoa",
@@ -65,8 +64,8 @@
     "co": [[30,50,"70 g"]],
     "chat": "100% cotton, thân thiện với mọi làn da",
     "mau": [
-     {"ten":"Xanh dương","anh":"khan-di-hoa-xanh-duong","nen":"#669DD3"},
      {"ten":"Hồng","anh":"khan-di-hoa-hong","nen":"#F77D87"},
+     {"ten":"Xanh dương","anh":"khan-di-hoa-xanh-duong","nen":"#669DD3"},
      {"ten":"Xanh lá","anh":"khan-di-hoa-xanh-la","nen":"#A7C056"},
      {"ten":"Kem","anh":"khan-di-hoa-kem","nen":"#F8E2B3"},
      {"ten":"Be","anh":"khan-di-hoa-be","nen":"#D9AD8A"}
@@ -74,10 +73,10 @@
     "ben": "khan-di-hoa-1",
     "khac": [
      ["khan-di-hoa-2",1.501],
-     ["khan-di-hoa-3",0.856],
-     ["khan-di-hoa-4",0.78]
+     ["khan-di-hoa-4",0.78],
+     ["khan-di-hoa-mychgy5j3",1]
     ],
-    "vai": "vai-khan-di-hoa",
+    "vai": "vai-khan-di-hoa-mychfszp2",
     "goi": "Viền dệt cành lá"
    },
    {
@@ -92,12 +91,12 @@
      {"ten":"Vàng","anh":"khan-hoa-dao-vang","nen":"#EFD49F"},
      {"ten":"Nâu nhạt","anh":"khan-hoa-dao-nau-nhat","nen":"#D4A36A"}
     ],
-    "ben": "khan-hoa-dao-1",
     "khac": [
      ["khan-hoa-dao-2",0.895],
      ["khan-hoa-dao-3",0.833]
     ],
-    "vai": "vai-khan-hoa-dao"
+    "vai": "vai-khan-hoa-dao-mydtys7a0",
+    "ben": "khan-hoa-dao-mydu7icx2"
    },
    {
     "ma": "khan-hoa-lan",
@@ -105,15 +104,15 @@
     "co": [[30,50,"66 g"]],
     "chat": "100% cotton, thân thiện với mọi làn da",
     "mau": [
-     {"ten":"Xanh dương","anh":"khan-hoa-lan-xanh-duong","nen":"linear-gradient(90deg,#7FAEE0 50%,#046EBC 50%)"},
      {"ten":"Nâu","anh":"khan-hoa-lan-nau","nen":"linear-gradient(90deg,#F6CD8F 50%,#B56E41 50%)"},
+     {"ten":"Xanh dương","anh":"khan-hoa-lan-xanh-duong","nen":"linear-gradient(90deg,#7FAEE0 50%,#046EBC 50%)"},
      {"ten":"Xanh rêu","anh":"khan-hoa-lan-xanh-reu","nen":"linear-gradient(90deg,#CDD7CB 50%,#506D55 50%)"}
     ],
     "ben": "khan-hoa-lan-1",
     "khac": [
-     ["khan-hoa-lan-2",0.8]
+     ["khan-hoa-lan-mydum8wp3",0.666]
     ],
-    "vai": "vai-khan-hoa-lan"
+    "vai": "vai-khan-hoa-lan-mydumipd4"
    },
    {
     "ma": "khan-hoa-lon",
@@ -121,18 +120,18 @@
     "co": [[28,48,"60 g"]],
     "chat": "100% cotton, thân thiện với mọi làn da",
     "mau": [
-     {"ten":"Hồng","anh":"khan-hoa-lon-hong","nen":"linear-gradient(90deg,#E48597 50%,#8C3F47 50%)"},
      {"ten":"Xanh lá","anh":"khan-hoa-lon-xanh-la","nen":"linear-gradient(90deg,#C2DBC1 50%,#268D6C 50%)"},
+     {"ten":"Hồng","anh":"khan-hoa-lon-hong","nen":"linear-gradient(90deg,#E48597 50%,#8C3F47 50%)"},
      {"ten":"Xanh dương","anh":"khan-hoa-lon-xanh-duong","nen":"linear-gradient(90deg,#3A7EBC 50%,#105492 50%)"},
      {"ten":"Nâu","anh":"khan-hoa-lon-nau","nen":"linear-gradient(90deg,#EAB36B 50%,#B2682F 50%)"}
     ],
-    "ben": "khan-hoa-lon-1",
     "khac": [
-     ["khan-hoa-lon-2",0.826],
      ["khan-hoa-lon-3",1.212],
-     ["khan-hoa-lon-4",0.861]
+     ["khan-hoa-lon-myduqfl3b",1],
+     ["khan-hoa-lon-myduqnhtc",0.8]
     ],
-    "vai": "vai-khan-hoa-lon"
+    "vai": "vai-khan-hoa-lon-mydus801e",
+    "ben": "khan-hoa-lon-mydupm96a"
    },
    {
     "ma": "khan-co-hoa",
@@ -140,16 +139,17 @@
     "co": [[28,48,"62 g"]],
     "chat": "100% cotton, thân thiện với mọi làn da",
     "mau": [
-     {"ten":"Hồng","anh":"khan-co-hoa-hong","nen":"linear-gradient(90deg,#EAB4BE 50%,#EA4D6E 50%)"},
-     {"ten":"Xanh lá","anh":"khan-co-hoa-xanh-la","nen":"linear-gradient(90deg,#92D285 50%,#0A984F 50%)"},
      {"ten":"Xanh dương","anh":"khan-co-hoa-xanh-duong","nen":"linear-gradient(90deg,#468CCD 50%,#0552A2 50%)"},
+     {"ten":"Xanh lá","anh":"khan-co-hoa-xanh-la","nen":"linear-gradient(90deg,#92D285 50%,#0A984F 50%)"},
+     {"ten":"Hồng","anh":"khan-co-hoa-hong","nen":"linear-gradient(90deg,#EAB4BE 50%,#EA4D6E 50%)"},
      {"ten":"Nâu","anh":"khan-co-hoa-nau","nen":"linear-gradient(90deg,#E1AC6B 50%,#844C2F 50%)"}
     ],
-    "ben": "khan-co-hoa-1",
     "khac": [
-     ["khan-co-hoa-2",0.8]
+     ["khan-co-hoa-mydv5ndzl",0.8],
+     ["khan-co-hoa-mydv5qyqm",1]
     ],
-    "vai": "vai-khan-co-hoa"
+    "vai": "vai-khan-co-hoa-mydutr8uf",
+    "ben": "khan-co-hoa-mydv5770i"
    },
    {
     "ma": "khan-ke-di",
@@ -157,21 +157,20 @@
     "co": [[30,50,"63 g"]],
     "chat": "100% cotton, thân thiện với mọi làn da",
     "mau": [
+     {"ten":"Trắng","anh":"khan-ke-di-trang","nen":"#EBF1E7"},
      {"ten":"Be","anh":"khan-ke-di-be","nen":"#EFC9A0"},
+     {"ten":"Xanh cốm","anh":"khan-ke-di-xanh-com","nen":"#E5EBC8"},
      {"ten":"Hồng","anh":"khan-ke-di-hong","nen":"#F3D0D1"},
      {"ten":"Vàng","anh":"khan-ke-di-vang","nen":"#FBDE95"},
-     {"ten":"Xanh cốm","anh":"khan-ke-di-xanh-com","nen":"#E5EBC8"},
-     {"ten":"Trắng","anh":"khan-ke-di-trang","nen":"#EBF1E7"},
      {"ten":"Xanh da trời","anh":"khan-ke-di-xanh-da-troi","nen":"#A1DCE8"}
     ],
-    "ben": "khan-ke-di-1",
     "khac": [
-     ["khan-ke-di-2",0.8],
-     ["khan-ke-di-3",1.17],
-     ["khan-ke-di-4",0.78]
+     ["khan-ke-di-mydvlu7dr",0.8],
+     ["khan-ke-di-mydvm3o9s",1],
+     ["khan-ke-di-mydvmcout",0.666]
     ],
-    "vai": "vai-khan-ke-di",
-    "goi": "Đường kẻ nét đứt"
+    "vai": "vai-khan-ke-di-mydvp4v5v",
+    "ben": "khan-ke-di-mydvkft5n"
    },
    {
     "ma": "khan-di-xuong-ca",
@@ -184,13 +183,13 @@
      {"ten":"Trắng","anh":"khan-di-xuong-ca-trang","nen":"#E5E9DF"},
      {"ten":"Nâu","anh":"khan-di-xuong-ca-nau","nen":"#D1966A"}
     ],
-    "ben": "khan-di-xuong-ca-1",
     "khac": [
-     ["khan-di-xuong-ca-2",0.8],
-     ["khan-di-xuong-ca-3",1.049]
+     ["khan-di-xuong-ca-mydvxzhc12",0.8],
+     ["khan-di-xuong-ca-mydvx89hz",1]
     ],
-    "vai": "vai-khan-di-xuong-ca",
-    "goi": "Đường kẻ xương cá"
+    "vai": "vai-khan-di-xuong-ca-mydvz0rt13",
+    "goi": "Đường kẻ xương cá",
+    "ben": "khan-di-xuong-ca-mydvxrpn11"
    },
    {
     "ma": "khan-di-tram",
@@ -207,15 +206,13 @@
      {"ten":"Xanh tím","anh":"khan-di-tram-xanh-tim","nen":"#828BA4"},
      {"ten":"Xanh dương","anh":"khan-di-tram-xanh-duong","nen":"#185B97"}
     ],
-    "ben": "khan-di-tram-1",
     "khac": [
-     ["khan-di-tram-2",1.501],
-     ["khan-di-tram-3",1.501],
-     ["khan-di-tram-4",1.042],
-     ["khan-di-tram-5",1.042]
+     ["khan-di-tram-mydwfrp916",1.501],
+     ["khan-di-tram-mydwfy8q17",1.501],
+     ["khan-di-tram-mydwksy619",0.8]
     ],
-    "vai": "vai-khan-di-tram",
-    "goi": "Viền dệt ô trám"
+    "vai": "vai-khan-di-tram-mydwmgj21b",
+    "ben": "khan-di-tram-mydwfk4l15"
    },
    {
     "ma": "mau-212",
@@ -496,7 +493,6 @@
   "khan-hoa-2": [1400,1345,900,600,"day"],
   "khan-hoa-3": [867,1300,600,400,"day"],
   "khan-hoa-4": [1400,1324,900,600,"day"],
-  "khan-hoa-5": [1120,1400,720,480,"day"],
   "khan-di-hoa-xanh-duong": [1067,1400,686,457,"",5.7],
   "khan-di-hoa-hong": [1038,1400,667,445,""],
   "khan-di-hoa-xanh-la": [1022,1400,657,438,"",5.4],
@@ -504,52 +500,37 @@
   "khan-di-hoa-be": [1055,1400,678,452,"",6.3],
   "khan-di-hoa-1": [1204,1400,774,516,"day"],
   "khan-di-hoa-2": [1400,933,900,600,"day"],
-  "khan-di-hoa-3": [1199,1400,771,514,"day"],
   "khan-di-hoa-4": [867,1300,600,400,"day"],
   "khan-hoa-dao-hong": [1400,1341,900,600,"",8],
   "khan-hoa-dao-xanh-ngoc": [1400,1262,900,600,""],
   "khan-hoa-dao-xanh-la": [1400,1305,900,600,"",6.6],
   "khan-hoa-dao-vang": [1400,1395,900,600,"",7.4],
   "khan-hoa-dao-nau-nhat": [1400,1383,900,600,"",7.1],
-  "khan-hoa-dao-1": [1203,1400,773,516,"day"],
   "khan-hoa-dao-2": [1253,1400,806,537,"day"],
   "khan-hoa-dao-3": [1166,1400,750,500,"day"],
   "khan-hoa-lan-xanh-duong": [894,1400,575,383,""],
   "khan-hoa-lan-nau": [918,1400,590,393,"",5.9],
   "khan-hoa-lan-xanh-reu": [946,1400,608,405,"",6.3],
   "khan-hoa-lan-1": [1204,1400,774,516,"day"],
-  "khan-hoa-lan-2": [1120,1400,720,480,"day"],
   "khan-hoa-lon-hong": [945,1400,608,405,"",5.5],
   "khan-hoa-lon-xanh-la": [930,1400,598,399,""],
   "khan-hoa-lon-xanh-duong": [928,1400,597,398,"",5.3],
   "khan-hoa-lon-nau": [967,1400,622,414,"",5.6],
-  "khan-hoa-lon-1": [1204,1400,774,516,"day"],
-  "khan-hoa-lon-2": [1156,1400,743,495,"day"],
   "khan-hoa-lon-3": [1400,1155,900,600,"day"],
-  "khan-hoa-lon-4": [1205,1400,775,516,"day"],
   "khan-co-hoa-hong": [1400,1312,900,600,""],
   "khan-co-hoa-xanh-la": [1400,1365,900,600,"",5.6],
   "khan-co-hoa-xanh-duong": [1400,1314,900,600,""],
   "khan-co-hoa-nau": [1400,1364,900,600,"",6.5],
-  "khan-co-hoa-1": [1204,1400,774,516,"day"],
-  "khan-co-hoa-2": [1120,1400,720,480,"day"],
   "khan-ke-di-be": [1400,1299,900,600,"",5.4],
   "khan-ke-di-hong": [1400,1354,900,600,"",6.6],
   "khan-ke-di-vang": [1400,1391,900,600,"",7.3],
   "khan-ke-di-xanh-com": [1400,1293,900,600,""],
   "khan-ke-di-trang": [1400,1360,900,600,"",5.5],
   "khan-ke-di-xanh-da-troi": [1400,1369,900,600,"",7.3],
-  "khan-ke-di-1": [1203,1400,773,516,"day"],
-  "khan-ke-di-2": [1120,1400,720,480,"day"],
-  "khan-ke-di-3": [1300,1111,900,600,"day"],
-  "khan-ke-di-4": [867,1300,600,400,"day"],
   "khan-di-xuong-ca-vang-kem": [1127,1400,724,483,""],
   "khan-di-xuong-ca-xanh-com": [1015,1400,652,435,""],
   "khan-di-xuong-ca-trang": [1111,1400,714,476,"",5.9],
   "khan-di-xuong-ca-nau": [1101,1400,708,472,"",5.5],
-  "khan-di-xuong-ca-1": [1204,1400,774,516,"day"],
-  "khan-di-xuong-ca-2": [1120,1400,720,480,"day"],
-  "khan-di-xuong-ca-3": [1400,1335,900,600,"day"],
   "khan-di-tram-xanh-than": [1362,1400,876,584,""],
   "khan-di-tram-nau": [1296,1400,833,555,"",6.9],
   "khan-di-tram-be": [1157,1400,744,496,"",9.2],
@@ -558,11 +539,6 @@
   "khan-di-tram-xanh-da-troi": [1275,1400,820,546,"",7.3],
   "khan-di-tram-xanh-tim": [1268,1400,815,543,"",7.7],
   "khan-di-tram-xanh-duong": [1233,1400,793,528,"",8.2],
-  "khan-di-tram-1": [1204,1400,774,516,"day"],
-  "khan-di-tram-2": [1400,933,900,600,"day"],
-  "khan-di-tram-3": [1400,933,900,600,"day"],
-  "khan-di-tram-4": [1400,1343,900,600,"day"],
-  "khan-di-tram-5": [1400,1343,900,600,"day"],
   "mau-212-nau": [1400,1173,900,600,""],
   "mau-212-be": [1400,1236,900,600,"",7],
   "mau-212-ghi": [1400,1293,900,600,"",8.8],
@@ -652,19 +628,29 @@
   "bo-qua-tang-01-cam-dao": [1434,1113,900,600,""],
   "bo-qua-tang-01-xanh-la": [1500,1146,900,600,""],
   "bo-qua-tang-01-xanh-da-troi": [1500,1122,900,600,""],
-  "bo-qua-tang-01-1": [1204,1400,774,516,"",0]
+  "bo-qua-tang-01-1": [1204,1400,774,516,"",0],
+  "khan-di-hoa-mychgy5j3": [1400,1400,900,600,"day"],
+  "khan-hoa-dao-mydu7icx2": [1204,1400,774,516,"day"],
+  "khan-hoa-lan-mydum8wp3": [933,1400,600,400,"day"],
+  "khan-hoa-lon-mydupm96a": [1204,1400,774,516,"day"],
+  "khan-hoa-lon-myduqfl3b": [1400,1400,900,600,"day"],
+  "khan-hoa-lon-myduqnhtc": [1120,1400,720,480,"day"],
+  "khan-co-hoa-mydv5770i": [1204,1400,774,516,"day"],
+  "khan-co-hoa-mydv5ndzl": [1120,1400,720,480,"day"],
+  "khan-co-hoa-mydv5qyqm": [1400,1400,900,600,"day"],
+  "khan-ke-di-mydvkft5n": [1204,1400,774,516,"day"],
+  "khan-ke-di-mydvlu7dr": [1120,1400,720,480,"day"],
+  "khan-ke-di-mydvm3o9s": [1400,1400,900,600,"day"],
+  "khan-ke-di-mydvmcout": [933,1400,600,400,"day"],
+  "khan-di-xuong-ca-mydvx89hz": [1400,1400,900,600,"day"],
+  "khan-di-xuong-ca-mydvxrpn11": [1204,1400,774,516,"day"],
+  "khan-di-xuong-ca-mydvxzhc12": [1120,1400,720,480,"day"],
+  "khan-di-tram-mydwfk4l15": [1204,1400,774,516,"day"],
+  "khan-di-tram-mydwfrp916": [1400,933,900,600,"day"],
+  "khan-di-tram-mydwfy8q17": [1400,933,900,600,"day"],
+  "khan-di-tram-mydwksy619": [1120,1400,720,480,"day"]
  },
  "vai": {
-  "vai-khan-ki-lung": 400,
-  "vai-khan-hoa": 136,
-  "vai-khan-di-hoa": 136,
-  "vai-khan-hoa-dao": 136,
-  "vai-khan-hoa-lan": 136,
-  "vai-khan-hoa-lon": 136,
-  "vai-khan-co-hoa": 136,
-  "vai-khan-ke-di": 136,
-  "vai-khan-di-xuong-ca": 136,
-  "vai-khan-di-tram": 136,
   "vai-mau-212": 136,
   "vai-mau-205": 136,
   "vai-khan-soi-soi-modal": 136,
@@ -676,7 +662,17 @@
   "vai-khan-tam": 320,
   "vai-khan-tre-em": 210,
   "vai-tham-lau-chan": 210,
-  "vai-bo-qua-tang-01": 340
+  "vai-bo-qua-tang-01": 340,
+  "vai-khan-ki-lung-mych77hs0": 400,
+  "vai-khan-hoa-mychagfq1": 400,
+  "vai-khan-di-hoa-mychfszp2": 400,
+  "vai-khan-hoa-dao-mydtys7a0": 400,
+  "vai-khan-hoa-lan-mydumipd4": 400,
+  "vai-khan-hoa-lon-mydus801e": 400,
+  "vai-khan-co-hoa-mydutr8uf": 400,
+  "vai-khan-ke-di-mydvp4v5v": 400,
+  "vai-khan-di-xuong-ca-mydvz0rt13": 400,
+  "vai-khan-di-tram-mydwmgj21b": 400
  },
  "alt": {
   "khan-ki-lung-2": "Hai Khăn Kì lưng sọc xanh và sọc hồng trải ra",
@@ -688,26 +684,11 @@
   "khan-hoa-2": "Cận cảnh vòng sợi bông và hoa nổi trên bốn màu khăn",
   "khan-hoa-3": "Bốn màu khăn xếp chéo nhau, chữ Lyvinh dệt ở mép",
   "khan-hoa-4": "Bốn màu khăn gấp chồng lên nhau, nhìn gần",
-  "khan-hoa-5": "Khăn màu xanh dương trải ra",
   "khan-di-hoa-2": "Năm cuộn khăn năm màu xếp chồng",
-  "khan-di-hoa-3": "Cận cảnh mép khăn màu hồng có chữ Lyvinh",
   "khan-di-hoa-4": "Cận cảnh dải viền dệt hình cành lá",
   "khan-hoa-dao-2": "Mép của năm màu khăn, có chữ Lyvinh",
   "khan-hoa-dao-3": "Cận cảnh viền hoa trên khăn màu xanh lá",
-  "khan-hoa-lan-2": "Cận cảnh bông hoa nổi và chữ Lyvinh trên khăn màu nâu",
-  "khan-hoa-lon-2": "Bốn màu khăn gấp chồng lên nhau",
   "khan-hoa-lon-3": "Bốn màu khăn gấp đứng cạnh nhau",
-  "khan-hoa-lon-4": "Khăn màu hồng trải ra, một chiếc gấp gọn đặt bên trên",
-  "khan-co-hoa-2": "Bốn màu khăn gấp chồng, chữ Lyvinh ở mép",
-  "khan-ke-di-2": "Sáu màu khăn cuộn trong đai giấy, xếp thành cột",
-  "khan-ke-di-3": "Cận cảnh đai giấy Hisashi Katsumi trên khăn cuộn",
-  "khan-ke-di-4": "Khăn màu xanh cốm, một chiếc cuộn đặt trên chiếc trải ra",
-  "khan-di-xuong-ca-2": "Bốn màu khăn gấp chồng, nhìn gần",
-  "khan-di-xuong-ca-3": "Khăn trong bao bì Lyvinh",
-  "khan-di-tram-2": "Bốn khăn màu be, nâu, xanh lá và xanh rêu trong đai giấy Lyvinh",
-  "khan-di-tram-3": "Bốn khăn màu xanh tím, xanh than, xanh da trời và xanh dương trong đai giấy Lyvinh",
-  "khan-di-tram-4": "Khăn màu xanh rêu trong đai giấy, đặt trên mặt khăn trải",
-  "khan-di-tram-5": "Khăn màu nâu trong đai giấy, đặt trên mặt khăn trải",
   "mau-212-2": "Năm màu khăn gấp chồng lên nhau",
   "mau-212-3": "Năm màu khăn trong bao bì Hisashi Katsumi",
   "mau-205-2": "Cận cảnh gáy của bảy màu khăn xếp chồng",
@@ -724,6 +705,9 @@
   "khan-the-thao-2": "Sáu màu khăn gấp chồng, chiếc xanh dương vắt trên cùng",
   "khan-tam-2": "Ba màu Khăn Tắm cuộn lại, viền dệt ô vuông trắng",
   "khan-tre-em-2": "Bốn màu Khăn Trẻ em ghép thành hình vuông, mép viền chỉ đen trắng",
-  "tham-lau-chan-2": "Các màu thảm xếp lớp, viền dệt răng cưa"
+  "tham-lau-chan-2": "Các màu thảm xếp lớp, viền dệt răng cưa",
+  "khan-di-tram-mydwfrp916": "Bốn khăn màu be, nâu, xanh lá và xanh rêu trong đai giấy Lyvinh",
+  "khan-di-tram-mydwfy8q17": "Bốn khăn màu xanh tím, xanh than, xanh da trời và xanh dương trong đai giấy Lyvinh",
+  "khan-di-tram-mydwksy619": "Khăn màu nâu trong đai giấy, đặt trên mặt khăn trải"
  }
 }
